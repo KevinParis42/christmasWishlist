@@ -2,14 +2,17 @@
 
 import { PageTitle } from '@/components/PageTitle';
 import { GiftDetails } from '@/gifts/components/GiftDetails';
-import { useGiftPurchase, useWishlistGifts } from '@/gifts/GiftsProvider';
+import { useWishlistGifts } from '@/gifts/GiftsProvider';
 import type { Gift } from '@/gifts/types';
 import { sortGifts } from '@/gifts/utils/sortGifts';
 import { useTranslate } from '@/i18n/useTranslate';
+import { useGiftPurchase } from '@/purchases/PurchasesProvider';
+import { isPurchaseComplete } from '@/purchases/utils/isPurchaseComplete';
 import { useUserDisplayName } from '@/users/UsersProvider';
 import { GiftList, GiftListItem } from '@/wishlists/page/components/GiftList';
 import { GiftListToolbar } from '@/wishlists/page/components/GiftListToolbar';
 import { GiftPurchaseControl } from '@/wishlists/page/components/GiftPurchaseControl';
+import { GroupPurchaseProposals } from '@/wishlists/page/components/GroupPurchaseProposals';
 import { useGiftListDisplay } from '@/wishlists/page/useGiftListDisplay';
 import { useWishlist } from '@/wishlists/WishlistsProvider';
 
@@ -40,6 +43,7 @@ export function VisitorWishlist({ wishlistId }: { wishlistId: number }) {
           {translate("{ownerName} hasn't added any gift yet.", { ownerName })}
         </p>
       )}
+      <GroupPurchaseProposals wishlistId={wishlistId} />
       <GiftListToolbar />
       <GiftList view={view}>
         {gifts.map((gift) => (
@@ -55,8 +59,11 @@ function VisitorGiftListItem({ gift }: { gift: Gift }) {
 
   return (
     <GiftListItem>
-      <GiftDetails gift={gift} isBought={giftPurchase !== null} />
-      <GiftPurchaseControl giftId={gift.id} />
+      <GiftDetails
+        gift={gift}
+        isBought={giftPurchase !== null && isPurchaseComplete(giftPurchase)}
+      />
+      <GiftPurchaseControl gift={gift} />
     </GiftListItem>
   );
 }

@@ -1,0 +1,3 @@
+export const MINIMUM_GROUP_BUYER_COUNT = 2;
+
+export const MAXIMUM_GROUP_BUYER_COUNT = 20;

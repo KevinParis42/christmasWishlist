@@ -1,43 +1,128 @@
 'use client';
 
+import { useState } from 'react';
+
+import { Button } from '@/components/Button';
 import { SubmitButton } from '@/components/SubmitButton';
-import { useGiftPurchase, useGifts } from '@/gifts/GiftsProvider';
+import type { Gift } from '@/gifts/types';
+import { useLanguage } from '@/i18n/LanguageProvider';
 import { useTranslate } from '@/i18n/useTranslate';
-import { useCurrentUser, useUserDisplayName } from '@/users/UsersProvider';
+import { useGiftPurchase, usePurchases } from '@/purchases/PurchasesProvider';
+import { isPurchaseComplete } from '@/purchases/utils/isPurchaseComplete';
+import { useCurrentUser, useUserDisplayNames } from '@/users/UsersProvider';
+import { BuyTogetherDialog } from '@/wishlists/page/components/BuyTogetherDialog';
 
-export function GiftPurchaseControl({ giftId }: { giftId: number }) {
+export function GiftPurchaseControl({ gift }: { gift: Gift }) {
   const translate = useTranslate();
-  const { cancelGiftPurchase, markGiftPurchased } = useGifts();
+  const language = useLanguage();
   const currentUser = useCurrentUser();
-  const giftPurchase = useGiftPurchase(giftId);
-  const buyerName =
-    useUserDisplayName(giftPurchase?.purchasedById ?? null) ??
-    translate('Someone');
+  const purchase = useGiftPurchase(gift.id);
+  const otherBuyerNames = useUserDisplayNames(
+    purchase?.buyerIds.filter((buyerId) => buyerId !== currentUser?.id) ?? []
+  );
+  const listFormat = new Intl.ListFormat(language, { type: 'conjunction' });
 
-  if (!giftPurchase) {
+  if (!purchase) {
+    return <AvailableGiftControl gift={gift} />;
+  }
+  const isBuyer =
+    currentUser !== null && purchase.buyerIds.includes(currentUser.id);
+  if (!isPurchaseComplete(purchase)) {
     return (
-      <form action={markGiftPurchased.bind(null, giftId)} className="shrink-0">
-        <SubmitButton>{translate("I'll buy it")}</SubmitButton>
-      </form>
+      <div className="flex shrink-0 flex-col items-start gap-2">
+        <StatusBadge>
+          {translate('Group purchase: {buyerCount} of {requiredBuyerCount}', {
+            buyerCount: purchase.buyerIds.length,
+            requiredBuyerCount: purchase.requiredBuyerCount,
+          })}
+        </StatusBadge>
+        {!isBuyer && <BuyAloneForm giftId={gift.id} />}
+      </div>
     );
   }
-  if (giftPurchase.purchasedById !== currentUser?.id) {
+  if (!isBuyer) {
     return (
-      <span className="shrink-0 self-start rounded-full bg-sand px-3 py-1 text-sm text-pine-muted">
-        {translate('Bought by {buyerName}', { buyerName })}
-      </span>
+      <StatusBadge>
+        {translate('Bought by {buyerName}', {
+          buyerName:
+            otherBuyerNames.length > 0
+              ? listFormat.format(otherBuyerNames)
+              : translate('Someone'),
+        })}
+      </StatusBadge>
     );
   }
+  if (purchase.requiredBuyerCount > 1) {
+    return (
+      <BoughtByYouBadge>
+        {translate('You bought it with {buyerNames}', {
+          buyerNames: listFormat.format(otherBuyerNames),
+        })}
+      </BoughtByYouBadge>
+    );
+  }
+  return <SoloPurchaseByYouControl giftId={gift.id} />;
+}
+
+function AvailableGiftControl({ gift }: { gift: Gift }) {
+  const translate = useTranslate();
+  const [isBuyTogetherDialogOpen, setIsBuyTogetherDialogOpen] = useState(false);
+
+  return (
+    <div className="flex shrink-0 flex-wrap gap-2">
+      <BuyAloneForm giftId={gift.id} />
+      <Button onClick={() => setIsBuyTogetherDialogOpen(true)}>
+        {translate('Buy together')}
+      </Button>
+      {isBuyTogetherDialogOpen && (
+        <BuyTogetherDialog
+          gift={gift}
+          onClose={() => setIsBuyTogetherDialogOpen(false)}
+        />
+      )}
+    </div>
+  );
+}
+
+function BuyAloneForm({ giftId }: { giftId: number }) {
+  const translate = useTranslate();
+  const { buyGift } = usePurchases();
+
+  return (
+    <form action={buyGift.bind(null, giftId)}>
+      <SubmitButton>{translate("I'll buy it")}</SubmitButton>
+    </form>
+  );
+}
+
+function SoloPurchaseByYouControl({ giftId }: { giftId: number }) {
+  const translate = useTranslate();
+  const { leavePurchase } = usePurchases();
+
   return (
     <div className="flex shrink-0 flex-col items-end gap-2">
-      <span className="rounded-full bg-holly-light px-3 py-1 text-sm text-holly">
-        {translate('You bought it')}
-      </span>
-      <form action={cancelGiftPurchase.bind(null, giftId)}>
+      <BoughtByYouBadge>{translate('You bought it')}</BoughtByYouBadge>
+      <form action={leavePurchase.bind(null, giftId)}>
         <SubmitButton variant="secondary">
           {translate('Cancel my purchase')}
         </SubmitButton>
       </form>
     </div>
+  );
+}
+
+function StatusBadge({ children }: { children: string }) {
+  return (
+    <span className="shrink-0 self-start rounded-full bg-sand px-3 py-1 text-sm text-pine-muted">
+      {children}
+    </span>
+  );
+}
+
+function BoughtByYouBadge({ children }: { children: string }) {
+  return (
+    <span className="shrink-0 self-start rounded-full bg-holly-light px-3 py-1 text-sm text-holly">
+      {children}
+    </span>
   );
 }

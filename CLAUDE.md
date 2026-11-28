@@ -21,12 +21,12 @@ When starting a new task, follow this sequence:
 
 ## Architecture: domains mirror the database
 
-- One domain folder per database entity: `users/` (`users` + `sessions` tables), `wishlists/` (`wishlists`), `gifts/` (`gifts`). A domain holds its `actions/`, `queries/`, `components/`, `utils/`, `types.ts` and `constants.ts`.
+- One domain folder per database entity: `users/` (`users` + `sessions` tables), `wishlists/` (`wishlists`), `gifts/` (`gifts`), `purchases/` (`purchases` + `purchase_buyers`). A domain holds its `actions/`, `queries/`, `components/`, `utils/`, `types.ts` and `constants.ts`.
 - A domain's queries select only from its own tables. Authorization checks inside server actions may read another table (e.g. `addGift` checks the wishlist owner), but never return its data.
-- Each domain exposes its data to the front through a `<Domain>Provider` + hooks in that domain (`UsersProvider` → `useCurrentUser`, `useUserDisplayName`; `WishlistsProvider` → `useWishlists`, `useWishlist`; `GiftsProvider` → `useGifts`, `useWishlistGifts`, `useGiftPurchase`). Components read data through these hooks, never through ad-hoc props drilled from the page.
+- Each domain exposes its data to the front through a `<Domain>Provider` + hooks in that domain (`UsersProvider` → `useCurrentUser`, `useUserDisplayName`; `WishlistsProvider` → `useWishlists`, `useWishlist`; `GiftsProvider` → `useGifts`, `useWishlistGifts`; `PurchasesProvider` → `usePurchases`, `useGiftPurchase`). Components read data through these hooks, never through ad-hoc props drilled from the page.
 - A page that combines several domains lives in a sub-folder of the domain it is about (`wishlists/overview/`, `wishlists/page/`), with the same inner layout as a domain (`components/`, `utils/`, `types.ts`…): an async `<Name>Loader` server component calls the queries of each domain, binds the actions and mounts the providers; its client components consume several domains' hooks. Only these page sub-folders may combine domains — the rest of a domain stays on its own tables and hooks.
 - `app/` routes stay thin: resolve params, render the loader.
-- Purchase data (`gifts.purchased_by_id`) never reaches a wishlist owner: `getGiftsByWishlistIds` must not select it, and `getGiftPurchases` is only called for visitors.
+- Purchase data (the `purchases` domain) never reaches a wishlist owner: `getPurchasesByGiftIds` is only called for visitors, and the owner page mounts no `PurchasesProvider`.
 
 ## i18n
 

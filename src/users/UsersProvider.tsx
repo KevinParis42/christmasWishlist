@@ -26,3 +26,11 @@ export function useUserDisplayName(userId: number | null) {
       ?.displayName ?? null
   );
 }
+
+export function useUserDisplayNames(userIds: number[]) {
+  const { users } = useContext(UsersContext);
+
+  return userIds
+    .map((userId) => users.find((user) => user.id === userId)?.displayName)
+    .filter((displayName) => displayName !== undefined);
+}

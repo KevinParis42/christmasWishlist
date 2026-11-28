@@ -1,15 +1,18 @@
 import { notFound } from 'next/navigation';
 
 import { addGift } from '@/gifts/actions/addGift';
-import { cancelGiftPurchase } from '@/gifts/actions/cancelGiftPurchase';
 import { deleteGift } from '@/gifts/actions/deleteGift';
 import { importAmazonWishlist } from '@/gifts/actions/importAmazonWishlist';
-import { markGiftPurchased } from '@/gifts/actions/markGiftPurchased';
 import { updateGift } from '@/gifts/actions/updateGift';
 import { GiftsProvider } from '@/gifts/GiftsProvider';
-import { getGiftPurchases } from '@/gifts/queries/getGiftPurchases';
 import { getGiftsByWishlistIds } from '@/gifts/queries/getGiftsByWishlistIds';
 import type { Language } from '@/i18n/types';
+import { buyGift } from '@/purchases/actions/buyGift';
+import { joinGroupPurchase } from '@/purchases/actions/joinGroupPurchase';
+import { leavePurchase } from '@/purchases/actions/leavePurchase';
+import { proposeGroupPurchase } from '@/purchases/actions/proposeGroupPurchase';
+import { PurchasesProvider } from '@/purchases/PurchasesProvider';
+import { getPurchasesByGiftIds } from '@/purchases/queries/getPurchasesByGiftIds';
 import { getUsersByIds } from '@/users/queries/getUsersByIds';
 import { requireCurrentUser } from '@/users/queries/requireCurrentUser';
 import { UsersProvider } from '@/users/UsersProvider';
@@ -60,21 +63,24 @@ export async function WishlistPageLoader({
     );
   }
 
-  const giftPurchases = await getGiftPurchases(wishlist.id);
+  const purchases = await getPurchasesByGiftIds(gifts.map((gift) => gift.id));
   const users = await getUsersByIds([
     wishlist.ownerId,
-    ...giftPurchases.map((giftPurchase) => giftPurchase.purchasedById),
+    ...purchases.flatMap((purchase) => purchase.buyerIds),
   ]);
   return (
     <UsersProvider currentUser={currentUser} users={users}>
       <WishlistsProvider wishlists={[wishlist]}>
-        <GiftsProvider
-          cancelGiftPurchase={cancelGiftPurchase}
-          giftPurchases={giftPurchases}
-          gifts={gifts}
-          markGiftPurchased={markGiftPurchased}
-        >
-          <VisitorWishlist wishlistId={wishlist.id} />
+        <GiftsProvider gifts={gifts}>
+          <PurchasesProvider
+            buyGift={buyGift}
+            joinGroupPurchase={joinGroupPurchase}
+            leavePurchase={leavePurchase}
+            proposeGroupPurchase={proposeGroupPurchase}
+            purchases={purchases}
+          >
+            <VisitorWishlist wishlistId={wishlist.id} />
+          </PurchasesProvider>
         </GiftsProvider>
       </WishlistsProvider>
     </UsersProvider>

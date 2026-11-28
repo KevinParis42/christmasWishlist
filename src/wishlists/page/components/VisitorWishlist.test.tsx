@@ -1,9 +1,10 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import { userEvent } from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 
 import { GiftsProvider } from '@/gifts/GiftsProvider';
 import { LanguageProvider } from '@/i18n/LanguageProvider';
+import { PurchasesProvider } from '@/purchases/PurchasesProvider';
 import { UsersProvider } from '@/users/UsersProvider';
 import { WishlistsProvider } from '@/wishlists/WishlistsProvider';
 
@@ -11,7 +12,7 @@ import { VisitorWishlist } from './VisitorWishlist';
 
 describe('VisitorWishlist', () => {
   it('lets a visitor buy an available gift', async () => {
-    const markGiftPurchased = vi.fn(async () => {});
+    const buyGift = vi.fn(async () => {});
     render(
       <UsersProvider
         currentUser={{ displayName: 'Tom', id: 2 }}
@@ -32,9 +33,10 @@ describe('VisitorWishlist', () => {
                 wishlistId: 3,
               },
             ]}
-            markGiftPurchased={markGiftPurchased}
           >
-            <VisitorWishlist wishlistId={3} />
+            <PurchasesProvider buyGift={buyGift}>
+              <VisitorWishlist wishlistId={3} />
+            </PurchasesProvider>
           </GiftsProvider>
         </WishlistsProvider>
       </UsersProvider>
@@ -53,7 +55,7 @@ describe('VisitorWishlist', () => {
 
     await userEvent.click(screen.getByRole('button', { name: "I'll buy it" }));
 
-    expect(markGiftPurchased).toHaveBeenCalledWith(7, expect.any(FormData));
+    expect(buyGift).toHaveBeenCalledWith(7, expect.any(FormData));
   });
 
   it('shows who bought a gift without letting anyone else buy it', () => {
@@ -69,7 +71,6 @@ describe('VisitorWishlist', () => {
           wishlists={[{ id: 3, ownerId: 1, title: 'Christmas 2026' }]}
         >
           <GiftsProvider
-            giftPurchases={[{ giftId: 7, purchasedById: 4 }]}
             gifts={[
               {
                 id: 7,
@@ -82,7 +83,11 @@ describe('VisitorWishlist', () => {
               },
             ]}
           >
-            <VisitorWishlist wishlistId={3} />
+            <PurchasesProvider
+              purchases={[{ buyerIds: [4], giftId: 7, requiredBuyerCount: 1 }]}
+            >
+              <VisitorWishlist wishlistId={3} />
+            </PurchasesProvider>
           </GiftsProvider>
         </WishlistsProvider>
       </UsersProvider>
@@ -105,7 +110,6 @@ describe('VisitorWishlist', () => {
           wishlists={[{ id: 3, ownerId: 1, title: 'Christmas 2026' }]}
         >
           <GiftsProvider
-            giftPurchases={[{ giftId: 7, purchasedById: 4 }]}
             gifts={[
               {
                 id: 7,
@@ -128,7 +132,11 @@ describe('VisitorWishlist', () => {
               },
             ]}
           >
-            <VisitorWishlist wishlistId={3} />
+            <PurchasesProvider
+              purchases={[{ buyerIds: [4], giftId: 7, requiredBuyerCount: 1 }]}
+            >
+              <VisitorWishlist wishlistId={3} />
+            </PurchasesProvider>
           </GiftsProvider>
         </WishlistsProvider>
       </UsersProvider>
@@ -155,7 +163,6 @@ describe('VisitorWishlist', () => {
           wishlists={[{ id: 3, ownerId: 1, title: 'Christmas 2026' }]}
         >
           <GiftsProvider
-            giftPurchases={[{ giftId: 7, purchasedById: 4 }]}
             gifts={[
               {
                 id: 7,
@@ -168,7 +175,11 @@ describe('VisitorWishlist', () => {
               },
             ]}
           >
-            <VisitorWishlist wishlistId={3} />
+            <PurchasesProvider
+              purchases={[{ buyerIds: [4], giftId: 7, requiredBuyerCount: 1 }]}
+            >
+              <VisitorWishlist wishlistId={3} />
+            </PurchasesProvider>
           </GiftsProvider>
         </WishlistsProvider>
       </UsersProvider>
@@ -180,7 +191,7 @@ describe('VisitorWishlist', () => {
   });
 
   it('lets the buyer cancel their purchase', async () => {
-    const cancelGiftPurchase = vi.fn(async () => {});
+    const leavePurchase = vi.fn(async () => {});
     render(
       <UsersProvider
         currentUser={{ displayName: 'Tom', id: 2 }}
@@ -193,8 +204,6 @@ describe('VisitorWishlist', () => {
           wishlists={[{ id: 3, ownerId: 1, title: 'Christmas 2026' }]}
         >
           <GiftsProvider
-            cancelGiftPurchase={cancelGiftPurchase}
-            giftPurchases={[{ giftId: 7, purchasedById: 2 }]}
             gifts={[
               {
                 id: 7,
@@ -207,7 +216,12 @@ describe('VisitorWishlist', () => {
               },
             ]}
           >
-            <VisitorWishlist wishlistId={3} />
+            <PurchasesProvider
+              leavePurchase={leavePurchase}
+              purchases={[{ buyerIds: [2], giftId: 7, requiredBuyerCount: 1 }]}
+            >
+              <VisitorWishlist wishlistId={3} />
+            </PurchasesProvider>
           </GiftsProvider>
         </WishlistsProvider>
       </UsersProvider>
@@ -219,7 +233,7 @@ describe('VisitorWishlist', () => {
       screen.getByRole('button', { name: 'Cancel my purchase' })
     );
 
-    expect(cancelGiftPurchase).toHaveBeenCalledWith(7, expect.any(FormData));
+    expect(leavePurchase).toHaveBeenCalledWith(7, expect.any(FormData));
   });
 
   it('shows the purchase status in french', () => {
@@ -236,7 +250,6 @@ describe('VisitorWishlist', () => {
             wishlists={[{ id: 3, ownerId: 1, title: 'Noël 2026' }]}
           >
             <GiftsProvider
-              giftPurchases={[{ giftId: 7, purchasedById: 4 }]}
               gifts={[
                 {
                   id: 7,
@@ -258,7 +271,13 @@ describe('VisitorWishlist', () => {
                 },
               ]}
             >
-              <VisitorWishlist wishlistId={3} />
+              <PurchasesProvider
+                purchases={[
+                  { buyerIds: [4], giftId: 7, requiredBuyerCount: 1 },
+                ]}
+              >
+                <VisitorWishlist wishlistId={3} />
+              </PurchasesProvider>
             </GiftsProvider>
           </WishlistsProvider>
         </UsersProvider>
@@ -274,5 +293,320 @@ describe('VisitorWishlist', () => {
     expect(
       screen.getByRole('button', { name: 'Je l’achète' })
     ).toBeInTheDocument();
+  });
+
+  it('proposes to buy a gift together and shows the share per person', async () => {
+    const proposeGroupPurchase = vi.fn(
+      async (_giftId: number, _formData: FormData) => {}
+    );
+    render(
+      <UsersProvider
+        currentUser={{ displayName: 'Tom', id: 2 }}
+        users={[{ displayName: 'Léa', id: 1 }]}
+      >
+        <WishlistsProvider
+          wishlists={[{ id: 3, ownerId: 1, title: 'Christmas 2026' }]}
+        >
+          <GiftsProvider
+            gifts={[
+              {
+                id: 7,
+                imageUrl: null,
+                note: null,
+                price: '€49.99',
+                title: 'LEGO Icons Flower Bouquet',
+                url: 'https://www.lego.com/en-gb/product/flower-bouquet-10280',
+                wishlistId: 3,
+              },
+            ]}
+          >
+            <PurchasesProvider proposeGroupPurchase={proposeGroupPurchase}>
+              <VisitorWishlist wishlistId={3} />
+            </PurchasesProvider>
+          </GiftsProvider>
+        </WishlistsProvider>
+      </UsersProvider>
+    );
+
+    await userEvent.click(screen.getByRole('button', { name: 'Buy together' }));
+    const dialog = screen.getByRole('dialog', { name: 'Buy together' });
+    expect(
+      within(dialog).getByText('About €25.00 per person')
+    ).toBeInTheDocument();
+    await userEvent.clear(
+      within(dialog).getByRole('spinbutton', {
+        name: 'Number of people, including you',
+      })
+    );
+    await userEvent.type(
+      within(dialog).getByRole('spinbutton', {
+        name: 'Number of people, including you',
+      }),
+      '3'
+    );
+    expect(
+      within(dialog).getByText('About €16.66 per person')
+    ).toBeInTheDocument();
+    await userEvent.click(
+      within(dialog).getByRole('button', { name: 'Propose' })
+    );
+
+    expect(proposeGroupPurchase.mock.calls[0][0]).toBe(7);
+    expect(
+      proposeGroupPurchase.mock.calls[0][1].get('requiredBuyerCount')
+    ).toBe('3');
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  });
+
+  it('lists the open group purchases at the top and lets a member join', async () => {
+    const joinGroupPurchase = vi.fn(async () => {});
+    render(
+      <UsersProvider
+        currentUser={{ displayName: 'Tom', id: 2 }}
+        users={[
+          { displayName: 'Léa', id: 1 },
+          { displayName: 'Inès', id: 4 },
+        ]}
+      >
+        <WishlistsProvider
+          wishlists={[{ id: 3, ownerId: 1, title: 'Christmas 2026' }]}
+        >
+          <GiftsProvider
+            gifts={[
+              {
+                id: 7,
+                imageUrl: null,
+                note: null,
+                price: '€49.99',
+                title: 'LEGO Icons Flower Bouquet',
+                url: 'https://www.lego.com/en-gb/product/flower-bouquet-10280',
+                wishlistId: 3,
+              },
+            ]}
+          >
+            <PurchasesProvider
+              joinGroupPurchase={joinGroupPurchase}
+              purchases={[{ buyerIds: [4], giftId: 7, requiredBuyerCount: 3 }]}
+            >
+              <VisitorWishlist wishlistId={3} />
+            </PurchasesProvider>
+          </GiftsProvider>
+        </WishlistsProvider>
+      </UsersProvider>
+    );
+
+    const proposals = screen.getByRole('region', {
+      name: 'Group purchase proposals',
+    });
+    expect(
+      within(proposals).getByText('LEGO Icons Flower Bouquet')
+    ).toBeInTheDocument();
+    expect(
+      within(proposals).getByText('Inès · 1 of 3 people')
+    ).toBeInTheDocument();
+    expect(
+      within(proposals).getByText('About €16.66 per person')
+    ).toBeInTheDocument();
+    await userEvent.click(
+      within(proposals).getByRole('button', { name: 'Join' })
+    );
+
+    expect(joinGroupPurchase).toHaveBeenCalledWith(7, expect.any(FormData));
+  });
+
+  it('lets a participant leave a group purchase that is not complete', async () => {
+    const leavePurchase = vi.fn(async () => {});
+    render(
+      <UsersProvider
+        currentUser={{ displayName: 'Tom', id: 2 }}
+        users={[
+          { displayName: 'Léa', id: 1 },
+          { displayName: 'Tom', id: 2 },
+          { displayName: 'Inès', id: 4 },
+        ]}
+      >
+        <WishlistsProvider
+          wishlists={[{ id: 3, ownerId: 1, title: 'Christmas 2026' }]}
+        >
+          <GiftsProvider
+            gifts={[
+              {
+                id: 7,
+                imageUrl: null,
+                note: null,
+                price: '€49.99',
+                title: 'LEGO Icons Flower Bouquet',
+                url: 'https://www.lego.com/en-gb/product/flower-bouquet-10280',
+                wishlistId: 3,
+              },
+            ]}
+          >
+            <PurchasesProvider
+              leavePurchase={leavePurchase}
+              purchases={[
+                { buyerIds: [4, 2], giftId: 7, requiredBuyerCount: 3 },
+              ]}
+            >
+              <VisitorWishlist wishlistId={3} />
+            </PurchasesProvider>
+          </GiftsProvider>
+        </WishlistsProvider>
+      </UsersProvider>
+    );
+
+    const proposals = screen.getByRole('region', {
+      name: 'Group purchase proposals',
+    });
+    expect(
+      within(proposals).getByText('Inès, Tom · 2 of 3 people')
+    ).toBeInTheDocument();
+    expect(
+      within(proposals).queryByRole('button', { name: 'Join' })
+    ).not.toBeInTheDocument();
+    await userEvent.click(
+      within(proposals).getByRole('button', { name: 'Leave' })
+    );
+
+    expect(leavePurchase).toHaveBeenCalledWith(7, expect.any(FormData));
+  });
+
+  it('shows a complete group purchase as bought, with no way to leave it', () => {
+    render(
+      <UsersProvider
+        currentUser={{ displayName: 'Tom', id: 2 }}
+        users={[
+          { displayName: 'Léa', id: 1 },
+          { displayName: 'Tom', id: 2 },
+          { displayName: 'Inès', id: 4 },
+        ]}
+      >
+        <WishlistsProvider
+          wishlists={[{ id: 3, ownerId: 1, title: 'Christmas 2026' }]}
+        >
+          <GiftsProvider
+            gifts={[
+              {
+                id: 7,
+                imageUrl: null,
+                note: null,
+                price: '€49.99',
+                title: 'LEGO Icons Flower Bouquet',
+                url: 'https://www.lego.com/en-gb/product/flower-bouquet-10280',
+                wishlistId: 3,
+              },
+            ]}
+          >
+            <PurchasesProvider
+              purchases={[
+                { buyerIds: [4, 2], giftId: 7, requiredBuyerCount: 2 },
+              ]}
+            >
+              <VisitorWishlist wishlistId={3} />
+            </PurchasesProvider>
+          </GiftsProvider>
+        </WishlistsProvider>
+      </UsersProvider>
+    );
+
+    expect(
+      screen.queryByRole('region', { name: 'Group purchase proposals' })
+    ).not.toBeInTheDocument();
+    expect(screen.getByText('You bought it with Inès')).toBeInTheDocument();
+    expect(
+      screen.getByRole('img', { name: 'Already bought' })
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByRole('button', { name: 'Leave' })
+    ).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole('button', { name: 'Cancel my purchase' })
+    ).not.toBeInTheDocument();
+  });
+
+  it('tells the other members who bought a gift together', () => {
+    render(
+      <UsersProvider
+        currentUser={{ displayName: 'Hugo', id: 5 }}
+        users={[
+          { displayName: 'Léa', id: 1 },
+          { displayName: 'Tom', id: 2 },
+          { displayName: 'Inès', id: 4 },
+        ]}
+      >
+        <WishlistsProvider
+          wishlists={[{ id: 3, ownerId: 1, title: 'Christmas 2026' }]}
+        >
+          <GiftsProvider
+            gifts={[
+              {
+                id: 7,
+                imageUrl: null,
+                note: null,
+                price: '€49.99',
+                title: 'LEGO Icons Flower Bouquet',
+                url: 'https://www.lego.com/en-gb/product/flower-bouquet-10280',
+                wishlistId: 3,
+              },
+            ]}
+          >
+            <PurchasesProvider
+              purchases={[
+                { buyerIds: [4, 2], giftId: 7, requiredBuyerCount: 2 },
+              ]}
+            >
+              <VisitorWishlist wishlistId={3} />
+            </PurchasesProvider>
+          </GiftsProvider>
+        </WishlistsProvider>
+      </UsersProvider>
+    );
+
+    expect(screen.getByText('Bought by Inès and Tom')).toBeInTheDocument();
+  });
+
+  it('still lets a member buy alone a gift with an open group purchase', async () => {
+    const buyGift = vi.fn(async () => {});
+    render(
+      <UsersProvider
+        currentUser={{ displayName: 'Tom', id: 2 }}
+        users={[
+          { displayName: 'Léa', id: 1 },
+          { displayName: 'Inès', id: 4 },
+        ]}
+      >
+        <WishlistsProvider
+          wishlists={[{ id: 3, ownerId: 1, title: 'Christmas 2026' }]}
+        >
+          <GiftsProvider
+            gifts={[
+              {
+                id: 7,
+                imageUrl: null,
+                note: null,
+                price: '€49.99',
+                title: 'LEGO Icons Flower Bouquet',
+                url: 'https://www.lego.com/en-gb/product/flower-bouquet-10280',
+                wishlistId: 3,
+              },
+            ]}
+          >
+            <PurchasesProvider
+              buyGift={buyGift}
+              purchases={[{ buyerIds: [4], giftId: 7, requiredBuyerCount: 3 }]}
+            >
+              <VisitorWishlist wishlistId={3} />
+            </PurchasesProvider>
+          </GiftsProvider>
+        </WishlistsProvider>
+      </UsersProvider>
+    );
+
+    expect(screen.getByText('Group purchase: 1 of 3')).toBeInTheDocument();
+    expect(
+      screen.queryByRole('button', { name: 'Buy together' })
+    ).not.toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: "I'll buy it" }));
+
+    expect(buyGift).toHaveBeenCalledWith(7, expect.any(FormData));
   });
 });

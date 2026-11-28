@@ -11,8 +11,6 @@ export type Gift = {
   wishlistId: number;
 };
 
-export type GiftPurchase = { giftId: number; purchasedById: number };
-
 export type AmazonImportState = {
   errorKey: TranslationKey | null;
   importedGiftCount: number | null;

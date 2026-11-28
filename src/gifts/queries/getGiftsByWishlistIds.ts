@@ -4,7 +4,6 @@ import { database } from '@/db/database';
 import { gifts } from '@/db/schema';
 import type { Gift } from '@/gifts/types';
 
-// Never select purchasedById here: list owners receive these gifts too.
 export function getGiftsByWishlistIds(wishlistIds: number[]): Promise<Gift[]> {
   return database
     .select({

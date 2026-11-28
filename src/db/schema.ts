@@ -1,4 +1,11 @@
-import { integer, pgTable, serial, text, timestamp } from 'drizzle-orm/pg-core';
+import {
+  integer,
+  pgTable,
+  primaryKey,
+  serial,
+  text,
+  timestamp,
+} from 'drizzle-orm/pg-core';
 
 export const users = pgTable('users', {
   createdAt: timestamp('created_at', { withTimezone: true })
@@ -37,12 +44,35 @@ export const gifts = pgTable('gifts', {
   imageUrl: text('image_url'),
   note: text('note'),
   price: text('price'),
-  purchasedById: integer('purchased_by_id').references(() => users.id, {
-    onDelete: 'set null',
-  }),
   title: text('title').notNull(),
   url: text('url'),
   wishlistId: integer('wishlist_id')
     .notNull()
     .references(() => wishlists.id, { onDelete: 'cascade' }),
 });
+
+export const purchases = pgTable('purchases', {
+  createdAt: timestamp('created_at', { withTimezone: true })
+    .notNull()
+    .defaultNow(),
+  giftId: integer('gift_id')
+    .primaryKey()
+    .references(() => gifts.id, { onDelete: 'cascade' }),
+  requiredBuyerCount: integer('required_buyer_count').notNull(),
+});
+
+export const purchaseBuyers = pgTable(
+  'purchase_buyers',
+  {
+    giftId: integer('gift_id')
+      .notNull()
+      .references(() => purchases.giftId, { onDelete: 'cascade' }),
+    joinedAt: timestamp('joined_at', { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+    userId: integer('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+  },
+  (table) => [primaryKey({ columns: [table.giftId, table.userId] })]
+);
