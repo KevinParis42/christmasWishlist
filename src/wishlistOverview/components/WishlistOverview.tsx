@@ -1,0 +1,81 @@
+'use client';
+
+import type { ReactNode } from 'react';
+
+import { useTranslate } from '@/i18n/useTranslate';
+import { useCurrentUser } from '@/users/UsersProvider';
+import { WishlistCard } from '@/wishlistOverview/components/WishlistCard';
+import { CreateWishlistForm } from '@/wishlists/components/CreateWishlistForm';
+import { useWishlists } from '@/wishlists/WishlistsProvider';
+
+export function WishlistOverview() {
+  const translate = useTranslate();
+  const currentUser = useCurrentUser();
+  const { wishlists } = useWishlists();
+  const myWishlists = wishlists.filter(
+    (wishlist) => wishlist.ownerId === currentUser?.id
+  );
+  const otherWishlists = wishlists.filter(
+    (wishlist) => wishlist.ownerId !== currentUser?.id
+  );
+
+  return (
+    <div className="flex flex-col gap-10">
+      <WishlistSection headingId="my-wishlists" title={translate('My lists')}>
+        {myWishlists.length === 0 && (
+          <EmptyMessage>{translate("You don't have a list yet.")}</EmptyMessage>
+        )}
+        <WishlistGrid>
+          {myWishlists.map((wishlist) => (
+            <WishlistCard key={wishlist.id} wishlist={wishlist} />
+          ))}
+        </WishlistGrid>
+        <CreateWishlistForm />
+      </WishlistSection>
+      <WishlistSection
+        headingId="other-wishlists"
+        title={translate("Other people's lists")}
+      >
+        {otherWishlists.length === 0 && (
+          <EmptyMessage>
+            {translate('Nobody else has created a list yet.')}
+          </EmptyMessage>
+        )}
+        <WishlistGrid>
+          {otherWishlists.map((wishlist) => (
+            <WishlistCard key={wishlist.id} wishlist={wishlist} />
+          ))}
+        </WishlistGrid>
+      </WishlistSection>
+    </div>
+  );
+}
+
+function WishlistSection({
+  children,
+  headingId,
+  title,
+}: {
+  children: ReactNode;
+  headingId: string;
+  title: string;
+}) {
+  return (
+    <section aria-labelledby={headingId} className="flex flex-col gap-4">
+      <h2 className="text-lg font-semibold" id={headingId}>
+        {title}
+      </h2>
+      {children}
+    </section>
+  );
+}
+
+function WishlistGrid({ children }: { children: ReactNode }) {
+  return (
+    <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{children}</ul>
+  );
+}
+
+function EmptyMessage({ children }: { children: ReactNode }) {
+  return <p className="text-sm text-zinc-500">{children}</p>;
+}

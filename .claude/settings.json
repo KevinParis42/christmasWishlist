@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(pnpm lint)",
+      "Bash(pnpm check)",
+      "Bash(pnpm build)",
+      "Bash(pnpm format)",
+      "Bash(rtk bypass pnpm lint)",
+      "Bash(rtk bypass pnpm check)",
+      "Bash(git status *)",
+      "Bash(git diff *)",
+      "Bash(git log *)",
+      "Bash(vercel ls *)",
+      "Bash(pnpm test)",
+      "Bash(rtk bypass pnpm test)"
+    ]
+  }
+}

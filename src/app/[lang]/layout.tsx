@@ -1,0 +1,48 @@
+import type { Metadata } from 'next';
+import { Suspense } from 'react';
+
+import { PageHeader } from '@/components/PageHeader';
+import { LANGUAGES } from '@/i18n/constants';
+import { getLanguageFromParams } from '@/i18n/getLanguageFromParams';
+import { LanguageProvider } from '@/i18n/LanguageProvider';
+import { translate } from '@/i18n/translate';
+import { UserMenuLoader } from '@/users/components/UserMenuLoader';
+
+export const instant = false;
+
+export function generateStaticParams() {
+  return LANGUAGES.map((language) => ({ lang: language }));
+}
+
+export async function generateMetadata({
+  params,
+}: LayoutProps<'/[lang]'>): Promise<Metadata> {
+  const language = await getLanguageFromParams(params);
+  return {
+    description: translate(
+      language,
+      'Share your Christmas lists without spoiling the surprise'
+    ),
+    title: translate(language, 'Christmas Lists'),
+  };
+}
+
+export default async function LanguageLayout({
+  children,
+  params,
+}: LayoutProps<'/[lang]'>) {
+  const language = await getLanguageFromParams(params);
+
+  return (
+    <LanguageProvider language={language}>
+      <div className="flex flex-1 flex-col" lang={language}>
+        <PageHeader>
+          <Suspense>
+            <UserMenuLoader language={language} />
+          </Suspense>
+        </PageHeader>
+        <main className="mx-auto w-full max-w-4xl px-4 py-8">{children}</main>
+      </div>
+    </LanguageProvider>
+  );
+}
