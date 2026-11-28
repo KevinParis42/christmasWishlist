@@ -408,6 +408,96 @@ describe('OwnerWishlist', () => {
     ).toHaveAttribute('href', '?view=grid&sort=price-descending');
   });
 
+  it('edits a gift in place', async () => {
+    const updateGift = vi.fn(
+      async (_giftId: number, _formData: FormData) => {}
+    );
+    render(
+      <WishlistsProvider
+        wishlists={[{ id: 3, ownerId: 1, title: 'Christmas 2026' }]}
+      >
+        <GiftsProvider
+          gifts={[
+            {
+              id: 7,
+              imageUrl: null,
+              note: null,
+              price: '€49.99',
+              title: 'LEGO Icons Flower Bouquet',
+              url: 'https://www.lego.com/en-gb/product/flower-bouquet-10280',
+              wishlistId: 3,
+            },
+          ]}
+          updateGift={updateGift}
+        >
+          <OwnerWishlist wishlistId={3} />
+        </GiftsProvider>
+      </WishlistsProvider>
+    );
+
+    await userEvent.click(screen.getByRole('button', { name: 'Edit' }));
+    const giftCard = screen.getByRole('listitem');
+    expect(within(giftCard).getByRole('textbox', { name: 'Gift' })).toHaveValue(
+      'LEGO Icons Flower Bouquet'
+    );
+    await userEvent.clear(
+      within(giftCard).getByRole('textbox', { name: 'Gift' })
+    );
+    await userEvent.type(
+      within(giftCard).getByRole('textbox', { name: 'Gift' }),
+      'LEGO Icons Bouquet of Roses'
+    );
+    await userEvent.click(
+      within(giftCard).getByRole('button', { name: 'Save' })
+    );
+
+    expect(updateGift.mock.calls[0][0]).toBe(7);
+    expect(updateGift.mock.calls[0][1].get('title')).toBe(
+      'LEGO Icons Bouquet of Roses'
+    );
+    expect(updateGift.mock.calls[0][1].get('price')).toBe('€49.99');
+    expect(
+      await screen.findByRole('button', { name: 'Edit' })
+    ).toBeInTheDocument();
+  });
+
+  it('cancels the edit of a gift', async () => {
+    const updateGift = vi.fn(async () => {});
+    render(
+      <WishlistsProvider
+        wishlists={[{ id: 3, ownerId: 1, title: 'Christmas 2026' }]}
+      >
+        <GiftsProvider
+          gifts={[
+            {
+              id: 7,
+              imageUrl: null,
+              note: null,
+              price: '€49.99',
+              title: 'LEGO Icons Flower Bouquet',
+              url: 'https://www.lego.com/en-gb/product/flower-bouquet-10280',
+              wishlistId: 3,
+            },
+          ]}
+          updateGift={updateGift}
+        >
+          <OwnerWishlist wishlistId={3} />
+        </GiftsProvider>
+      </WishlistsProvider>
+    );
+
+    await userEvent.click(screen.getByRole('button', { name: 'Edit' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Cancel' }));
+
+    expect(updateGift).not.toHaveBeenCalled();
+    expect(
+      screen.getByRole('link', { name: 'LEGO Icons Flower Bouquet' })
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByRole('button', { name: 'Save' })
+    ).not.toBeInTheDocument();
+  });
+
   it('deletes a gift', async () => {
     const deleteGift = vi.fn(async () => {});
     render(

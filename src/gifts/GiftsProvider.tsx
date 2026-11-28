@@ -12,6 +12,7 @@ type Gifts = {
   gifts: Gift[];
   importAmazonWishlist: AmazonImportAction;
   markGiftPurchased: (giftId: number) => Promise<void>;
+  updateGift: (giftId: number, formData: FormData) => Promise<void>;
 };
 
 const DEFAULT_GIFTS: Gifts = {
@@ -22,6 +23,7 @@ const DEFAULT_GIFTS: Gifts = {
   gifts: [],
   importAmazonWishlist: async (previousState) => previousState,
   markGiftPurchased: async () => {},
+  updateGift: async () => {},
 };
 
 const GiftsContext = createContext<Gifts>(DEFAULT_GIFTS);

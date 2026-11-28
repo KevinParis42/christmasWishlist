@@ -3,16 +3,15 @@
 import { PageTitle } from '@/components/PageTitle';
 import { SidebarLayout } from '@/components/SidebarLayout';
 import { AddGiftForm } from '@/gifts/components/AddGiftForm';
-import { DeleteGiftButton } from '@/gifts/components/DeleteGiftButton';
-import { GiftDetails } from '@/gifts/components/GiftDetails';
 import { ImportAmazonWishlistForm } from '@/gifts/components/ImportAmazonWishlistForm';
 import { useWishlistGifts } from '@/gifts/GiftsProvider';
 import { sortGifts } from '@/gifts/utils/sortGifts';
 import { useTranslate } from '@/i18n/useTranslate';
 import { DeleteWishlistButton } from '@/wishlists/components/DeleteWishlistButton';
 import { ShareLinkButton } from '@/wishlists/components/ShareLinkButton';
-import { GiftList, GiftListItem } from '@/wishlists/page/components/GiftList';
+import { GiftList } from '@/wishlists/page/components/GiftList';
 import { GiftListToolbar } from '@/wishlists/page/components/GiftListToolbar';
+import { OwnerGiftListItem } from '@/wishlists/page/components/OwnerGiftListItem';
 import { useGiftListDisplay } from '@/wishlists/page/useGiftListDisplay';
 import { useWishlist } from '@/wishlists/WishlistsProvider';
 
@@ -55,10 +54,7 @@ export function OwnerWishlist({ wishlistId }: { wishlistId: number }) {
         <GiftListToolbar />
         <GiftList view={view}>
           {gifts.map((gift) => (
-            <GiftListItem key={gift.id}>
-              <GiftDetails gift={gift} />
-              <DeleteGiftButton giftId={gift.id} />
-            </GiftListItem>
+            <OwnerGiftListItem gift={gift} key={gift.id} />
           ))}
         </GiftList>
       </SidebarLayout>

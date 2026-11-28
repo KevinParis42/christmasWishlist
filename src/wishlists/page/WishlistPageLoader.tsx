@@ -5,6 +5,7 @@ import { cancelGiftPurchase } from '@/gifts/actions/cancelGiftPurchase';
 import { deleteGift } from '@/gifts/actions/deleteGift';
 import { importAmazonWishlist } from '@/gifts/actions/importAmazonWishlist';
 import { markGiftPurchased } from '@/gifts/actions/markGiftPurchased';
+import { updateGift } from '@/gifts/actions/updateGift';
 import { GiftsProvider } from '@/gifts/GiftsProvider';
 import { getGiftPurchases } from '@/gifts/queries/getGiftPurchases';
 import { getGiftsByWishlistIds } from '@/gifts/queries/getGiftsByWishlistIds';
@@ -50,6 +51,7 @@ export async function WishlistPageLoader({
             deleteGift={deleteGift}
             gifts={gifts}
             importAmazonWishlist={importAmazonWishlist.bind(null, wishlist.id)}
+            updateGift={updateGift}
           >
             <OwnerWishlist wishlistId={wishlist.id} />
           </GiftsProvider>
