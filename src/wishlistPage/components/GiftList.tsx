@@ -21,7 +21,7 @@ export function GiftList({
 
 export function GiftListItem({ children }: { children: ReactNode }) {
   return (
-    <li className="flex items-start justify-between gap-4 rounded-3xl bg-surface p-4 shadow-sm group-data-[view=grid]:flex-col group-data-[view=grid]:items-stretch">
+    <li className="flex min-w-0 items-start justify-between gap-4 rounded-3xl bg-surface p-4 shadow-sm group-data-[view=grid]:flex-col group-data-[view=grid]:items-stretch">
       {children}
     </li>
   );

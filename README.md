@@ -14,15 +14,28 @@ Architecture: one domain per database entity (`users`, `wishlists`, `gifts`), ea
 - [x] Every list is visible to logged-in members, with a share link
 - [x] "I'll buy it" / "Cancel my purchase", never shown to the list owner
 - [x] English / French (`/fr`)
-- [ ] Vercel hosting + Neon database
+- [x] Vercel hosting + Neon database
 
 ## Getting started
 
 ```sh
 vercel link
-vercel integration add neon
-vercel env pull .env.local
+vercel env pull .env.local   # production database, read by `next build` / `next start`
 pnpm install
-pnpm db:push
-pnpm dev
 ```
+
+Local development runs against a `dev` branch of the Neon database, never production. Create `.env.development.local` (git-ignored, never overwritten by `vercel env pull`) with the `dev` branch connection strings from the Neon console:
+
+```sh
+DATABASE_URL=postgresql://…-pooler…/neondb?sslmode=require   # pooled
+DATABASE_URL_UNPOOLED=postgresql://…/neondb?sslmode=require  # direct
+```
+
+Then:
+
+```sh
+pnpm db:push   # applies the schema to the dev branch
+pnpm dev       # http://localhost:3000, on the dev branch
+```
+
+Schema changes reach production with `pnpm db:push:production`, right before pushing the code that needs them.

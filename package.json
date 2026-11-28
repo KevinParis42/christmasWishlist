@@ -11,7 +11,8 @@
     "check": "next typegen && tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "db:push": "drizzle-kit push"
+    "db:push": "drizzle-kit push",
+    "db:push:production": "DATABASE_ENV_FILE=.env.local drizzle-kit push"
   },
   "packageManager": "pnpm@12.21.0",
   "dependencies": {

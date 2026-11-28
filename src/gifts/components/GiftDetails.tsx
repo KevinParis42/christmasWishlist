@@ -15,7 +15,7 @@ export function GiftDetails({
   const translate = useTranslate();
 
   return (
-    <div className="flex min-w-0 items-start gap-3 group-data-[view=grid]:flex-col">
+    <div className="flex min-w-0 flex-1 items-start gap-3 group-data-[view=grid]:flex-col group-data-[view=grid]:items-stretch">
       {(gift.imageUrl || isBought) && (
         <GiftThumbnail
           imageUrl={gift.imageUrl}
@@ -24,7 +24,7 @@ export function GiftDetails({
         />
       )}
       <div
-        className={`flex min-w-0 flex-col gap-1 ${isBought ? 'opacity-60' : ''}`}
+        className={`flex min-w-0 flex-1 flex-col gap-1 ${isBought ? 'opacity-60' : ''}`}
       >
         <GiftTitle title={gift.title} url={gift.url} />
         {gift.price && (
@@ -33,7 +33,7 @@ export function GiftDetails({
           </span>
         )}
         {gift.note && (
-          <p className="whitespace-pre-line text-sm text-pine-muted">
+          <p className="whitespace-pre-line break-words text-sm text-pine-muted">
             {gift.note}
           </p>
         )}

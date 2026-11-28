@@ -23,7 +23,7 @@ export function GiftPurchaseControl({ giftId }: { giftId: number }) {
   }
   if (giftPurchase.purchasedById !== currentUser?.id) {
     return (
-      <span className="shrink-0 rounded-full bg-sand px-3 py-1 text-sm text-pine-muted">
+      <span className="shrink-0 self-start rounded-full bg-sand px-3 py-1 text-sm text-pine-muted">
         {translate('Bought by {buyerName}', { buyerName })}
       </span>
     );
