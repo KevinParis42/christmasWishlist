@@ -12,9 +12,9 @@ import type { Language } from '@/i18n/types';
 import { getUsersByIds } from '@/users/queries/getUsersByIds';
 import { requireCurrentUser } from '@/users/queries/requireCurrentUser';
 import { UsersProvider } from '@/users/UsersProvider';
-import { OwnerWishlist } from '@/wishlistPage/components/OwnerWishlist';
-import { VisitorWishlist } from '@/wishlistPage/components/VisitorWishlist';
 import { deleteWishlist } from '@/wishlists/actions/deleteWishlist';
+import { OwnerWishlist } from '@/wishlists/page/components/OwnerWishlist';
+import { VisitorWishlist } from '@/wishlists/page/components/VisitorWishlist';
 import { getWishlist } from '@/wishlists/queries/getWishlist';
 import { WishlistsProvider } from '@/wishlists/WishlistsProvider';
 

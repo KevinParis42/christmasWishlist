@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 
-import type { GiftView } from '@/wishlistPage/types';
+import type { GiftView } from '@/wishlists/page/types';
 
 export function GiftList({
   children,

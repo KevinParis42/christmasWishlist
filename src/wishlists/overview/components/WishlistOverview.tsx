@@ -4,8 +4,8 @@ import type { ReactNode } from 'react';
 
 import { useTranslate } from '@/i18n/useTranslate';
 import { useCurrentUser } from '@/users/UsersProvider';
-import { WishlistCard } from '@/wishlistOverview/components/WishlistCard';
 import { CreateWishlistForm } from '@/wishlists/components/CreateWishlistForm';
+import { WishlistCard } from '@/wishlists/overview/components/WishlistCard';
 import { useWishlists } from '@/wishlists/WishlistsProvider';
 
 export function WishlistOverview() {

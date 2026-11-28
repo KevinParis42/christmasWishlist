@@ -7,10 +7,10 @@ import type { Gift } from '@/gifts/types';
 import { sortGifts } from '@/gifts/utils/sortGifts';
 import { useTranslate } from '@/i18n/useTranslate';
 import { useUserDisplayName } from '@/users/UsersProvider';
-import { GiftList, GiftListItem } from '@/wishlistPage/components/GiftList';
-import { GiftListToolbar } from '@/wishlistPage/components/GiftListToolbar';
-import { GiftPurchaseControl } from '@/wishlistPage/components/GiftPurchaseControl';
-import { useGiftListDisplay } from '@/wishlistPage/useGiftListDisplay';
+import { GiftList, GiftListItem } from '@/wishlists/page/components/GiftList';
+import { GiftListToolbar } from '@/wishlists/page/components/GiftListToolbar';
+import { GiftPurchaseControl } from '@/wishlists/page/components/GiftPurchaseControl';
+import { useGiftListDisplay } from '@/wishlists/page/useGiftListDisplay';
 import { useWishlist } from '@/wishlists/WishlistsProvider';
 
 export function VisitorWishlist({ wishlistId }: { wishlistId: number }) {

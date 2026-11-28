@@ -4,8 +4,8 @@ import type { Language } from '@/i18n/types';
 import { getUsersByIds } from '@/users/queries/getUsersByIds';
 import { requireCurrentUser } from '@/users/queries/requireCurrentUser';
 import { UsersProvider } from '@/users/UsersProvider';
-import { WishlistOverview } from '@/wishlistOverview/components/WishlistOverview';
 import { createWishlist } from '@/wishlists/actions/createWishlist';
+import { WishlistOverview } from '@/wishlists/overview/components/WishlistOverview';
 import { getWishlists } from '@/wishlists/queries/getWishlists';
 import { WishlistsProvider } from '@/wishlists/WishlistsProvider';
 

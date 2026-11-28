@@ -1,5 +1,5 @@
 import { getLanguageFromParams } from '@/i18n/getLanguageFromParams';
-import { WishlistPageLoader } from '@/wishlistPage/WishlistPageLoader';
+import { WishlistPageLoader } from '@/wishlists/page/WishlistPageLoader';
 
 export default async function WishlistPage({
   params,

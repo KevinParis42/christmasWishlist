@@ -3,8 +3,8 @@
 import { useSearchParams } from 'next/navigation';
 
 import { GIFT_SORTS } from '@/gifts/constants';
-import { GIFT_VIEWS } from '@/wishlistPage/constants';
-import type { GiftListDisplay } from '@/wishlistPage/types';
+import { GIFT_VIEWS } from '@/wishlists/page/constants';
+import type { GiftListDisplay } from '@/wishlists/page/types';
 
 export function useGiftListDisplay(): GiftListDisplay {
   const searchParams = useSearchParams();

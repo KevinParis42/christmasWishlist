@@ -4,9 +4,9 @@ import Link from 'next/link';
 import type { ReactNode } from 'react';
 
 import { useTranslate } from '@/i18n/useTranslate';
-import type { GiftListDisplay } from '@/wishlistPage/types';
-import { useGiftListDisplay } from '@/wishlistPage/useGiftListDisplay';
-import { getGiftListDisplayHref } from '@/wishlistPage/utils/getGiftListDisplayHref';
+import type { GiftListDisplay } from '@/wishlists/page/types';
+import { useGiftListDisplay } from '@/wishlists/page/useGiftListDisplay';
+import { getGiftListDisplayHref } from '@/wishlists/page/utils/getGiftListDisplayHref';
 
 export function GiftListToolbar() {
   const translate = useTranslate();

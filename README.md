@@ -4,7 +4,7 @@ Everyone creates their own gift lists (with links), and other members reserve wh
 
 Stack: Next.js 16 (App Router, Cache Components), Drizzle + Neon Postgres, custom auth (scrypt + database sessions), English/French UI, hosted on Vercel.
 
-Architecture: one domain per database entity (`users`, `wishlists`, `gifts`), each exposing its data through a provider + hooks, and aggregation domains (`wishlistOverview`, `wishlistPage`) that load several domains. See `CLAUDE.md`.
+Architecture: one domain per database entity (`users`, `wishlists`, `gifts`), each exposing its data through a provider + hooks, and page sub-folders (`wishlists/overview`, `wishlists/page`) that load several domains. See `CLAUDE.md`.
 
 ## MVP
 

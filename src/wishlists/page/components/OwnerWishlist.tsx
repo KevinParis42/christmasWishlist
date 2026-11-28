@@ -8,11 +8,11 @@ import { ImportAmazonWishlistForm } from '@/gifts/components/ImportAmazonWishlis
 import { useWishlistGifts } from '@/gifts/GiftsProvider';
 import { sortGifts } from '@/gifts/utils/sortGifts';
 import { useTranslate } from '@/i18n/useTranslate';
-import { GiftList, GiftListItem } from '@/wishlistPage/components/GiftList';
-import { GiftListToolbar } from '@/wishlistPage/components/GiftListToolbar';
-import { useGiftListDisplay } from '@/wishlistPage/useGiftListDisplay';
 import { DeleteWishlistButton } from '@/wishlists/components/DeleteWishlistButton';
 import { ShareLinkButton } from '@/wishlists/components/ShareLinkButton';
+import { GiftList, GiftListItem } from '@/wishlists/page/components/GiftList';
+import { GiftListToolbar } from '@/wishlists/page/components/GiftListToolbar';
+import { useGiftListDisplay } from '@/wishlists/page/useGiftListDisplay';
 import { useWishlist } from '@/wishlists/WishlistsProvider';
 
 export function OwnerWishlist({ wishlistId }: { wishlistId: number }) {
