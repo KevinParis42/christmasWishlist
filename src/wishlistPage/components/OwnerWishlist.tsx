@@ -5,8 +5,11 @@ import { DeleteGiftButton } from '@/gifts/components/DeleteGiftButton';
 import { GiftDetails } from '@/gifts/components/GiftDetails';
 import { ImportAmazonWishlistForm } from '@/gifts/components/ImportAmazonWishlistForm';
 import { useWishlistGifts } from '@/gifts/GiftsProvider';
+import { sortGifts } from '@/gifts/utils/sortGifts';
 import { useTranslate } from '@/i18n/useTranslate';
 import { GiftList, GiftListItem } from '@/wishlistPage/components/GiftList';
+import { GiftListToolbar } from '@/wishlistPage/components/GiftListToolbar';
+import { useGiftListDisplay } from '@/wishlistPage/useGiftListDisplay';
 import { DeleteWishlistButton } from '@/wishlists/components/DeleteWishlistButton';
 import { ShareLinkButton } from '@/wishlists/components/ShareLinkButton';
 import { useWishlist } from '@/wishlists/WishlistsProvider';
@@ -14,7 +17,8 @@ import { useWishlist } from '@/wishlists/WishlistsProvider';
 export function OwnerWishlist({ wishlistId }: { wishlistId: number }) {
   const translate = useTranslate();
   const wishlist = useWishlist(wishlistId);
-  const gifts = useWishlistGifts(wishlistId);
+  const { sort, view } = useGiftListDisplay();
+  const gifts = sortGifts(useWishlistGifts(wishlistId), sort);
   if (!wishlist) {
     return null;
   }
@@ -37,7 +41,8 @@ export function OwnerWishlist({ wishlistId }: { wishlistId: number }) {
           {translate('No gifts yet. Add your first wish below.')}
         </p>
       )}
-      <GiftList>
+      <GiftListToolbar />
+      <GiftList view={view}>
         {gifts.map((gift) => (
           <GiftListItem key={gift.id}>
             <GiftDetails gift={gift} />

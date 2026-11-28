@@ -1,3 +1,4 @@
+import type { GIFT_SORTS } from '@/gifts/constants';
 import type { TranslationKey } from '@/i18n/types';
 
 export type Gift = {
@@ -29,3 +30,5 @@ export type AmazonWishlistGift = {
   title: string;
   url: string;
 };
+
+export type GiftSort = (typeof GIFT_SORTS)[number];

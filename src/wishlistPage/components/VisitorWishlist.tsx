@@ -3,16 +3,20 @@
 import { GiftDetails } from '@/gifts/components/GiftDetails';
 import { useGiftPurchase, useWishlistGifts } from '@/gifts/GiftsProvider';
 import type { Gift } from '@/gifts/types';
+import { sortGifts } from '@/gifts/utils/sortGifts';
 import { useTranslate } from '@/i18n/useTranslate';
 import { useUserDisplayName } from '@/users/UsersProvider';
 import { GiftList, GiftListItem } from '@/wishlistPage/components/GiftList';
+import { GiftListToolbar } from '@/wishlistPage/components/GiftListToolbar';
 import { GiftPurchaseControl } from '@/wishlistPage/components/GiftPurchaseControl';
+import { useGiftListDisplay } from '@/wishlistPage/useGiftListDisplay';
 import { useWishlist } from '@/wishlists/WishlistsProvider';
 
 export function VisitorWishlist({ wishlistId }: { wishlistId: number }) {
   const translate = useTranslate();
   const wishlist = useWishlist(wishlistId);
-  const gifts = useWishlistGifts(wishlistId);
+  const { sort, view } = useGiftListDisplay();
+  const gifts = sortGifts(useWishlistGifts(wishlistId), sort);
   const ownerName =
     useUserDisplayName(wishlist?.ownerId ?? null) ?? translate('Someone');
   if (!wishlist) {
@@ -35,7 +39,8 @@ export function VisitorWishlist({ wishlistId }: { wishlistId: number }) {
           {translate("{ownerName} hasn't added any gift yet.", { ownerName })}
         </p>
       )}
-      <GiftList>
+      <GiftListToolbar />
+      <GiftList view={view}>
         {gifts.map((gift) => (
           <VisitorGiftListItem gift={gift} key={gift.id} />
         ))}

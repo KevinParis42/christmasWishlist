@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import { userEvent } from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 
@@ -7,6 +7,12 @@ import { UsersProvider } from '@/users/UsersProvider';
 import { WishlistsProvider } from '@/wishlists/WishlistsProvider';
 
 import { OwnerWishlist } from './OwnerWishlist';
+
+function getDisplayedGiftTitles() {
+  return screen
+    .getAllByRole('listitem')
+    .map((item) => within(item).getByRole('link').textContent);
+}
 
 describe('OwnerWishlist', () => {
   it('shows the gifts with no purchase action or status', () => {
@@ -194,6 +200,212 @@ describe('OwnerWishlist', () => {
     expect(await screen.findByRole('alert')).toHaveTextContent(
       'This is not an Amazon wishlist link'
     );
+  });
+
+  it('lists the gifts oldest first by default', () => {
+    render(
+      <WishlistsProvider
+        wishlists={[{ id: 3, ownerId: 1, title: 'Christmas 2026' }]}
+      >
+        <GiftsProvider
+          gifts={[
+            {
+              id: 7,
+              imageUrl: null,
+              note: null,
+              price: '€49.99',
+              title: 'LEGO Icons Flower Bouquet',
+              url: 'https://www.lego.com/en-gb/product/flower-bouquet-10280',
+              wishlistId: 3,
+            },
+            {
+              id: 8,
+              imageUrl: null,
+              note: null,
+              price: '25,99 €',
+              title: "Dingo Disc, Jeu d'équilibre et de dextérité",
+              url: 'https://www.amazon.fr/dp/B0FWRWT95X',
+              wishlistId: 3,
+            },
+          ]}
+        >
+          <OwnerWishlist wishlistId={3} />
+        </GiftsProvider>
+      </WishlistsProvider>
+    );
+
+    expect(getDisplayedGiftTitles()).toEqual([
+      'LEGO Icons Flower Bouquet ↗',
+      "Dingo Disc, Jeu d'équilibre et de dextérité ↗",
+    ]);
+    expect(screen.getByRole('link', { name: 'Oldest first' })).toHaveAttribute(
+      'aria-current',
+      'true'
+    );
+    expect(screen.getByRole('link', { name: 'List' })).toHaveAttribute(
+      'aria-current',
+      'true'
+    );
+  });
+
+  it('lists the newest gifts first when the URL asks for it', () => {
+    window.history.replaceState(null, '', '/wishlists/3?sort=newest');
+    render(
+      <WishlistsProvider
+        wishlists={[{ id: 3, ownerId: 1, title: 'Christmas 2026' }]}
+      >
+        <GiftsProvider
+          gifts={[
+            {
+              id: 7,
+              imageUrl: null,
+              note: null,
+              price: '€49.99',
+              title: 'LEGO Icons Flower Bouquet',
+              url: 'https://www.lego.com/en-gb/product/flower-bouquet-10280',
+              wishlistId: 3,
+            },
+            {
+              id: 8,
+              imageUrl: null,
+              note: null,
+              price: '25,99 €',
+              title: "Dingo Disc, Jeu d'équilibre et de dextérité",
+              url: 'https://www.amazon.fr/dp/B0FWRWT95X',
+              wishlistId: 3,
+            },
+          ]}
+        >
+          <OwnerWishlist wishlistId={3} />
+        </GiftsProvider>
+      </WishlistsProvider>
+    );
+
+    expect(getDisplayedGiftTitles()).toEqual([
+      "Dingo Disc, Jeu d'équilibre et de dextérité ↗",
+      'LEGO Icons Flower Bouquet ↗',
+    ]);
+  });
+
+  it('sorts the gifts by price, the ones without a price last', () => {
+    window.history.replaceState(null, '', '/wishlists/3?sort=price-ascending');
+    render(
+      <WishlistsProvider
+        wishlists={[{ id: 3, ownerId: 1, title: 'Christmas 2026' }]}
+      >
+        <GiftsProvider
+          gifts={[
+            {
+              id: 6,
+              imageUrl: null,
+              note: null,
+              price: null,
+              title: 'Sony WH-1000XM5 headphones',
+              url: 'https://electronics.sony.com/audio/headphones/headband/p/wh1000xm5-b',
+              wishlistId: 3,
+            },
+            {
+              id: 7,
+              imageUrl: null,
+              note: null,
+              price: '€49.99',
+              title: 'LEGO Icons Flower Bouquet',
+              url: 'https://www.lego.com/en-gb/product/flower-bouquet-10280',
+              wishlistId: 3,
+            },
+            {
+              id: 8,
+              imageUrl: null,
+              note: null,
+              price: '25,99 €',
+              title: "Dingo Disc, Jeu d'équilibre et de dextérité",
+              url: 'https://www.amazon.fr/dp/B0FWRWT95X',
+              wishlistId: 3,
+            },
+          ]}
+        >
+          <OwnerWishlist wishlistId={3} />
+        </GiftsProvider>
+      </WishlistsProvider>
+    );
+
+    expect(getDisplayedGiftTitles()).toEqual([
+      "Dingo Disc, Jeu d'équilibre et de dextérité ↗",
+      'LEGO Icons Flower Bouquet ↗',
+      'Sony WH-1000XM5 headphones ↗',
+    ]);
+  });
+
+  it('sorts the gifts by decreasing price, the ones without a price last', () => {
+    window.history.replaceState(null, '', '/wishlists/3?sort=price-descending');
+    render(
+      <WishlistsProvider
+        wishlists={[{ id: 3, ownerId: 1, title: 'Christmas 2026' }]}
+      >
+        <GiftsProvider
+          gifts={[
+            {
+              id: 6,
+              imageUrl: null,
+              note: null,
+              price: null,
+              title: 'Sony WH-1000XM5 headphones',
+              url: 'https://electronics.sony.com/audio/headphones/headband/p/wh1000xm5-b',
+              wishlistId: 3,
+            },
+            {
+              id: 7,
+              imageUrl: null,
+              note: null,
+              price: '25,99 €',
+              title: "Dingo Disc, Jeu d'équilibre et de dextérité",
+              url: 'https://www.amazon.fr/dp/B0FWRWT95X',
+              wishlistId: 3,
+            },
+            {
+              id: 8,
+              imageUrl: null,
+              note: null,
+              price: '1 199,00 €',
+              title: 'Apple iPad Air 13 pouces (M3)',
+              url: 'https://www.apple.com/fr/shop/buy-ipad/ipad-air',
+              wishlistId: 3,
+            },
+          ]}
+        >
+          <OwnerWishlist wishlistId={3} />
+        </GiftsProvider>
+      </WishlistsProvider>
+    );
+
+    expect(getDisplayedGiftTitles()).toEqual([
+      'Apple iPad Air 13 pouces (M3) ↗',
+      "Dingo Disc, Jeu d'équilibre et de dextérité ↗",
+      'Sony WH-1000XM5 headphones ↗',
+    ]);
+  });
+
+  it('switches to the grid view and keeps the chosen sort', () => {
+    window.history.replaceState(null, '', '/wishlists/3?view=grid&sort=newest');
+    render(
+      <WishlistsProvider
+        wishlists={[{ id: 3, ownerId: 1, title: 'Christmas 2026' }]}
+      >
+        <OwnerWishlist wishlistId={3} />
+      </WishlistsProvider>
+    );
+
+    expect(screen.getByRole('link', { name: 'Grid' })).toHaveAttribute(
+      'aria-current',
+      'true'
+    );
+    expect(screen.getByRole('link', { name: 'List' })).toHaveAttribute(
+      'href',
+      '?sort=newest'
+    );
+    expect(
+      screen.getByRole('link', { name: 'Price: high to low' })
+    ).toHaveAttribute('href', '?view=grid&sort=price-descending');
   });
 
   it('deletes a gift', async () => {
