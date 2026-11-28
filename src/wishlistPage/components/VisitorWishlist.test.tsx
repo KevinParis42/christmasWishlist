@@ -44,7 +44,7 @@ describe('VisitorWishlist', () => {
       screen.getByText("Léa's list. Léa can't see which gifts are bought.")
     ).toBeInTheDocument();
     expect(
-      screen.getByRole('link', { name: 'LEGO Icons Flower Bouquet ↗' })
+      screen.getByRole('link', { name: 'LEGO Icons Flower Bouquet' })
     ).toHaveAttribute(
       'href',
       'https://www.lego.com/en-gb/product/flower-bouquet-10280'

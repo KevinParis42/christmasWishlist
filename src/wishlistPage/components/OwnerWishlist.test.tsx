@@ -47,7 +47,7 @@ describe('OwnerWishlist', () => {
       screen.getByRole('heading', { name: 'Christmas 2026' })
     ).toBeInTheDocument();
     expect(
-      screen.getByRole('link', { name: 'LEGO Icons Flower Bouquet ↗' })
+      screen.getByRole('link', { name: 'LEGO Icons Flower Bouquet' })
     ).toBeInTheDocument();
     expect(screen.getByText('The 10280 model')).toBeInTheDocument();
     expect(screen.queryByText(/Bought/)).not.toBeInTheDocument();

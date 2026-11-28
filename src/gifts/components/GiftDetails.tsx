@@ -86,16 +86,24 @@ function BoughtGiftBadge() {
 
 function GiftTitle({ title, url }: { title: string; url: string | null }) {
   if (!url) {
-    return <span className="font-serif font-bold">{title}</span>;
+    return (
+      <span className="truncate font-serif font-bold" title={title}>
+        {title}
+      </span>
+    );
   }
   return (
     <a
-      className="font-serif font-bold break-words hover:text-berry hover:underline"
+      className="flex min-w-0 font-serif font-bold hover:text-berry hover:underline"
       href={url}
       rel="noopener noreferrer nofollow"
       target="_blank"
+      title={title}
     >
-      {title} ↗
+      <span className="truncate">{title}</span>
+      <span aria-hidden className="shrink-0 whitespace-pre">
+        {' ↗'}
+      </span>
     </a>
   );
 }
