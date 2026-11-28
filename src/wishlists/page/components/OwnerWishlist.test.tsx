@@ -202,7 +202,7 @@ describe('OwnerWishlist', () => {
     );
   });
 
-  it('lists the gifts oldest first by default', () => {
+  it('shows the gifts as a grid, cheapest first, by default', () => {
     render(
       <WishlistsProvider
         wishlists={[{ id: 3, ownerId: 1, title: 'Christmas 2026' }]}
@@ -235,14 +235,13 @@ describe('OwnerWishlist', () => {
     );
 
     expect(getDisplayedGiftTitles()).toEqual([
-      'LEGO Icons Flower Bouquet ↗',
       "Dingo Disc, Jeu d'équilibre et de dextérité ↗",
+      'LEGO Icons Flower Bouquet ↗',
     ]);
-    expect(screen.getByRole('link', { name: 'Oldest first' })).toHaveAttribute(
-      'aria-current',
-      'true'
-    );
-    expect(screen.getByRole('link', { name: 'List' })).toHaveAttribute(
+    expect(
+      screen.getByRole('link', { name: 'Price: low to high' })
+    ).toHaveAttribute('aria-current', 'true');
+    expect(screen.getByRole('link', { name: 'Grid' })).toHaveAttribute(
       'aria-current',
       'true'
     );
@@ -385,8 +384,8 @@ describe('OwnerWishlist', () => {
     ]);
   });
 
-  it('switches to the grid view and keeps the chosen sort', () => {
-    window.history.replaceState(null, '', '/wishlists/3?view=grid&sort=newest');
+  it('switches to the list view and keeps the chosen sort', () => {
+    window.history.replaceState(null, '', '/wishlists/3?view=list&sort=newest');
     render(
       <WishlistsProvider
         wishlists={[{ id: 3, ownerId: 1, title: 'Christmas 2026' }]}
@@ -395,17 +394,21 @@ describe('OwnerWishlist', () => {
       </WishlistsProvider>
     );
 
-    expect(screen.getByRole('link', { name: 'Grid' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: 'List' })).toHaveAttribute(
       'aria-current',
       'true'
     );
-    expect(screen.getByRole('link', { name: 'List' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: 'Grid' })).toHaveAttribute(
       'href',
       '?sort=newest'
     );
     expect(
-      screen.getByRole('link', { name: 'Price: high to low' })
-    ).toHaveAttribute('href', '?view=grid&sort=price-descending');
+      screen.getByRole('link', { name: 'Price: low to high' })
+    ).toHaveAttribute('href', '?view=list');
+    expect(screen.getByRole('link', { name: 'Oldest first' })).toHaveAttribute(
+      'href',
+      '?view=list&sort=oldest'
+    );
   });
 
   it('edits a gift in place', async () => {
