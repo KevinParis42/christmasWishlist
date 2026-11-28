@@ -384,6 +384,32 @@ describe('OwnerWishlist', () => {
     ]);
   });
 
+  it('offers the default layout and sort first', () => {
+    render(
+      <WishlistsProvider
+        wishlists={[{ id: 3, ownerId: 1, title: 'Christmas 2026' }]}
+      >
+        <OwnerWishlist wishlistId={3} />
+      </WishlistsProvider>
+    );
+
+    expect(
+      within(screen.getByRole('navigation', { name: 'Layout' }))
+        .getAllByRole('link')
+        .map((link) => link.textContent)
+    ).toEqual(['Grid', 'List']);
+    expect(
+      within(screen.getByRole('navigation', { name: 'Sort' }))
+        .getAllByRole('link')
+        .map((link) => link.textContent)
+    ).toEqual([
+      'Price: low to high',
+      'Price: high to low',
+      'Oldest first',
+      'Newest first',
+    ]);
+  });
+
   it('switches to the list view and keeps the chosen sort', () => {
     window.history.replaceState(null, '', '/wishlists/3?view=list&sort=newest');
     render(

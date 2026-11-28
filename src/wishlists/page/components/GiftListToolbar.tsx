@@ -15,25 +15,25 @@ export function GiftListToolbar() {
   return (
     <div className="flex flex-wrap items-center justify-between gap-3 text-sm">
       <ToolbarGroup label={translate('Layout')}>
-        <DisplayLink display={{ ...display, view: 'list' }}>
-          {translate('List')}
-        </DisplayLink>
         <DisplayLink display={{ ...display, view: 'grid' }}>
           {translate('Grid')}
         </DisplayLink>
+        <DisplayLink display={{ ...display, view: 'list' }}>
+          {translate('List')}
+        </DisplayLink>
       </ToolbarGroup>
       <ToolbarGroup label={translate('Sort')}>
-        <DisplayLink display={{ ...display, sort: 'oldest' }}>
-          {translate('Oldest first')}
-        </DisplayLink>
-        <DisplayLink display={{ ...display, sort: 'newest' }}>
-          {translate('Newest first')}
-        </DisplayLink>
         <DisplayLink display={{ ...display, sort: 'price-ascending' }}>
           {translate('Price: low to high')}
         </DisplayLink>
         <DisplayLink display={{ ...display, sort: 'price-descending' }}>
           {translate('Price: high to low')}
+        </DisplayLink>
+        <DisplayLink display={{ ...display, sort: 'oldest' }}>
+          {translate('Oldest first')}
+        </DisplayLink>
+        <DisplayLink display={{ ...display, sort: 'newest' }}>
+          {translate('Newest first')}
         </DisplayLink>
       </ToolbarGroup>
     </div>

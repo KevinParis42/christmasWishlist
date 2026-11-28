@@ -1,6 +1,6 @@
 import type { GiftListDisplay } from '@/wishlists/page/types';
 
-export const GIFT_VIEWS = ['list', 'grid'] as const;
+export const GIFT_VIEWS = ['grid', 'list'] as const;
 
 export const DEFAULT_GIFT_LIST_DISPLAY: GiftListDisplay = {
   sort: 'price-ascending',
