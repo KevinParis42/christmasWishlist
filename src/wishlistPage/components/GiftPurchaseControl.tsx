@@ -23,14 +23,14 @@ export function GiftPurchaseControl({ giftId }: { giftId: number }) {
   }
   if (giftPurchase.purchasedById !== currentUser?.id) {
     return (
-      <span className="shrink-0 rounded-full bg-zinc-100 px-3 py-1 text-sm text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">
+      <span className="shrink-0 rounded-full bg-sand px-3 py-1 text-sm text-pine-muted">
         {translate('Bought by {buyerName}', { buyerName })}
       </span>
     );
   }
   return (
     <div className="flex shrink-0 flex-col items-end gap-2">
-      <span className="rounded-full bg-green-100 px-3 py-1 text-sm text-green-800 dark:bg-green-900 dark:text-green-100">
+      <span className="rounded-full bg-holly-light px-3 py-1 text-sm text-holly">
         {translate('You bought it')}
       </span>
       <form action={cancelGiftPurchase.bind(null, giftId)}>

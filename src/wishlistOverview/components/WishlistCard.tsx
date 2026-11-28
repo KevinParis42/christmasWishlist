@@ -18,11 +18,11 @@ export function WishlistCard({ wishlist }: { wishlist: Wishlist }) {
   return (
     <li>
       <Link
-        className="flex flex-col gap-1 rounded-xl border border-zinc-200 p-4 hover:border-red-400 dark:border-zinc-800"
+        className="flex flex-col gap-1 rounded-3xl bg-surface p-5 shadow-sm ring-berry hover:ring-2"
         href={localizePath(`/wishlists/${wishlist.id}`)}
       >
-        <span className="font-medium">{wishlist.title}</span>
-        <span className="text-sm text-zinc-500">
+        <span className="font-serif text-lg font-bold">{wishlist.title}</span>
+        <span className="text-sm text-pine-muted">
           {giftCount > 1
             ? translate('{ownerName} · {giftCount} gifts', {
                 giftCount,

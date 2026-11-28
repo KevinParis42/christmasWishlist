@@ -8,8 +8,8 @@ export function AuthCard({
   title: string;
 }) {
   return (
-    <section className="mx-auto flex w-full max-w-sm flex-col gap-4 rounded-2xl border border-zinc-200 p-6 dark:border-zinc-800">
-      <h1 className="text-xl font-semibold">{title}</h1>
+    <section className="mx-auto flex w-full max-w-sm flex-col gap-4 rounded-3xl bg-surface p-6 shadow-sm">
+      <h1 className="font-serif text-2xl font-bold">{title}</h1>
       {children}
     </section>
   );

@@ -2,6 +2,7 @@
 
 import { useActionState } from 'react';
 
+import { Panel } from '@/components/Panel';
 import { SubmitButton } from '@/components/SubmitButton';
 import { TextField } from '@/components/TextField';
 import { useGifts } from '@/gifts/GiftsProvider';
@@ -16,9 +17,8 @@ export function ImportAmazonWishlistForm() {
   );
 
   return (
-    <section className="flex flex-col gap-3 rounded-xl border border-zinc-200 p-4 dark:border-zinc-800">
-      <h2 className="font-semibold">{translate('Import from Amazon')}</h2>
-      <p className="text-sm text-zinc-500">
+    <Panel title={translate('Import from Amazon')}>
+      <p className="text-sm text-pine-muted">
         {translate(
           'Paste the share link of a public Amazon wishlist. Gifts already in your list are skipped.'
         )}
@@ -32,15 +32,12 @@ export function ImportAmazonWishlistForm() {
           type="text"
         />
         {errorKey && (
-          <p className="text-sm text-red-600" role="alert">
+          <p className="text-sm text-berry" role="alert">
             {translate(errorKey)}
           </p>
         )}
         {importedGiftCount !== null && (
-          <p
-            className="text-sm text-green-700 dark:text-green-400"
-            role="status"
-          >
+          <p className="text-sm text-holly" role="status">
             {translate('Gifts imported: {count}', {
               count: importedGiftCount,
             })}
@@ -48,6 +45,6 @@ export function ImportAmazonWishlistForm() {
         )}
         <SubmitButton variant="secondary">{translate('Import')}</SubmitButton>
       </form>
-    </section>
+    </Panel>
   );
 }

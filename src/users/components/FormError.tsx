@@ -10,7 +10,7 @@ export function FormError({ errorKey }: AuthFormState) {
     return null;
   }
   return (
-    <p className="text-sm text-red-600" role="alert">
+    <p className="text-sm text-berry" role="alert">
       {translate(errorKey, { minimumLength: MINIMUM_PASSWORD_LENGTH })}
     </p>
   );

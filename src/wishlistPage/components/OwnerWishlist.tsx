@@ -1,5 +1,6 @@
 'use client';
 
+import { PageTitle } from '@/components/PageTitle';
 import { AddGiftForm } from '@/gifts/components/AddGiftForm';
 import { DeleteGiftButton } from '@/gifts/components/DeleteGiftButton';
 import { GiftDetails } from '@/gifts/components/GiftDetails';
@@ -27,8 +28,8 @@ export function OwnerWishlist({ wishlistId }: { wishlistId: number }) {
     <div className="flex flex-col gap-8">
       <header className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-semibold">{wishlist.title}</h1>
-          <p className="text-sm text-zinc-500">
+          <PageTitle>{wishlist.title}</PageTitle>
+          <p className="text-sm text-pine-muted">
             {translate(
               'Your list. What your loved ones buy stays a surprise 🤫'
             )}
@@ -37,7 +38,7 @@ export function OwnerWishlist({ wishlistId }: { wishlistId: number }) {
         <ShareLinkButton />
       </header>
       {gifts.length === 0 && (
-        <p className="text-sm text-zinc-500">
+        <p className="text-sm text-pine-muted">
           {translate('No gifts yet. Add your first wish below.')}
         </p>
       )}

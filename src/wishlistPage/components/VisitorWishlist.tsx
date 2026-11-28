@@ -1,5 +1,6 @@
 'use client';
 
+import { PageTitle } from '@/components/PageTitle';
 import { GiftDetails } from '@/gifts/components/GiftDetails';
 import { useGiftPurchase, useWishlistGifts } from '@/gifts/GiftsProvider';
 import type { Gift } from '@/gifts/types';
@@ -26,8 +27,8 @@ export function VisitorWishlist({ wishlistId }: { wishlistId: number }) {
   return (
     <div className="flex flex-col gap-8">
       <header>
-        <h1 className="text-2xl font-semibold">{wishlist.title}</h1>
-        <p className="text-sm text-zinc-500">
+        <PageTitle>{wishlist.title}</PageTitle>
+        <p className="text-sm text-pine-muted">
           {translate(
             "{ownerName}'s list. {ownerName} can't see which gifts are bought.",
             { ownerName }
@@ -35,7 +36,7 @@ export function VisitorWishlist({ wishlistId }: { wishlistId: number }) {
         </p>
       </header>
       {gifts.length === 0 && (
-        <p className="text-sm text-zinc-500">
+        <p className="text-sm text-pine-muted">
           {translate("{ownerName} hasn't added any gift yet.", { ownerName })}
         </p>
       )}

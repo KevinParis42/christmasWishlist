@@ -6,11 +6,9 @@ import { useFormStatus } from 'react-dom';
 import { Spinner } from '@/components/Spinner';
 
 const VARIANT_CLASS_NAMES = {
-  danger:
-    'border border-red-300 text-red-700 hover:bg-red-50 dark:border-red-800 dark:text-red-300 dark:hover:bg-red-950',
-  primary: 'bg-red-700 text-white hover:bg-red-800',
-  secondary:
-    'border border-zinc-300 hover:bg-zinc-100 dark:border-zinc-700 dark:hover:bg-zinc-800',
+  danger: 'border border-berry text-berry hover:bg-berry hover:text-white',
+  primary: 'bg-berry text-white hover:bg-berry-dark',
+  secondary: 'border border-pine bg-surface hover:bg-pine hover:text-white',
 };
 
 export function SubmitButton({
@@ -25,7 +23,7 @@ export function SubmitButton({
   return (
     <button
       aria-busy={isSubmitting}
-      className={`flex items-center justify-center gap-2 rounded-lg px-3 py-2 text-sm font-medium disabled:opacity-60 ${VARIANT_CLASS_NAMES[variant]}`}
+      className={`flex items-center justify-center gap-2 rounded-full px-4 py-2 text-sm font-medium disabled:opacity-60 ${VARIANT_CLASS_NAMES[variant]}`}
       disabled={isSubmitting}
       type="submit"
     >

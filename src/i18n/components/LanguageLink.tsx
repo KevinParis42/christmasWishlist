@@ -15,7 +15,7 @@ export function LanguageLink({
     <a
       aria-current={isCurrent ? 'page' : undefined}
       aria-label={label}
-      className="rounded p-1 opacity-50 hover:opacity-100 aria-[current=page]:opacity-100 aria-[current=page]:ring-2 aria-[current=page]:ring-amber-400"
+      className="rounded p-1 opacity-50 hover:opacity-100 aria-[current=page]:opacity-100 aria-[current=page]:ring-2 aria-[current=page]:ring-berry"
       href={href}
     >
       {children}

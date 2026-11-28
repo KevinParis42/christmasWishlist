@@ -1,5 +1,6 @@
 'use client';
 
+import { Panel } from '@/components/Panel';
 import { SubmitButton } from '@/components/SubmitButton';
 import { TextField } from '@/components/TextField';
 import {
@@ -15,8 +16,7 @@ export function AddGiftForm() {
   const { addGift } = useGifts();
 
   return (
-    <section className="flex flex-col gap-3 rounded-xl border border-zinc-200 p-4 dark:border-zinc-800">
-      <h2 className="font-semibold">{translate('Add a gift')}</h2>
+    <Panel title={translate('Add a gift')}>
       <form action={addGift} className="grid gap-3 sm:grid-cols-2">
         <TextField
           label={translate('Gift')}
@@ -52,6 +52,6 @@ export function AddGiftForm() {
           <SubmitButton>{translate('Add')}</SubmitButton>
         </div>
       </form>
-    </section>
+    </Panel>
   );
 }

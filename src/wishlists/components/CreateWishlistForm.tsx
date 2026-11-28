@@ -12,7 +12,7 @@ export function CreateWishlistForm() {
     <form action={createWishlist} className="flex max-w-md gap-2">
       <input
         aria-label={translate('New list name')}
-        className="min-w-0 flex-1 rounded-lg border border-zinc-300 px-3 py-2 text-sm dark:border-zinc-700 dark:bg-zinc-900"
+        className="min-w-0 flex-1 rounded-xl border border-line bg-surface px-3 py-2 text-sm"
         maxLength={100}
         name="title"
         placeholder={translate('Christmas 2026')}

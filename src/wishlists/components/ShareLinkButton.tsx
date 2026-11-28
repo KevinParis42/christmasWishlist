@@ -10,7 +10,7 @@ export function ShareLinkButton() {
 
   return (
     <button
-      className="rounded-lg border border-zinc-300 px-3 py-2 text-sm font-medium hover:bg-zinc-100 dark:border-zinc-700 dark:hover:bg-zinc-800"
+      className="rounded-full border border-pine bg-surface px-4 py-2 text-sm font-medium hover:bg-pine hover:text-white"
       onClick={async () => {
         await navigator.clipboard.writeText(window.location.href);
         setIsCopied(true);

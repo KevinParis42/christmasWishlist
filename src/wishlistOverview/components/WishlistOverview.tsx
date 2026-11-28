@@ -62,7 +62,7 @@ function WishlistSection({
 }) {
   return (
     <section aria-labelledby={headingId} className="flex flex-col gap-4">
-      <h2 className="text-lg font-semibold" id={headingId}>
+      <h2 className="font-serif text-2xl font-bold" id={headingId}>
         {title}
       </h2>
       {children}
@@ -77,5 +77,5 @@ function WishlistGrid({ children }: { children: ReactNode }) {
 }
 
 function EmptyMessage({ children }: { children: ReactNode }) {
-  return <p className="text-sm text-zinc-500">{children}</p>;
+  return <p className="text-sm text-pine-muted">{children}</p>;
 }

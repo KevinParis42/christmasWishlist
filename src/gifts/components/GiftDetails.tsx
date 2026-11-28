@@ -28,12 +28,12 @@ export function GiftDetails({
       >
         <GiftTitle title={gift.title} url={gift.url} />
         {gift.price && (
-          <span className="text-sm text-zinc-500">
+          <span className="text-sm text-pine-muted">
             {translate('Indicative price: {price}', { price: gift.price })}
           </span>
         )}
         {gift.note && (
-          <p className="whitespace-pre-line text-sm text-zinc-600 dark:text-zinc-400">
+          <p className="whitespace-pre-line text-sm text-pine-muted">
             {gift.note}
           </p>
         )}
@@ -52,12 +52,12 @@ function GiftThumbnail({
   title: string;
 }) {
   return (
-    <div className="relative size-16 shrink-0 rounded-lg bg-zinc-100 group-data-[view=grid]:h-40 group-data-[view=grid]:w-full dark:bg-zinc-800">
+    <div className="relative size-16 shrink-0 rounded-2xl bg-sand group-data-[view=grid]:h-40 group-data-[view=grid]:w-full">
       {imageUrl && (
         // Pictures are hotlinked from any shop: optimizing them would need every host listed in next.config.
         <Image
           alt={title}
-          className={`size-full rounded-lg bg-white object-contain ${isBought ? 'opacity-50 grayscale' : ''}`}
+          className={`size-full rounded-2xl bg-surface object-contain ${isBought ? 'opacity-50 grayscale' : ''}`}
           height={64}
           referrerPolicy="no-referrer"
           src={imageUrl}
@@ -76,7 +76,7 @@ function BoughtGiftBadge() {
   return (
     <span
       aria-label={translate('Already bought')}
-      className="absolute -right-2 -top-2 rounded-full bg-white p-1 text-base leading-none shadow dark:bg-zinc-900"
+      className="absolute -right-2 -top-2 rounded-full bg-surface p-1 text-base leading-none shadow"
       role="img"
     >
       🎁
@@ -86,11 +86,11 @@ function BoughtGiftBadge() {
 
 function GiftTitle({ title, url }: { title: string; url: string | null }) {
   if (!url) {
-    return <span className="font-medium">{title}</span>;
+    return <span className="font-serif font-bold">{title}</span>;
   }
   return (
     <a
-      className="font-medium text-red-700 underline break-words dark:text-red-400"
+      className="font-serif font-bold break-words hover:text-berry hover:underline"
       href={url}
       rel="noopener noreferrer nofollow"
       target="_blank"

@@ -8,7 +8,7 @@ export function TextField({
     <label className="flex flex-col gap-1 text-sm font-medium">
       {label}
       <input
-        className="rounded-lg border border-zinc-300 px-3 py-2 font-normal dark:border-zinc-700 dark:bg-zinc-900"
+        className="rounded-xl border border-line bg-surface px-3 py-2 font-normal"
         {...inputProps}
       />
     </label>

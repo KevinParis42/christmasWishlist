@@ -12,10 +12,10 @@ export function PageHeader({ children }: { children: ReactNode }) {
   const localizePath = useLocalizedPath();
 
   return (
-    <header className="border-b border-zinc-200 dark:border-zinc-800">
+    <header>
       <div className="mx-auto flex w-full max-w-4xl flex-wrap items-center justify-between gap-4 px-4 py-3">
-        <Link className="font-semibold" href={localizePath('/')}>
-          🎄 {translate('Christmas Lists')}
+        <Link className="font-script text-3xl" href={localizePath('/')}>
+          {translate('Christmas Lists')} 🎄
         </Link>
         <div className="flex items-center gap-4">
           <LanguageSwitcher />

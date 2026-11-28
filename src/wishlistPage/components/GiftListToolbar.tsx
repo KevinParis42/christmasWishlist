@@ -50,7 +50,7 @@ function ToolbarGroup({
   return (
     <nav
       aria-label={label}
-      className="flex flex-wrap gap-1 rounded-lg border border-zinc-200 p-1 dark:border-zinc-800"
+      className="flex flex-wrap gap-1 rounded-full bg-sand p-1"
     >
       {children}
     </nav>
@@ -72,7 +72,7 @@ function DisplayLink({
   return (
     <Link
       aria-current={isCurrent ? 'true' : undefined}
-      className="rounded-md px-2 py-1 text-zinc-600 hover:bg-zinc-100 aria-[current=true]:bg-red-700 aria-[current=true]:text-white dark:text-zinc-300 dark:hover:bg-zinc-800"
+      className="rounded-full px-3 py-1 text-pine-muted hover:bg-surface aria-[current=true]:bg-pine aria-[current=true]:text-white"
       href={getGiftListDisplayHref(display)}
       replace
       scroll={false}
