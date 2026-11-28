@@ -18,5 +18,5 @@ export function getGiftsByWishlistIds(wishlistIds: number[]): Promise<Gift[]> {
     })
     .from(gifts)
     .where(inArray(gifts.wishlistId, wishlistIds))
-    .orderBy(asc(gifts.createdAt));
+    .orderBy(asc(gifts.createdAt), asc(gifts.id));
 }
