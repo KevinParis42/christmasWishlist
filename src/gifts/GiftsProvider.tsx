@@ -2,7 +2,7 @@
 
 import { createContext, type ReactNode, useContext } from 'react';
 
-import type { Gift, GiftPurchase } from '@/gifts/types';
+import type { AmazonImportAction, Gift, GiftPurchase } from '@/gifts/types';
 
 type Gifts = {
   addGift: (formData: FormData) => Promise<void>;
@@ -10,6 +10,7 @@ type Gifts = {
   deleteGift: (giftId: number) => Promise<void>;
   giftPurchases: GiftPurchase[];
   gifts: Gift[];
+  importAmazonWishlist: AmazonImportAction;
   markGiftPurchased: (giftId: number) => Promise<void>;
 };
 
@@ -19,6 +20,7 @@ const DEFAULT_GIFTS: Gifts = {
   deleteGift: async () => {},
   giftPurchases: [],
   gifts: [],
+  importAmazonWishlist: async (previousState) => previousState,
   markGiftPurchased: async () => {},
 };
 

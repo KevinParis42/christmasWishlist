@@ -1,0 +1,5 @@
+export const MAXIMUM_GIFT_TITLE_LENGTH = 200;
+
+export const MAXIMUM_GIFT_PRICE_LENGTH = 30;
+
+export const MAXIMUM_GIFT_NOTE_LENGTH = 500;

@@ -3,6 +3,7 @@
 import { AddGiftForm } from '@/gifts/components/AddGiftForm';
 import { DeleteGiftButton } from '@/gifts/components/DeleteGiftButton';
 import { GiftDetails } from '@/gifts/components/GiftDetails';
+import { ImportAmazonWishlistForm } from '@/gifts/components/ImportAmazonWishlistForm';
 import { useWishlistGifts } from '@/gifts/GiftsProvider';
 import { useTranslate } from '@/i18n/useTranslate';
 import { GiftList, GiftListItem } from '@/wishlistPage/components/GiftList';
@@ -45,6 +46,7 @@ export function OwnerWishlist({ wishlistId }: { wishlistId: number }) {
         ))}
       </GiftList>
       <AddGiftForm />
+      <ImportAmazonWishlistForm />
       <DeleteWishlistButton wishlistId={wishlist.id} />
     </div>
   );

@@ -2,6 +2,11 @@
 
 import { SubmitButton } from '@/components/SubmitButton';
 import { TextField } from '@/components/TextField';
+import {
+  MAXIMUM_GIFT_NOTE_LENGTH,
+  MAXIMUM_GIFT_PRICE_LENGTH,
+  MAXIMUM_GIFT_TITLE_LENGTH,
+} from '@/gifts/constants';
 import { useGifts } from '@/gifts/GiftsProvider';
 import { useTranslate } from '@/i18n/useTranslate';
 
@@ -15,7 +20,7 @@ export function AddGiftForm() {
       <form action={addGift} className="grid gap-3 sm:grid-cols-2">
         <TextField
           label={translate('Gift')}
-          maxLength={200}
+          maxLength={MAXIMUM_GIFT_TITLE_LENGTH}
           name="title"
           required
         />
@@ -27,13 +32,13 @@ export function AddGiftForm() {
         />
         <TextField
           label={translate('Indicative price (optional)')}
-          maxLength={30}
+          maxLength={MAXIMUM_GIFT_PRICE_LENGTH}
           name="price"
           placeholder={translate('€25')}
         />
         <TextField
           label={translate('Details (optional)')}
-          maxLength={500}
+          maxLength={MAXIMUM_GIFT_NOTE_LENGTH}
           name="note"
           placeholder={translate('Size M, blue…')}
         />

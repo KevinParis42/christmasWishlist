@@ -79,6 +79,61 @@ describe('OwnerWishlist', () => {
     );
   });
 
+  it('imports an Amazon wishlist and tells how many gifts were added', async () => {
+    const importAmazonWishlist = vi.fn(
+      async (_previousState: unknown, _formData: FormData) => ({
+        errorKey: null,
+        importedGiftCount: 12,
+      })
+    );
+    render(
+      <WishlistsProvider
+        wishlists={[{ id: 3, ownerId: 1, title: 'Christmas 2026' }]}
+      >
+        <GiftsProvider importAmazonWishlist={importAmazonWishlist}>
+          <OwnerWishlist wishlistId={3} />
+        </GiftsProvider>
+      </WishlistsProvider>
+    );
+
+    await userEvent.type(
+      screen.getByRole('textbox', { name: 'Amazon wishlist link' }),
+      'https://www.amazon.fr/hz/wishlist/ls/30ZXIJBCBMCMS?ref_=wl_share'
+    );
+    await userEvent.click(screen.getByRole('button', { name: 'Import' }));
+
+    expect(importAmazonWishlist.mock.calls[0][1].get('url')).toBe(
+      'https://www.amazon.fr/hz/wishlist/ls/30ZXIJBCBMCMS?ref_=wl_share'
+    );
+    expect(await screen.findByText('Gifts imported: 12')).toBeInTheDocument();
+  });
+
+  it('explains why an Amazon import failed', async () => {
+    const importAmazonWishlist = vi.fn(async () => ({
+      errorKey: 'This is not an Amazon wishlist link' as const,
+      importedGiftCount: null,
+    }));
+    render(
+      <WishlistsProvider
+        wishlists={[{ id: 3, ownerId: 1, title: 'Christmas 2026' }]}
+      >
+        <GiftsProvider importAmazonWishlist={importAmazonWishlist}>
+          <OwnerWishlist wishlistId={3} />
+        </GiftsProvider>
+      </WishlistsProvider>
+    );
+
+    await userEvent.type(
+      screen.getByRole('textbox', { name: 'Amazon wishlist link' }),
+      'https://www.fnac.com/a17150452/Dingo-Disc-Jeu-de-societe'
+    );
+    await userEvent.click(screen.getByRole('button', { name: 'Import' }));
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      'This is not an Amazon wishlist link'
+    );
+  });
+
   it('deletes a gift', async () => {
     const deleteGift = vi.fn(async () => {});
     render(

@@ -46,5 +46,13 @@
   "Someone": "Quelqu’un",
   "You bought it": "Tu l’as acheté",
   "Cancel my purchase": "Annuler mon achat",
-  "I'll buy it": "Je l’achète"
+  "I'll buy it": "Je l’achète",
+  "Import from Amazon": "Importer depuis Amazon",
+  "Paste the share link of a public Amazon wishlist. Gifts already in your list are skipped.": "Colle le lien de partage d’une liste d’envies Amazon publique. Les cadeaux déjà présents dans ta liste sont ignorés.",
+  "Amazon wishlist link": "Lien de la liste Amazon",
+  "Import": "Importer",
+  "Gifts imported: {count}": "Cadeaux importés : {count}",
+  "This is not an Amazon wishlist link": "Ce n’est pas un lien de liste d’envies Amazon",
+  "Amazon refused access, try again later": "Amazon a refusé l’accès, réessaie plus tard",
+  "This Amazon wishlist is empty or private": "Cette liste Amazon est vide ou privée"
 }
