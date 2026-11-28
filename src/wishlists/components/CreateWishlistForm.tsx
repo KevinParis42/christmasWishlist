@@ -9,7 +9,7 @@ export function CreateWishlistForm() {
   const { createWishlist } = useWishlists();
 
   return (
-    <form action={createWishlist} className="flex max-w-md gap-2">
+    <form action={createWishlist} className="flex flex-wrap gap-2">
       <input
         aria-label={translate('New list name')}
         className="min-w-0 flex-1 rounded-xl border border-line bg-surface px-3 py-2 text-sm"

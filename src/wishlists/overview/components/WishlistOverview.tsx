@@ -2,6 +2,8 @@
 
 import type { ReactNode } from 'react';
 
+import { Panel } from '@/components/Panel';
+import { SidebarLayout } from '@/components/SidebarLayout';
 import { useTranslate } from '@/i18n/useTranslate';
 import { useCurrentUser } from '@/users/UsersProvider';
 import { CreateWishlistForm } from '@/wishlists/components/CreateWishlistForm';
@@ -20,7 +22,13 @@ export function WishlistOverview() {
   );
 
   return (
-    <div className="flex flex-col gap-10">
+    <SidebarLayout
+      sidebar={
+        <Panel title={translate('New list')}>
+          <CreateWishlistForm />
+        </Panel>
+      }
+    >
       <WishlistSection headingId="my-wishlists" title={translate('My lists')}>
         {myWishlists.length === 0 && (
           <EmptyMessage>{translate("You don't have a list yet.")}</EmptyMessage>
@@ -30,7 +38,6 @@ export function WishlistOverview() {
             <WishlistCard key={wishlist.id} wishlist={wishlist} />
           ))}
         </WishlistGrid>
-        <CreateWishlistForm />
       </WishlistSection>
       <WishlistSection
         headingId="other-wishlists"
@@ -47,7 +54,7 @@ export function WishlistOverview() {
           ))}
         </WishlistGrid>
       </WishlistSection>
-    </div>
+    </SidebarLayout>
   );
 }
 
@@ -71,9 +78,7 @@ function WishlistSection({
 }
 
 function WishlistGrid({ children }: { children: ReactNode }) {
-  return (
-    <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{children}</ul>
-  );
+  return <ul className="grid gap-3 sm:grid-cols-2">{children}</ul>;
 }
 
 function EmptyMessage({ children }: { children: ReactNode }) {

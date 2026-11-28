@@ -17,7 +17,10 @@ export function AddGiftForm() {
 
   return (
     <Panel title={translate('Add a gift')}>
-      <form action={addGift} className="grid gap-3 sm:grid-cols-2">
+      <form
+        action={addGift}
+        className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1"
+      >
         <TextField
           label={translate('Gift')}
           maxLength={MAXIMUM_GIFT_TITLE_LENGTH}
@@ -48,7 +51,7 @@ export function AddGiftForm() {
           placeholder="https://…"
           type="text"
         />
-        <div className="sm:col-span-2">
+        <div className="sm:col-span-2 lg:col-span-1">
           <SubmitButton>{translate('Add')}</SubmitButton>
         </div>
       </form>

@@ -41,7 +41,7 @@ export default async function LanguageLayout({
             <UserMenuLoader language={language} />
           </Suspense>
         </PageHeader>
-        <main className="mx-auto w-full max-w-4xl px-4 py-8">{children}</main>
+        <main className="mx-auto w-full max-w-6xl px-4 py-8">{children}</main>
       </div>
     </LanguageProvider>
   );

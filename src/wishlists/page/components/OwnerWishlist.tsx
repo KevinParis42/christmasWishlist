@@ -1,6 +1,7 @@
 'use client';
 
 import { PageTitle } from '@/components/PageTitle';
+import { SidebarLayout } from '@/components/SidebarLayout';
 import { AddGiftForm } from '@/gifts/components/AddGiftForm';
 import { DeleteGiftButton } from '@/gifts/components/DeleteGiftButton';
 import { GiftDetails } from '@/gifts/components/GiftDetails';
@@ -37,23 +38,30 @@ export function OwnerWishlist({ wishlistId }: { wishlistId: number }) {
         </div>
         <ShareLinkButton />
       </header>
-      {gifts.length === 0 && (
-        <p className="text-sm text-pine-muted">
-          {translate('No gifts yet. Add your first wish below.')}
-        </p>
-      )}
-      <GiftListToolbar />
-      <GiftList view={view}>
-        {gifts.map((gift) => (
-          <GiftListItem key={gift.id}>
-            <GiftDetails gift={gift} />
-            <DeleteGiftButton giftId={gift.id} />
-          </GiftListItem>
-        ))}
-      </GiftList>
-      <AddGiftForm />
-      <ImportAmazonWishlistForm />
-      <DeleteWishlistButton wishlistId={wishlist.id} />
+      <SidebarLayout
+        sidebar={
+          <>
+            <AddGiftForm />
+            <ImportAmazonWishlistForm />
+            <DeleteWishlistButton wishlistId={wishlist.id} />
+          </>
+        }
+      >
+        {gifts.length === 0 && (
+          <p className="text-sm text-pine-muted">
+            {translate('No gifts yet: add your first wish!')}
+          </p>
+        )}
+        <GiftListToolbar />
+        <GiftList view={view}>
+          {gifts.map((gift) => (
+            <GiftListItem key={gift.id}>
+              <GiftDetails gift={gift} />
+              <DeleteGiftButton giftId={gift.id} />
+            </GiftListItem>
+          ))}
+        </GiftList>
+      </SidebarLayout>
     </div>
   );
 }

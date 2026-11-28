@@ -13,7 +13,7 @@ export function PageHeader({ children }: { children: ReactNode }) {
 
   return (
     <header>
-      <div className="mx-auto flex w-full max-w-4xl flex-wrap items-center justify-between gap-4 px-4 py-3">
+      <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-3">
         <Link className="font-script text-3xl" href={localizePath('/')}>
           {translate('Christmas Lists')} 🎄
         </Link>
