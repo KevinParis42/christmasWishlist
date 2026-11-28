@@ -1,4 +1,4 @@
-import { and, eq, gt } from 'drizzle-orm';
+import { and, eq, gt, sql } from 'drizzle-orm';
 import { cookies } from 'next/headers';
 import { cache } from 'react';
 
@@ -21,7 +21,7 @@ export const getCurrentUser = cache(async (): Promise<User | null> => {
     .where(
       and(
         eq(sessions.tokenHash, hashSessionToken(token)),
-        gt(sessions.expiresAt, new Date())
+        gt(sessions.expiresAt, sql`now()`)
       )
     );
   return currentUser ?? null;
