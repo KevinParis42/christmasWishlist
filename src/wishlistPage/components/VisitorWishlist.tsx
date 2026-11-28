@@ -1,7 +1,8 @@
 'use client';
 
 import { GiftDetails } from '@/gifts/components/GiftDetails';
-import { useWishlistGifts } from '@/gifts/GiftsProvider';
+import { useGiftPurchase, useWishlistGifts } from '@/gifts/GiftsProvider';
+import type { Gift } from '@/gifts/types';
 import { useTranslate } from '@/i18n/useTranslate';
 import { useUserDisplayName } from '@/users/UsersProvider';
 import { GiftList, GiftListItem } from '@/wishlistPage/components/GiftList';
@@ -36,12 +37,20 @@ export function VisitorWishlist({ wishlistId }: { wishlistId: number }) {
       )}
       <GiftList>
         {gifts.map((gift) => (
-          <GiftListItem key={gift.id}>
-            <GiftDetails gift={gift} />
-            <GiftPurchaseControl giftId={gift.id} />
-          </GiftListItem>
+          <VisitorGiftListItem gift={gift} key={gift.id} />
         ))}
       </GiftList>
     </div>
+  );
+}
+
+function VisitorGiftListItem({ gift }: { gift: Gift }) {
+  const giftPurchase = useGiftPurchase(gift.id);
+
+  return (
+    <GiftListItem>
+      <GiftDetails gift={gift} isBought={giftPurchase !== null} />
+      <GiftPurchaseControl giftId={gift.id} />
+    </GiftListItem>
   );
 }

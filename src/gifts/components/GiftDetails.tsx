@@ -5,15 +5,27 @@ import Image from 'next/image';
 import type { Gift } from '@/gifts/types';
 import { useTranslate } from '@/i18n/useTranslate';
 
-export function GiftDetails({ gift }: { gift: Gift }) {
+export function GiftDetails({
+  gift,
+  isBought = false,
+}: {
+  gift: Gift;
+  isBought?: boolean;
+}) {
   const translate = useTranslate();
 
   return (
     <div className="flex min-w-0 items-start gap-3">
-      {gift.imageUrl && (
-        <GiftPicture imageUrl={gift.imageUrl} title={gift.title} />
+      {(gift.imageUrl || isBought) && (
+        <GiftThumbnail
+          imageUrl={gift.imageUrl}
+          isBought={isBought}
+          title={gift.title}
+        />
       )}
-      <div className="flex min-w-0 flex-col gap-1">
+      <div
+        className={`flex min-w-0 flex-col gap-1 ${isBought ? 'opacity-60' : ''}`}
+      >
         <GiftTitle title={gift.title} url={gift.url} />
         {gift.price && (
           <span className="text-sm text-zinc-500">
@@ -30,18 +42,45 @@ export function GiftDetails({ gift }: { gift: Gift }) {
   );
 }
 
-function GiftPicture({ imageUrl, title }: { imageUrl: string; title: string }) {
+function GiftThumbnail({
+  imageUrl,
+  isBought,
+  title,
+}: {
+  imageUrl: string | null;
+  isBought: boolean;
+  title: string;
+}) {
   return (
-    // Pictures are hotlinked from any shop: optimizing them would need every host listed in next.config.
-    <Image
-      alt={title}
-      className="size-16 shrink-0 rounded-lg bg-white object-contain"
-      height={64}
-      referrerPolicy="no-referrer"
-      src={imageUrl}
-      unoptimized
-      width={64}
-    />
+    <div className="relative size-16 shrink-0 rounded-lg bg-zinc-100 dark:bg-zinc-800">
+      {imageUrl && (
+        // Pictures are hotlinked from any shop: optimizing them would need every host listed in next.config.
+        <Image
+          alt={title}
+          className={`size-16 rounded-lg bg-white object-contain ${isBought ? 'opacity-50 grayscale' : ''}`}
+          height={64}
+          referrerPolicy="no-referrer"
+          src={imageUrl}
+          unoptimized
+          width={64}
+        />
+      )}
+      {isBought && <BoughtGiftBadge />}
+    </div>
+  );
+}
+
+function BoughtGiftBadge() {
+  const translate = useTranslate();
+
+  return (
+    <span
+      aria-label={translate('Already bought')}
+      className="absolute -right-2 -top-2 rounded-full bg-white p-1 text-base leading-none shadow dark:bg-zinc-900"
+      role="img"
+    >
+      🎁
+    </span>
   );
 }
 

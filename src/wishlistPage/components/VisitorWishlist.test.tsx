@@ -92,6 +92,93 @@ describe('VisitorWishlist', () => {
     expect(screen.queryByRole('button')).not.toBeInTheDocument();
   });
 
+  it('marks the picture of a bought gift, not of an available one', () => {
+    render(
+      <UsersProvider
+        currentUser={{ displayName: 'Tom', id: 2 }}
+        users={[
+          { displayName: 'Léa', id: 1 },
+          { displayName: 'Inès', id: 4 },
+        ]}
+      >
+        <WishlistsProvider
+          wishlists={[{ id: 3, ownerId: 1, title: 'Christmas 2026' }]}
+        >
+          <GiftsProvider
+            giftPurchases={[{ giftId: 7, purchasedById: 4 }]}
+            gifts={[
+              {
+                id: 7,
+                imageUrl:
+                  'https://m.media-amazon.com/images/I/51f5CPSUZwL._SS220_.jpg',
+                note: null,
+                price: '25,99 €',
+                title: "Dingo Disc, Jeu d'équilibre et de dextérité",
+                url: 'https://www.amazon.fr/dp/B0FWRWT95X',
+                wishlistId: 3,
+              },
+              {
+                id: 8,
+                imageUrl: null,
+                note: null,
+                price: '€49.99',
+                title: 'LEGO Icons Flower Bouquet',
+                url: 'https://www.lego.com/en-gb/product/flower-bouquet-10280',
+                wishlistId: 3,
+              },
+            ]}
+          >
+            <VisitorWishlist wishlistId={3} />
+          </GiftsProvider>
+        </WishlistsProvider>
+      </UsersProvider>
+    );
+
+    expect(screen.getAllByRole('img', { name: 'Already bought' })).toHaveLength(
+      1
+    );
+    expect(
+      screen.getByRole('button', { name: "I'll buy it" })
+    ).toBeInTheDocument();
+  });
+
+  it('marks a bought gift that has no picture', () => {
+    render(
+      <UsersProvider
+        currentUser={{ displayName: 'Tom', id: 2 }}
+        users={[
+          { displayName: 'Léa', id: 1 },
+          { displayName: 'Inès', id: 4 },
+        ]}
+      >
+        <WishlistsProvider
+          wishlists={[{ id: 3, ownerId: 1, title: 'Christmas 2026' }]}
+        >
+          <GiftsProvider
+            giftPurchases={[{ giftId: 7, purchasedById: 4 }]}
+            gifts={[
+              {
+                id: 7,
+                imageUrl: null,
+                note: null,
+                price: null,
+                title: 'LEGO Icons Flower Bouquet',
+                url: null,
+                wishlistId: 3,
+              },
+            ]}
+          >
+            <VisitorWishlist wishlistId={3} />
+          </GiftsProvider>
+        </WishlistsProvider>
+      </UsersProvider>
+    );
+
+    expect(
+      screen.getByRole('img', { name: 'Already bought' })
+    ).toBeInTheDocument();
+  });
+
   it('lets the buyer cancel their purchase', async () => {
     const cancelGiftPurchase = vi.fn(async () => {});
     render(
