@@ -9,6 +9,7 @@ export function getGiftsByWishlistIds(wishlistIds: number[]): Promise<Gift[]> {
   return database
     .select({
       id: gifts.id,
+      imageUrl: gifts.imageUrl,
       note: gifts.note,
       price: gifts.price,
       title: gifts.title,

@@ -28,6 +28,7 @@ describe('WishlistOverview', () => {
             gifts={[
               {
                 id: 7,
+                imageUrl: null,
                 note: null,
                 price: null,
                 title: 'LEGO Icons Flower Bouquet',
@@ -36,6 +37,7 @@ describe('WishlistOverview', () => {
               },
               {
                 id: 8,
+                imageUrl: null,
                 note: null,
                 price: null,
                 title: 'Sony WH-1000XM5 headphones',
@@ -44,6 +46,7 @@ describe('WishlistOverview', () => {
               },
               {
                 id: 9,
+                imageUrl: null,
                 note: null,
                 price: null,
                 title: 'Nintendo Switch 2',

@@ -63,6 +63,7 @@ export async function importAmazonWishlist(
   if (newGifts.length > 0) {
     await database.insert(gifts).values(
       newGifts.map((gift) => ({
+        imageUrl: gift.imageUrl,
         note: gift.note?.slice(0, MAXIMUM_GIFT_NOTE_LENGTH),
         price: gift.price?.slice(0, MAXIMUM_GIFT_PRICE_LENGTH),
         title: gift.title.slice(0, MAXIMUM_GIFT_TITLE_LENGTH),

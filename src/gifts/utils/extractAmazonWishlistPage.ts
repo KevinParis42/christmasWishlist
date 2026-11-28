@@ -1,6 +1,7 @@
 import { type HTMLElement, parse } from 'node-html-parser';
 
 import type { AmazonWishlistGift } from '@/gifts/types';
+import { getHttpUrlOrNull } from '@/gifts/utils/getHttpUrlOrNull';
 import { getTrimmedTextOrNull } from '@/utils/getTrimmedTextOrNull';
 
 export function extractAmazonWishlistPage(html: string, pageUrl: string) {
@@ -37,6 +38,9 @@ function extractAmazonWishlistGift(
     return null;
   }
   return {
+    imageUrl: getHttpUrlOrNull(
+      item.querySelector('img')?.getAttribute('src') ?? null
+    ),
     note: getTrimmedTextOrNull(
       item.querySelector('[id^="itemComment_"]')?.text ?? null
     ),

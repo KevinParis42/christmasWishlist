@@ -22,6 +22,7 @@ describe('OwnerWishlist', () => {
             gifts={[
               {
                 id: 7,
+                imageUrl: null,
                 note: 'The 10280 model',
                 price: '€49.99',
                 title: 'LEGO Icons Flower Bouquet',
@@ -47,6 +48,67 @@ describe('OwnerWishlist', () => {
     expect(
       screen.queryByRole('button', { name: "I'll buy it" })
     ).not.toBeInTheDocument();
+  });
+
+  it('shows the picture of a gift', () => {
+    render(
+      <WishlistsProvider
+        wishlists={[{ id: 3, ownerId: 1, title: 'Christmas 2026' }]}
+      >
+        <GiftsProvider
+          gifts={[
+            {
+              id: 7,
+              imageUrl:
+                'https://m.media-amazon.com/images/I/51f5CPSUZwL._SS220_.jpg',
+              note: null,
+              price: '25,99 €',
+              title: "Dingo Disc, Jeu d'équilibre et de dextérité",
+              url: 'https://www.amazon.fr/dp/B0FWRWT95X',
+              wishlistId: 3,
+            },
+          ]}
+        >
+          <OwnerWishlist wishlistId={3} />
+        </GiftsProvider>
+      </WishlistsProvider>
+    );
+
+    expect(
+      screen.getByRole('img', {
+        name: "Dingo Disc, Jeu d'équilibre et de dextérité",
+      })
+    ).toHaveAttribute(
+      'src',
+      'https://m.media-amazon.com/images/I/51f5CPSUZwL._SS220_.jpg'
+    );
+  });
+
+  it('adds a gift with a picture from the form', async () => {
+    const addGift = vi.fn(async (_formData: FormData) => {});
+    render(
+      <WishlistsProvider
+        wishlists={[{ id: 3, ownerId: 1, title: 'Christmas 2026' }]}
+      >
+        <GiftsProvider addGift={addGift}>
+          <OwnerWishlist wishlistId={3} />
+        </GiftsProvider>
+      </WishlistsProvider>
+    );
+
+    await userEvent.type(
+      screen.getByRole('textbox', { name: 'Gift' }),
+      "Dingo Disc, Jeu d'équilibre et de dextérité"
+    );
+    await userEvent.type(
+      screen.getByRole('textbox', { name: 'Picture link (optional)' }),
+      'https://m.media-amazon.com/images/I/51f5CPSUZwL._SS220_.jpg'
+    );
+    await userEvent.click(screen.getByRole('button', { name: 'Add' }));
+
+    expect(addGift.mock.calls[0][0].get('imageUrl')).toBe(
+      'https://m.media-amazon.com/images/I/51f5CPSUZwL._SS220_.jpg'
+    );
   });
 
   it('adds a gift from the form', async () => {
@@ -145,6 +207,7 @@ describe('OwnerWishlist', () => {
           gifts={[
             {
               id: 7,
+              imageUrl: null,
               note: null,
               price: null,
               title: 'LEGO Icons Flower Bouquet',

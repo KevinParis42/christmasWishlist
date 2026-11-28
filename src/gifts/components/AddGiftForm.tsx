@@ -42,6 +42,12 @@ export function AddGiftForm() {
           name="note"
           placeholder={translate('Size M, blue…')}
         />
+        <TextField
+          label={translate('Picture link (optional)')}
+          name="imageUrl"
+          placeholder="https://…"
+          type="text"
+        />
         <div className="sm:col-span-2">
           <SubmitButton>{translate('Add')}</SubmitButton>
         </div>

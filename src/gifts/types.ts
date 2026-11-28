@@ -2,6 +2,7 @@ import type { TranslationKey } from '@/i18n/types';
 
 export type Gift = {
   id: number;
+  imageUrl: string | null;
   note: string | null;
   price: string | null;
   title: string;
@@ -22,6 +23,7 @@ export type AmazonImportAction = (
 ) => Promise<AmazonImportState>;
 
 export type AmazonWishlistGift = {
+  imageUrl: string | null;
   note: string | null;
   price: string | null;
   title: string;

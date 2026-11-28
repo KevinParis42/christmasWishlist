@@ -34,6 +34,7 @@ export const gifts = pgTable('gifts', {
     .notNull()
     .defaultNow(),
   id: serial('id').primaryKey(),
+  imageUrl: text('image_url'),
   note: text('note'),
   price: text('price'),
   purchasedById: integer('purchased_by_id').references(() => users.id, {

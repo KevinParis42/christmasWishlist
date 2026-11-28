@@ -25,6 +25,7 @@ export async function addGift(wishlistId: number, formData: FormData) {
   }
 
   await database.insert(gifts).values({
+    imageUrl: getHttpUrlOrNull(getTrimmedTextOrNull(formData.get('imageUrl'))),
     note: getTrimmedTextOrNull(formData.get('note'))?.slice(
       0,
       MAXIMUM_GIFT_NOTE_LENGTH

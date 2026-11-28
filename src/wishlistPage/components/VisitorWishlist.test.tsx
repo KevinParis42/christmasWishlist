@@ -24,6 +24,7 @@ describe('VisitorWishlist', () => {
             gifts={[
               {
                 id: 7,
+                imageUrl: null,
                 note: null,
                 price: '€49.99',
                 title: 'LEGO Icons Flower Bouquet',
@@ -72,6 +73,7 @@ describe('VisitorWishlist', () => {
             gifts={[
               {
                 id: 7,
+                imageUrl: null,
                 note: null,
                 price: null,
                 title: 'LEGO Icons Flower Bouquet',
@@ -109,6 +111,7 @@ describe('VisitorWishlist', () => {
             gifts={[
               {
                 id: 7,
+                imageUrl: null,
                 note: null,
                 price: null,
                 title: 'LEGO Icons Flower Bouquet',
@@ -150,6 +153,7 @@ describe('VisitorWishlist', () => {
               gifts={[
                 {
                   id: 7,
+                  imageUrl: null,
                   note: null,
                   price: null,
                   title: 'LEGO Icons Bouquet de fleurs',
@@ -158,6 +162,7 @@ describe('VisitorWishlist', () => {
                 },
                 {
                   id: 8,
+                  imageUrl: null,
                   note: null,
                   price: null,
                   title: 'Casque Sony WH-1000XM5',
