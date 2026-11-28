@@ -10,5 +10,7 @@ if (!databaseUrl) {
 export default defineConfig({
   dbCredentials: { url: databaseUrl },
   dialect: 'postgresql',
+  migrations: { prefix: 'timestamp' },
+  out: './src/db/migrations',
   schema: './src/db/schema.ts',
 });

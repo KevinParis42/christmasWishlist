@@ -34,8 +34,10 @@ DATABASE_URL_UNPOOLED=postgresql://…/neondb?sslmode=require  # direct
 Then:
 
 ```sh
-pnpm db:push   # applies the schema to the dev branch
-pnpm dev       # http://localhost:3000, on the dev branch
+pnpm db:migrate   # applies the pending migrations to the dev branch
+pnpm dev          # http://localhost:3000, on the dev branch
 ```
 
-Schema changes reach production with `pnpm db:push:production`, right before pushing the code that needs them.
+## Schema changes
+
+Edit `src/db/schema.ts`, then `pnpm db:generate --name <change>` writes a SQL migration in `drizzle/`. Review it (add the data copies a destructive change needs), apply it to the dev branch with `pnpm db:migrate`, and commit it with the code. Production gets it with `pnpm db:migrate:production`, right before pushing the code that needs it.
