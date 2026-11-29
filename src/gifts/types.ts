@@ -15,6 +15,7 @@ export type Gift = {
 };
 
 export type AmazonImportState = {
+  completedGiftCount: number | null;
   errorKey: TranslationKey | null;
   importedGiftCount: number | null;
 };

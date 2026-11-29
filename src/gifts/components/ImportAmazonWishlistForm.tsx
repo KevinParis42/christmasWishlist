@@ -11,10 +11,12 @@ import { useTranslate } from '@/i18n/useTranslate';
 export function ImportAmazonWishlistForm() {
   const translate = useTranslate();
   const { importAmazonWishlist } = useGifts();
-  const [{ errorKey, importedGiftCount }, submitImport] = useActionState(
-    importAmazonWishlist,
-    { errorKey: null, importedGiftCount: null }
-  );
+  const [{ completedGiftCount, errorKey, importedGiftCount }, submitImport] =
+    useActionState(importAmazonWishlist, {
+      completedGiftCount: null,
+      errorKey: null,
+      importedGiftCount: null,
+    });
 
   return (
     <Panel title={translate('Import from Amazon')}>
@@ -41,6 +43,14 @@ export function ImportAmazonWishlistForm() {
             {translate('Gifts imported: {count}', {
               count: importedGiftCount,
             })}
+          </p>
+        )}
+        {completedGiftCount !== null && completedGiftCount > 0 && (
+          <p className="text-sm text-holly" role="status">
+            {translate(
+              'Existing gifts completed with a price or picture: {count}',
+              { count: completedGiftCount }
+            )}
           </p>
         )}
         <SubmitButton variant="secondary">{translate('Import')}</SubmitButton>

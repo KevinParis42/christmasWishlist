@@ -30,6 +30,7 @@ export async function importAmazonWishlist(
   );
   if (!amazonWishlistUrl) {
     return {
+      completedGiftCount: null,
       errorKey: 'This is not an Amazon wishlist link',
       importedGiftCount: null,
     };
@@ -37,28 +38,61 @@ export async function importAmazonWishlist(
   const amazonGifts = await fetchAmazonWishlistGifts(amazonWishlistUrl);
   if (!amazonGifts) {
     return {
+      completedGiftCount: null,
       errorKey: 'Amazon refused access, try again later',
       importedGiftCount: null,
     };
   }
   if (amazonGifts.length === 0) {
     return {
+      completedGiftCount: null,
       errorKey: 'This Amazon wishlist is empty or private',
       importedGiftCount: null,
     };
   }
 
-  const existingGiftUrls = new Set(
+  const existingGiftsByUrl = new Map(
     (
       await database
-        .select({ url: gifts.url })
+        .select({
+          id: gifts.id,
+          imageUrl: gifts.imageUrl,
+          price: gifts.price,
+          url: gifts.url,
+        })
         .from(gifts)
         .where(eq(gifts.wishlistId, wishlistId))
-    ).map((gift) => gift.url)
+    ).map((gift) => [gift.url, gift])
   );
   const newGifts = amazonGifts.filter(
-    (gift) => !existingGiftUrls.has(gift.url)
+    (gift) => !existingGiftsByUrl.has(gift.url)
   );
+  const giftCompletions = amazonGifts.flatMap((amazonGift) => {
+    const existingGift = existingGiftsByUrl.get(amazonGift.url);
+    if (!existingGift) {
+      return [];
+    }
+    const isPriceMissing =
+      existingGift.price === null && amazonGift.price !== null;
+    const isImageMissing =
+      existingGift.imageUrl === null && amazonGift.imageUrl !== null;
+    if (!isPriceMissing && !isImageMissing) {
+      return [];
+    }
+    return [
+      {
+        giftId: existingGift.id,
+        values: {
+          ...(isPriceMissing && {
+            currency: amazonGift.currency,
+            price: amazonGift.price,
+          }),
+          ...(isImageMissing && { imageUrl: amazonGift.imageUrl }),
+        },
+      },
+    ];
+  });
+
   if (newGifts.length > 0) {
     await database.insert(gifts).values(
       newGifts.map((gift) => ({
@@ -71,7 +105,18 @@ export async function importAmazonWishlist(
         wishlistId,
       }))
     );
+  }
+  await Promise.all(
+    giftCompletions.map(({ giftId, values }) =>
+      database.update(gifts).set(values).where(eq(gifts.id, giftId))
+    )
+  );
+  if (newGifts.length > 0 || giftCompletions.length > 0) {
     refresh();
   }
-  return { errorKey: null, importedGiftCount: newGifts.length };
+  return {
+    completedGiftCount: giftCompletions.length,
+    errorKey: null,
+    importedGiftCount: newGifts.length,
+  };
 }

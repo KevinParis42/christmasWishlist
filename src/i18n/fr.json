@@ -69,6 +69,7 @@
   "Group purchase: {buyerCount} of {requiredBuyerCount}": "Achat groupé : {buyerCount} sur {requiredBuyerCount}",
   "You bought it with {buyerNames}": "Tu l’as acheté avec {buyerNames}",
   "Currency": "Devise",
+  "Existing gifts completed with a price or picture: {count}": "Cadeaux existants complétés avec un prix ou une image : {count}",
   "Already bought": "Déjà acheté",
   "Picture link (optional)": "Lien de l’image (optionnel)",
   "Import from Amazon": "Importer depuis Amazon",

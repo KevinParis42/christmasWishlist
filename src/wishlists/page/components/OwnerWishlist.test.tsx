@@ -209,9 +209,10 @@ describe('OwnerWishlist', () => {
     );
   });
 
-  it('imports an Amazon wishlist and tells how many gifts were added', async () => {
+  it('imports an Amazon wishlist and tells how many gifts were added or completed', async () => {
     const importAmazonWishlist = vi.fn(
       async (_previousState: unknown, _formData: FormData) => ({
+        completedGiftCount: 24,
         errorKey: null,
         importedGiftCount: 12,
       })
@@ -236,10 +237,14 @@ describe('OwnerWishlist', () => {
       'https://www.amazon.fr/hz/wishlist/ls/30ZXIJBCBMCMS?ref_=wl_share'
     );
     expect(await screen.findByText('Gifts imported: 12')).toBeInTheDocument();
+    expect(
+      screen.getByText('Existing gifts completed with a price or picture: 24')
+    ).toBeInTheDocument();
   });
 
   it('explains why an Amazon import failed', async () => {
     const importAmazonWishlist = vi.fn(async () => ({
+      completedGiftCount: null,
       errorKey: 'This is not an Amazon wishlist link' as const,
       importedGiftCount: null,
     }));
