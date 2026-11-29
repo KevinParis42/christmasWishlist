@@ -1,5 +1,5 @@
-import { getLanguageFromParams } from '@/i18n/getLanguageFromParams';
-import { WishlistOverviewLoader } from '@/wishlists/overview/WishlistOverviewLoader';
+import { getLanguageFromParams } from '@/frontend/i18n/getLanguageFromParams';
+import { WishlistOverviewLoader } from '@/frontend/wishlists/overview/WishlistOverviewLoader';
 
 export default async function Home({ params }: PageProps<'/[lang]'>) {
   return (

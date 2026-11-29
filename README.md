@@ -4,7 +4,7 @@ Everyone creates their own gift lists (with links), and other members reserve wh
 
 Stack: Next.js 16 (App Router, Cache Components), Drizzle + Neon Postgres, custom auth (scrypt + database sessions), English/French UI, hosted on Vercel.
 
-Architecture: one domain per database entity (`users`, `wishlists`, `gifts`), each exposing its data through a provider + hooks, and page sub-folders (`wishlists/overview`, `wishlists/page`) that load several domains. See `CLAUDE.md`.
+Architecture: `src/backend` (database, server actions, queries), `src/frontend` (components, providers, page loaders) and `src/shared` (types, constants, i18n), each split into one domain per database entity (`users`, `wishlists`, `gifts`, `purchases`). See `CLAUDE.md`.
 
 ## MVP
 
@@ -40,4 +40,4 @@ pnpm dev          # http://localhost:3000, on the dev branch
 
 ## Schema changes
 
-Edit `src/db/schema.ts`, then `pnpm db:generate --name <change>` writes a SQL migration in `drizzle/`. Review it (add the data copies a destructive change needs), apply it to the dev branch with `pnpm db:migrate`, and commit it with the code. Production gets it with `pnpm db:migrate:production`, right before pushing the code that needs it.
+Edit the table's file in `src/backend/db/schema/`, then `pnpm db:generate --name <change>` writes a SQL migration in `src/backend/db/migrations/`. Review it (add the data copies a destructive change needs), apply it to the dev branch with `pnpm db:migrate`, and commit it with the code. Production gets it with `pnpm db:migrate:production`, right before pushing the code that needs it.

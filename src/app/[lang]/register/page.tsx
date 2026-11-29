@@ -1,8 +1,8 @@
-import { getLanguageFromParams } from '@/i18n/getLanguageFromParams';
-import { getLocalizedPath } from '@/i18n/utils/getLocalizedPath';
-import { register } from '@/users/actions/register';
-import { RegisterForm } from '@/users/components/RegisterForm';
-import { getSafeReturnPath } from '@/users/utils/getSafeReturnPath';
+import { register } from '@/backend/users/actions/register';
+import { getLanguageFromParams } from '@/frontend/i18n/getLanguageFromParams';
+import { RegisterForm } from '@/frontend/users/components/RegisterForm';
+import { getLocalizedPath } from '@/shared/i18n/utils/getLocalizedPath';
+import { getSafeReturnPath } from '@/shared/users/utils/getSafeReturnPath';
 
 export default async function Register({
   params,
