@@ -89,7 +89,7 @@ fields.map((field) => <li style={{ fontWeight: 'bold' }}>{field.value}</li>)
 
 ### Variables: no single-use intermediaries
 
-- Do not introduce a variable that is only referenced once — inline the expression directly.
+- Do not introduce a variable that is only referenced once — inline the expression directly. Exception: a single-use variable whose name explains something the expression does not say (`const isLastPage = document.getElementById('endOfListMarker') !== null`, `const isSoldNew = Number.isFinite(price) && price > 0`).
 - Only extract a variable when it is reused or when the expression is too complex to read inline.
 - If you encounter a single-use variable while working on nearby code, inline it as part of the refactor step.
 
@@ -105,41 +105,23 @@ fields.map((field) => <li style={{ fontWeight: 'bold' }}>{field.value}</li>)
 - Constants and types are not utils: put a value shared across a domain in that domain's `constants.ts`, and a value used by a single module next to it.
 - Before placing a new export, check where it is used and put it at the lowest level shared by all its users.
 
-### Comments: code must be self-explanatory
+### Comments: none
 
-Default to zero comments. Clear names and structure replace comments; a comment is a rare, justified exception — not a habit. Bias hard toward none: when in doubt, leave it out.
+No comments in TypeScript code — no line, block, JSX or JSDoc comment. `pnpm lint` fails on any of them (`scripts/checkNoComments.mts`, since Biome cannot express this rule). SQL migrations are not checked.
 
-Never write "what it does" comments — this includes function / hook / component header or JSDoc summaries. A block above `useX` / `ComponentX` / a function that restates what it does is noise; the name and signature already say it. This is the single most common offender — do not add it, ever, even for a new exported hook or component.
+Names and structure carry the meaning. When something non-obvious needs saying — a workaround, an external constraint, a counter-intuitive decision — encode it instead:
 
-Never comment the what inline either. If a comment paraphrases the line it sits on — restating a value, a date, a type, or the maths behind an expected result — delete it. This applies to tests too: never annotate a literal or an assertion with its derivation.
-
-A comment is justified only for what the reader genuinely cannot recover from the code, and even then keep it to the shortest possible note:
-
-- a non-obvious why — a workaround, an external constraint, a counter-intuitive decision the code cannot express;
-- a fact not visible at a glance — true but not derivable by reading the line (e.g. how many real Mondays a date range contains, why a magic number has that value).
-
-Before resorting to a comment, try to encode the why in a name, a small helper, or a test — those don't go stale.
-
-Decision test — before writing any comment, ask: without this line, would a competent reader miss something or misread the code? If no, don't write it. And if a reviewer could plausibly mark it "useless", don't write it.
+- in a name: `const isLastPage = document.getElementById('endOfListMarker') !== null` rather than a comment above the check;
+- in a small, well-named helper: `deleteIncompletePurchase(giftId)` rather than a comment above an inline query;
+- in a test that describes the behavior.
 
 ```ts
-// Avoid — header comment restating what the hook/component does
-// Tracks a modal session: open on mount, close on unmount, timeout on idle.
-export function useModalSessionTracking(name: string) { /* ... */ }
+// Avoid — the reason lives in a comment that goes stale and fails the lint
+// A group purchase still looking for people gives way to a solo buyer.
+database.delete(purchases).where(and(eq(purchases.giftId, giftId), lt(countPurchaseBuyers(), purchases.requiredBuyerCount)));
 
-// Prefer — the name says it; no header comment
-export function useModalSessionTracking(name: string) { /* ... */ }
-
-// Avoid — restates what the code already says
-const to = new Date('2026-01-10T23:59:00'); // 10 calendar days
-expect(slot.average).toBe(4); // (20 + 20) / 10 days
-
-// Prefer — no comment when the code is self-explanatory
-const to = new Date('2026-01-10T23:59:00');
-expect(slot.average).toBe(4);
-
-// Prefer — a comment only for a fact the reader cannot derive at a glance
-const to = new Date('2026-01-25T23:59:00'); // 3 real Tuesdays in range: 06, 13, 20
+// Prefer — the reason lives in the name
+deleteIncompletePurchase(giftId);
 ```
 
 ### State: no global store
@@ -188,5 +170,6 @@ Rules:
 - Import order, with a blank line between groups: Node builtins (`node:*`) → packages → aliases (`@/`) → relative paths.
 - Sorted: JSX attributes, object keys (JS/TS only; JSON files keep their conventional order).
 - Enforced as errors: `noConsole`, `noUnusedImports`, `noUnusedVariables`, `noDoubleEquals`, `useAwait`, `useNamingConvention`.
+- No comments: `pnpm lint` also runs `scripts/checkNoComments.mts` after Biome.
 - Biome's `next` and `react` domains are enabled (they replace the old `eslint-config-next` rules).
 - `public/`, `*.md` and `next-env.d.ts` are excluded.

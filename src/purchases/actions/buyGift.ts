@@ -1,12 +1,12 @@
 'use server';
 
-import { and, eq, lt } from 'drizzle-orm';
+import { and, eq } from 'drizzle-orm';
 import { refresh } from 'next/cache';
 
 import { database } from '@/db/database';
 import { purchases } from '@/db/schema';
 import { isGiftBuyableBy } from '@/gifts/queries/isGiftBuyableBy';
-import { countPurchaseBuyers } from '@/purchases/queries/countPurchaseBuyers';
+import { deleteIncompletePurchase } from '@/purchases/queries/deleteIncompletePurchase';
 import { hasNoPurchaseBuyer } from '@/purchases/queries/hasNoPurchaseBuyer';
 import { insertPurchaseBuyerWhere } from '@/purchases/queries/insertPurchaseBuyerWhere';
 import { getCurrentUserOrThrow } from '@/users/queries/getCurrentUserOrThrow';
@@ -18,15 +18,7 @@ export async function buyGift(giftId: number) {
   }
 
   await database.batch([
-    // A group purchase still looking for people gives way to a solo buyer.
-    database
-      .delete(purchases)
-      .where(
-        and(
-          eq(purchases.giftId, giftId),
-          lt(countPurchaseBuyers(), purchases.requiredBuyerCount)
-        )
-      ),
+    deleteIncompletePurchase(giftId),
     database
       .insert(purchases)
       .values({ giftId, requiredBuyerCount: 1 })

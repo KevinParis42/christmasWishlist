@@ -1,7 +1,6 @@
 'use client';
 
-import Image from 'next/image';
-
+import { HotlinkedImage } from '@/gifts/components/HotlinkedImage';
 import type { Gift } from '@/gifts/types';
 import { formatPrice } from '@/gifts/utils/formatPrice';
 import { useLanguage } from '@/i18n/LanguageProvider';
@@ -59,14 +58,11 @@ function GiftThumbnail({
   return (
     <div className="relative size-16 shrink-0 rounded-2xl bg-sand group-data-[view=grid]:h-40 group-data-[view=grid]:w-full">
       {imageUrl && (
-        // Pictures are hotlinked from any shop: optimizing them would need every host listed in next.config.
-        <Image
+        <HotlinkedImage
           alt={title}
           className={`size-full rounded-2xl bg-surface object-contain ${isBought ? 'opacity-50 grayscale' : ''}`}
           height={64}
-          referrerPolicy="no-referrer"
           src={imageUrl}
-          unoptimized
           width={64}
         />
       )}
