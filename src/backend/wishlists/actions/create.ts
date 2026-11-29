@@ -9,6 +9,7 @@ import { getTrimmedTextOrNull } from '@/backend/utils/getTrimmedTextOrNull';
 import { translate } from '@/shared/i18n/translate';
 import type { Language } from '@/shared/i18n/types';
 import { getLocalizedPath } from '@/shared/i18n/utils/getLocalizedPath';
+import { MAXIMUM_WISHLIST_TITLE_LENGTH } from '@/shared/wishlists/constants';
 
 export async function create(language: Language, formData: FormData) {
   const currentUser = await getCurrentOrThrow();
@@ -17,7 +18,9 @@ export async function create(language: Language, formData: FormData) {
     .values({
       ownerId: currentUser.id,
       title:
-        getTrimmedTextOrNull(formData.get('title'))?.slice(0, 100) ??
+        getTrimmedTextOrNull(formData.get('title'))
+          ?.slice(0, MAXIMUM_WISHLIST_TITLE_LENGTH)
+          .trimEnd() ??
         translate(language, "{name}'s list", {
           name: currentUser.displayName,
         }),

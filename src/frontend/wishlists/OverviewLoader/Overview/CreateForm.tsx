@@ -3,6 +3,7 @@
 import { useTranslate } from '@/frontend/i18n/hooks/useTranslate';
 import { SubmitButton } from '@/frontend/SubmitButton';
 import { useWishlists } from '@/frontend/wishlists/Provider';
+import { MAXIMUM_WISHLIST_TITLE_LENGTH } from '@/shared/wishlists/constants';
 
 export function CreateForm() {
   const translate = useTranslate();
@@ -13,7 +14,7 @@ export function CreateForm() {
       <input
         aria-label={translate('New list name')}
         className="min-w-0 flex-1 rounded-xl border border-line bg-surface px-3 py-2 text-sm"
-        maxLength={100}
+        maxLength={MAXIMUM_WISHLIST_TITLE_LENGTH}
         name="title"
         placeholder={translate('Christmas 2026')}
       />

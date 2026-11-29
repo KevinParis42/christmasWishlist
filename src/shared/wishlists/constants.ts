@@ -1,0 +1,1 @@
+export const MAXIMUM_WISHLIST_TITLE_LENGTH = 100;
