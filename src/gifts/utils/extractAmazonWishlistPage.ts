@@ -47,10 +47,18 @@ function extractAmazonWishlistGift(
     note: getTrimmedTextOrNull(
       item.querySelector('[id^="itemComment_"]')?.text ?? null
     ),
-    price: getPriceAmountOrNull(
-      item.querySelector('.a-price .a-offscreen')?.text ?? null
-    ),
+    price:
+      getAmazonDataPriceOrNull(item.getAttribute('data-price')) ??
+      getPriceAmountOrNull(
+        item.querySelector('.a-price .a-offscreen')?.text ?? null
+      ),
     title,
     url: new URL(`/dp/${productId}`, pageUrl).href,
   };
+}
+
+// Amazon sends some visitors a page with no displayed price, only data-price ("-Infinity" when not sold new).
+function getAmazonDataPriceOrNull(dataPrice: string | undefined) {
+  const price = Number(dataPrice);
+  return dataPrice && Number.isFinite(price) && price > 0 ? price : null;
 }
