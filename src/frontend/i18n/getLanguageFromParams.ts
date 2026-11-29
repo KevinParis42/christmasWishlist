@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation';
 
-import { isLanguage } from '@/frontend/i18n/utils/isLanguage';
+import { isLanguage } from '@/shared/i18n/utils/isLanguage';
 
 export async function getLanguageFromParams(params: Promise<{ lang: string }>) {
   const { lang } = await params;
