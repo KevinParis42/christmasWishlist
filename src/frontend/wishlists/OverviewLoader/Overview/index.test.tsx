@@ -3,12 +3,13 @@ import { describe, expect, it } from 'vitest';
 
 import { Provider as GiftsProvider } from '@/frontend/gifts/Provider';
 import { LanguageProvider } from '@/frontend/i18n/LanguageProvider';
+import { Provider as PurchasesProvider } from '@/frontend/purchases/Provider';
 import { Provider as UsersProvider } from '@/frontend/users/Provider';
 import { Overview } from '@/frontend/wishlists/OverviewLoader/Overview';
 import { Provider as WishlistsProvider } from '@/frontend/wishlists/Provider';
 
 describe('Overview', () => {
-  it('separates my wishlists from the other ones', () => {
+  it('separates my wishlists from the other ones and counts the bought gifts only on the other ones', () => {
     render(
       <UsersProvider
         currentUser={{ displayName: 'Léa', id: 1 }}
@@ -57,7 +58,15 @@ describe('Overview', () => {
               },
             ]}
           >
-            <Overview />
+            <PurchasesProvider
+              purchases={[
+                { buyerIds: [2], giftId: 7, requiredBuyerCount: 1 },
+                { buyerIds: [1], giftId: 8, requiredBuyerCount: 1 },
+                { buyerIds: [1], giftId: 9, requiredBuyerCount: 2 },
+              ]}
+            >
+              <Overview />
+            </PurchasesProvider>
           </GiftsProvider>
         </WishlistsProvider>
       </UsersProvider>
@@ -79,7 +88,7 @@ describe('Overview', () => {
       within(
         screen.getByRole('region', { name: "Other people's lists" })
       ).getByRole('link', { name: /My wishes/ })
-    ).toHaveTextContent('Tom · 2 gifts');
+    ).toHaveTextContent('Tom · 1/2 gifts bought');
   });
 
   it('links to the french wishlist pages in french', () => {

@@ -15,8 +15,8 @@ import { Title } from '@/frontend/wishlists/PageLoader/Title';
 import { sortGifts } from '@/frontend/wishlists/PageLoader/utils/sortGifts';
 import { GiftPurchaseControl } from '@/frontend/wishlists/PageLoader/Visitor/GiftPurchaseControl';
 import { GroupPurchaseProposals } from '@/frontend/wishlists/PageLoader/Visitor/GroupPurchaseProposals';
-import { isPurchaseComplete } from '@/frontend/wishlists/PageLoader/Visitor/utils/isPurchaseComplete';
 import { useWishlist } from '@/frontend/wishlists/Provider';
+import { isPurchaseComplete } from '@/frontend/wishlists/utils/isPurchaseComplete';
 import type { Gift } from '@/shared/gifts/types';
 
 export function Visitor({ wishlistId }: { wishlistId: number }) {

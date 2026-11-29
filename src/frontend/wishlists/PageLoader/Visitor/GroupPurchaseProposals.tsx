@@ -8,7 +8,7 @@ import { usePurchases } from '@/frontend/purchases/Provider';
 import { SubmitButton } from '@/frontend/SubmitButton';
 import { useCurrentUser, useUserDisplayNames } from '@/frontend/users/Provider';
 import { formatPriceShareOrNull } from '@/frontend/wishlists/PageLoader/Visitor/utils/formatPriceShareOrNull';
-import { isPurchaseComplete } from '@/frontend/wishlists/PageLoader/Visitor/utils/isPurchaseComplete';
+import { isPurchaseComplete } from '@/frontend/wishlists/utils/isPurchaseComplete';
 import type { Gift } from '@/shared/gifts/types';
 import type { Purchase } from '@/shared/purchases/types';
 

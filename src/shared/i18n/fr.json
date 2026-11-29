@@ -24,6 +24,8 @@
   "Nobody else has created a list yet.": "Personne d’autre n’a encore créé de liste.",
   "{ownerName} · {giftCount} gift": "{ownerName} · {giftCount} cadeau",
   "{ownerName} · {giftCount} gifts": "{ownerName} · {giftCount} cadeaux",
+  "{ownerName} · {boughtGiftCount}/{giftCount} gift bought": "{ownerName} · {boughtGiftCount}/{giftCount} cadeau acheté",
+  "{ownerName} · {boughtGiftCount}/{giftCount} gifts bought": "{ownerName} · {boughtGiftCount}/{giftCount} cadeaux achetés",
   "{name}'s list": "Liste de {name}",
   "Your list. What your loved ones buy stays a surprise 🤫": "Ta liste. Ce que tes proches achètent reste une surprise 🤫",
   "Copy share link": "Copier le lien de partage",

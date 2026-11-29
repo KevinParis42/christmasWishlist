@@ -9,7 +9,7 @@ import { SubmitButton } from '@/frontend/SubmitButton';
 import { useCurrentUser, useUserDisplayNames } from '@/frontend/users/Provider';
 import { Button } from '@/frontend/wishlists/PageLoader/Button';
 import { BuyTogetherDialog } from '@/frontend/wishlists/PageLoader/Visitor/GiftPurchaseControl/BuyTogetherDialog';
-import { isPurchaseComplete } from '@/frontend/wishlists/PageLoader/Visitor/utils/isPurchaseComplete';
+import { isPurchaseComplete } from '@/frontend/wishlists/utils/isPurchaseComplete';
 import type { Gift } from '@/shared/gifts/types';
 
 export function GiftPurchaseControl({ gift }: { gift: Gift }) {
