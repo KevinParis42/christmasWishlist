@@ -10,7 +10,7 @@ When starting a new task, follow this sequence:
 ## Testing
 
 - **Runner**: Vitest 5 + React Testing Library (jsdom), `@testing-library/user-event` for interactions, `@testing-library/jest-dom` matchers. `pnpm test` runs once; `pnpm test:watch` watches.
-- **Co-located tests**: `VisitorWishlist.tsx` → `VisitorWishlist.test.tsx`.
+- **Co-located tests**: a test sits next to its component — `VisitorWishlist/index.tsx` → `VisitorWishlist/index.test.tsx`, `UserMenu.tsx` → `UserMenu.test.tsx`.
 - **Test structure: no conditions, no loops** — write tests as flat, self-contained sequential steps. Every test carries its own fixtures, render and assertions inline, even when that repeats the test next to it: a reader must understand a test without scrolling out of it, and duplication between tests is the accepted price. This covers the gifts and wishlists passed as props, the URL a test starts from, and the values it asserts on — a shared `const gifts` or a `const LEGO_BOUQUET` at the top of the file hides exactly what the test is about. The only extractions allowed are mechanical and intent-free: DOM plumbing (e.g. a `getDisplayedGiftTitles()` reading the rendered list items) and global resets in `vitest.setup.ts`. Never factor out a test's logic, fixtures or assertions.
 - **Extend before adding**: before writing a new test, read the existing tests of that component. If one already sets up a close scenario (same fixtures, same starting URL, same user flow), extend it with the new steps and assertions, and rename it if its name no longer covers what it checks. Only write a new test when no existing one comes close.
 - **Test through the component (BDD), not internals**: assert observable behavior (rendered text, accessible names, the URL) via the rendered component, found the way a user finds it — `getByRole`, `getByText`, never class names. Do not unit-test pure helpers (`getGiftPurchase`, `getHttpUrlOrNull`) or hooks in isolation — cover their logic through the component that uses them.
@@ -24,12 +24,12 @@ When starting a new task, follow this sequence:
 
 - `src/` has three layers, each split into the same domains — one per database entity: `users` (`users` + `sessions` tables), `wishlists` (`wishlists`), `gifts` (`gifts`), `purchases` (`purchases` + `purchase_buyers`).
   - `backend/`: everything that runs only on the server and touches the database — `db/` (`database.ts`, `schema/` with one file per table, `migrations/`), and per domain `actions/` (server actions), `queries/`, `utils/` (password hashing, form parsing, Amazon fetching…).
-  - `frontend/`: everything that renders — shared UI in `components/`, and per domain the `<Domain>Provider` + hooks, `components/`, display `utils/` (`formatPrice`, `sortGifts`…) and the page loaders.
+  - `frontend/`: everything that renders — per domain the `<Domain>Provider` + hooks, and the components, each placed by the component folders rule below (no `components/` folder: everything there is a component).
   - `shared/`: only what both sides import — per domain `types.ts` and `constants.ts`, and `i18n/` (`translate`, languages, localized paths). It imports neither `backend/` nor `frontend/`. An export used by one side only lives on that side, as close as possible to its consumers.
 - `backend/` never imports `frontend/`. A client component never imports `backend/`: it gets the data and the bound actions through a provider. `backend/db/database.ts` imports `server-only`, so the build fails if a client component reaches the database, even indirectly; other backend modules are not guarded, so the rule above is still checked in review.
 - A domain's queries select only from its own tables. Authorization checks inside server actions may read another table (e.g. `addGift` checks the wishlist owner), but never return its data.
 - Each domain exposes its data to the front through a `<Domain>Provider` + hooks in `frontend/<domain>/` (`UsersProvider` → `useCurrentUser`, `useUserDisplayName`; `WishlistsProvider` → `useWishlists`, `useWishlist`; `GiftsProvider` → `useGifts`, `useWishlistGifts`; `PurchasesProvider` → `usePurchases`, `useGiftPurchase`). Components read data through these hooks, never through ad-hoc props drilled from the page.
-- A page that combines several domains lives in a sub-folder of the frontend domain it is about (`frontend/wishlists/overview/`, `frontend/wishlists/page/`), with the same inner layout as a domain (`components/`, `utils/`, `types.ts`…): an async `<Name>Loader` server component calls the backend queries of each domain, binds the backend actions and mounts the providers; its client components consume several domains' hooks. Only these page sub-folders may combine domains — the rest of a domain stays on its own tables and hooks.
+- A page that combines several domains is an async `<Name>Loader` server component in the frontend domain it is about (`frontend/wishlists/WishlistOverviewLoader/`, `frontend/wishlists/WishlistPageLoader/`): it calls the backend queries of each domain, binds the backend actions and mounts the providers; the client components under it consume several domains' hooks. Only these loader folders may combine domains — the rest of a domain stays on its own tables and hooks.
 - `app/` routes stay thin: resolve params, render the loader.
 - Purchase data (the `purchases` domain) never reaches a wishlist owner: `getPurchasesByGiftIds` is only called for visitors, and the owner page mounts no `PurchasesProvider`.
 
@@ -108,6 +108,13 @@ fields.map((field) => <li style={{ fontWeight: 'bold' }}>{field.value}</li>)
 - A file under a `utils/` folder exports one util, and is named after it (`utils/isCaught.ts` → `isCaught`). Helpers shared by several utils get their own file too, never a grab-bag module.
 - Constants and types are not utils: put a value shared across a domain in that domain's `constants.ts`, and a value used by a single module next to it.
 - Before placing a new export, check where it is used and put it at the lowest level shared by all its users.
+
+### Component folders (frontend)
+
+- No `components/` folder: in `frontend/`, every `.tsx` is a component, so it sits directly in its domain folder (`frontend/users/LoginForm.tsx`).
+- A component that assembles child components used by nothing else becomes a folder named after it, with itself as `index.tsx` and its children next to it (`OwnerWishlist/index.tsx`, `OwnerWishlist/AddGiftForm.tsx`). Import the folder, not its index: `@/frontend/wishlists/WishlistPageLoader/OwnerWishlist`.
+- A child used by several components sits in the closest folder they share (`GiftList.tsx` in `WishlistPageLoader/`, used by both `OwnerWishlist` and `VisitorWishlist`); a component used across domains sits at the root of `frontend/` (`SubmitButton.tsx`, `Panel.tsx`). Hooks, utils, types and constants follow the same rule: as close as possible to their consumers.
+- When a component gets a second consumer elsewhere, move it up to the closest shared folder.
 
 ### Comments: none
 

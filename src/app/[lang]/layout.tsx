@@ -1,10 +1,10 @@
 import type { Metadata } from 'next';
 import { Suspense } from 'react';
 
-import { PageHeader } from '@/frontend/components/PageHeader';
 import { getLanguageFromParams } from '@/frontend/i18n/getLanguageFromParams';
 import { LanguageProvider } from '@/frontend/i18n/LanguageProvider';
-import { UserMenuLoader } from '@/frontend/users/components/UserMenuLoader';
+import { PageHeader } from '@/frontend/PageHeader';
+import { UserMenuLoader } from '@/frontend/users/UserMenuLoader';
 import { LANGUAGES } from '@/shared/i18n/constants';
 import { translate } from '@/shared/i18n/translate';
 

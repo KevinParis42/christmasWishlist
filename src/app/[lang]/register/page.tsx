@@ -1,6 +1,6 @@
 import { register } from '@/backend/users/actions/register';
 import { getLanguageFromParams } from '@/frontend/i18n/getLanguageFromParams';
-import { RegisterForm } from '@/frontend/users/components/RegisterForm';
+import { RegisterForm } from '@/frontend/users/RegisterForm';
 import { getLocalizedPath } from '@/shared/i18n/utils/getLocalizedPath';
 import { getSafeReturnPath } from '@/shared/users/utils/getSafeReturnPath';
 
