@@ -32,6 +32,7 @@ export function BuyTogetherDialog({
   );
   const share = formatPriceShareOrNull(
     gift.price,
+    gift.currency,
     requiredBuyerCount,
     language
   );

@@ -7,6 +7,7 @@ import type { Gift } from '@/gifts/types';
 export function getGiftsByWishlistIds(wishlistIds: number[]): Promise<Gift[]> {
   return database
     .select({
+      currency: gifts.currency,
       id: gifts.id,
       imageUrl: gifts.imageUrl,
       note: gifts.note,

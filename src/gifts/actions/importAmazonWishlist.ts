@@ -7,7 +7,6 @@ import { database } from '@/db/database';
 import { gifts } from '@/db/schema';
 import {
   MAXIMUM_GIFT_NOTE_LENGTH,
-  MAXIMUM_GIFT_PRICE_LENGTH,
   MAXIMUM_GIFT_TITLE_LENGTH,
 } from '@/gifts/constants';
 import type { AmazonImportState } from '@/gifts/types';
@@ -63,9 +62,10 @@ export async function importAmazonWishlist(
   if (newGifts.length > 0) {
     await database.insert(gifts).values(
       newGifts.map((gift) => ({
+        currency: gift.currency,
         imageUrl: gift.imageUrl,
         note: gift.note?.slice(0, MAXIMUM_GIFT_NOTE_LENGTH),
-        price: gift.price?.slice(0, MAXIMUM_GIFT_PRICE_LENGTH),
+        price: gift.price,
         title: gift.title.slice(0, MAXIMUM_GIFT_TITLE_LENGTH),
         url: gift.url,
         wishlistId,

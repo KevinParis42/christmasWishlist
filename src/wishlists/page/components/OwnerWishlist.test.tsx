@@ -27,10 +27,11 @@ describe('OwnerWishlist', () => {
           <GiftsProvider
             gifts={[
               {
+                currency: 'EUR',
                 id: 7,
                 imageUrl: null,
                 note: 'The 10280 model',
-                price: '€49.99',
+                price: 49.99,
                 title: 'LEGO Icons Flower Bouquet',
                 url: 'https://www.lego.com/en-gb/product/flower-bouquet-10280',
                 wishlistId: 3,
@@ -64,11 +65,12 @@ describe('OwnerWishlist', () => {
         <GiftsProvider
           gifts={[
             {
+              currency: 'EUR',
               id: 7,
               imageUrl:
                 'https://m.media-amazon.com/images/I/51f5CPSUZwL._SS220_.jpg',
               note: null,
-              price: '25,99 €',
+              price: 25.99,
               title: "Dingo Disc, Jeu d'équilibre et de dextérité",
               url: 'https://www.amazon.fr/dp/B0FWRWT95X',
               wishlistId: 3,
@@ -115,6 +117,66 @@ describe('OwnerWishlist', () => {
     expect(addGift.mock.calls[0][0].get('imageUrl')).toBe(
       'https://m.media-amazon.com/images/I/51f5CPSUZwL._SS220_.jpg'
     );
+  });
+
+  it('adds a gift with a price in a chosen currency', async () => {
+    const addGift = vi.fn(async (_formData: FormData) => {});
+    render(
+      <WishlistsProvider
+        wishlists={[{ id: 3, ownerId: 1, title: 'Christmas 2026' }]}
+      >
+        <GiftsProvider addGift={addGift}>
+          <OwnerWishlist wishlistId={3} />
+        </GiftsProvider>
+      </WishlistsProvider>
+    );
+
+    await userEvent.type(
+      screen.getByRole('textbox', { name: 'Gift' }),
+      'Sony WH-1000XM5 headphones'
+    );
+    expect(screen.getByRole('combobox', { name: 'Currency' })).toHaveValue(
+      'EUR'
+    );
+    await userEvent.type(
+      screen.getByRole('spinbutton', { name: 'Indicative price (optional)' }),
+      '399.99'
+    );
+    await userEvent.selectOptions(
+      screen.getByRole('combobox', { name: 'Currency' }),
+      'USD'
+    );
+    await userEvent.click(screen.getByRole('button', { name: 'Add' }));
+
+    expect(addGift.mock.calls[0][0].get('price')).toBe('399.99');
+    expect(addGift.mock.calls[0][0].get('currency')).toBe('USD');
+  });
+
+  it('shows the price of a gift in its currency', () => {
+    render(
+      <WishlistsProvider
+        wishlists={[{ id: 3, ownerId: 1, title: 'Christmas 2026' }]}
+      >
+        <GiftsProvider
+          gifts={[
+            {
+              currency: 'USD',
+              id: 6,
+              imageUrl: null,
+              note: null,
+              price: 399.99,
+              title: 'Sony WH-1000XM5 headphones',
+              url: 'https://electronics.sony.com/audio/headphones/headband/p/wh1000xm5-b',
+              wishlistId: 3,
+            },
+          ]}
+        >
+          <OwnerWishlist wishlistId={3} />
+        </GiftsProvider>
+      </WishlistsProvider>
+    );
+
+    expect(screen.getByText('Indicative price: $399.99')).toBeInTheDocument();
   });
 
   it('adds a gift from the form', async () => {
@@ -210,19 +272,21 @@ describe('OwnerWishlist', () => {
         <GiftsProvider
           gifts={[
             {
+              currency: 'EUR',
               id: 7,
               imageUrl: null,
               note: null,
-              price: '€49.99',
+              price: 49.99,
               title: 'LEGO Icons Flower Bouquet',
               url: 'https://www.lego.com/en-gb/product/flower-bouquet-10280',
               wishlistId: 3,
             },
             {
+              currency: 'EUR',
               id: 8,
               imageUrl: null,
               note: null,
-              price: '25,99 €',
+              price: 25.99,
               title: "Dingo Disc, Jeu d'équilibre et de dextérité",
               url: 'https://www.amazon.fr/dp/B0FWRWT95X',
               wishlistId: 3,
@@ -256,19 +320,21 @@ describe('OwnerWishlist', () => {
         <GiftsProvider
           gifts={[
             {
+              currency: 'EUR',
               id: 7,
               imageUrl: null,
               note: null,
-              price: '€49.99',
+              price: 49.99,
               title: 'LEGO Icons Flower Bouquet',
               url: 'https://www.lego.com/en-gb/product/flower-bouquet-10280',
               wishlistId: 3,
             },
             {
+              currency: 'EUR',
               id: 8,
               imageUrl: null,
               note: null,
-              price: '25,99 €',
+              price: 25.99,
               title: "Dingo Disc, Jeu d'équilibre et de dextérité",
               url: 'https://www.amazon.fr/dp/B0FWRWT95X',
               wishlistId: 3,
@@ -295,6 +361,7 @@ describe('OwnerWishlist', () => {
         <GiftsProvider
           gifts={[
             {
+              currency: 'EUR',
               id: 6,
               imageUrl: null,
               note: null,
@@ -304,19 +371,21 @@ describe('OwnerWishlist', () => {
               wishlistId: 3,
             },
             {
+              currency: 'EUR',
               id: 7,
               imageUrl: null,
               note: null,
-              price: '€49.99',
+              price: 49.99,
               title: 'LEGO Icons Flower Bouquet',
               url: 'https://www.lego.com/en-gb/product/flower-bouquet-10280',
               wishlistId: 3,
             },
             {
+              currency: 'EUR',
               id: 8,
               imageUrl: null,
               note: null,
-              price: '25,99 €',
+              price: 25.99,
               title: "Dingo Disc, Jeu d'équilibre et de dextérité",
               url: 'https://www.amazon.fr/dp/B0FWRWT95X',
               wishlistId: 3,
@@ -344,6 +413,7 @@ describe('OwnerWishlist', () => {
         <GiftsProvider
           gifts={[
             {
+              currency: 'EUR',
               id: 6,
               imageUrl: null,
               note: null,
@@ -353,19 +423,21 @@ describe('OwnerWishlist', () => {
               wishlistId: 3,
             },
             {
+              currency: 'EUR',
               id: 7,
               imageUrl: null,
               note: null,
-              price: '25,99 €',
+              price: 25.99,
               title: "Dingo Disc, Jeu d'équilibre et de dextérité",
               url: 'https://www.amazon.fr/dp/B0FWRWT95X',
               wishlistId: 3,
             },
             {
+              currency: 'EUR',
               id: 8,
               imageUrl: null,
               note: null,
-              price: '1 199,00 €',
+              price: 1199,
               title: 'Apple iPad Air 13 pouces (M3)',
               url: 'https://www.apple.com/fr/shop/buy-ipad/ipad-air',
               wishlistId: 3,
@@ -448,10 +520,11 @@ describe('OwnerWishlist', () => {
         <GiftsProvider
           gifts={[
             {
+              currency: 'EUR',
               id: 7,
               imageUrl: null,
               note: null,
-              price: '€49.99',
+              price: 49.99,
               title: 'LEGO Icons Flower Bouquet',
               url: 'https://www.lego.com/en-gb/product/flower-bouquet-10280',
               wishlistId: 3,
@@ -484,7 +557,7 @@ describe('OwnerWishlist', () => {
     expect(updateGift.mock.calls[0][1].get('title')).toBe(
       'LEGO Icons Bouquet of Roses'
     );
-    expect(updateGift.mock.calls[0][1].get('price')).toBe('€49.99');
+    expect(updateGift.mock.calls[0][1].get('price')).toBe('49.99');
     expect(
       await screen.findByRole('button', { name: 'Edit' })
     ).toBeInTheDocument();
@@ -499,10 +572,11 @@ describe('OwnerWishlist', () => {
         <GiftsProvider
           gifts={[
             {
+              currency: 'EUR',
               id: 7,
               imageUrl: null,
               note: null,
-              price: '€49.99',
+              price: 49.99,
               title: 'LEGO Icons Flower Bouquet',
               url: 'https://www.lego.com/en-gb/product/flower-bouquet-10280',
               wishlistId: 3,
@@ -537,6 +611,7 @@ describe('OwnerWishlist', () => {
           deleteGift={deleteGift}
           gifts={[
             {
+              currency: 'EUR',
               id: 7,
               imageUrl: null,
               note: null,

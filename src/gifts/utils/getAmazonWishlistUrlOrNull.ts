@@ -1,7 +1,7 @@
 import { getHttpUrlOrNull } from '@/gifts/utils/getHttpUrlOrNull';
 
 const AMAZON_HOSTNAME_PATTERN =
-  /^(www\.)?amazon\.(fr|de|it|es|nl|com|com\.be|co\.uk|ca)$/;
+  /^(www\.)?amazon\.(fr|de|it|es|nl|com|com\.be|co\.uk)$/;
 
 export function getAmazonWishlistUrlOrNull(value: string | null) {
   const url = URL.parse(getHttpUrlOrNull(value) ?? '');

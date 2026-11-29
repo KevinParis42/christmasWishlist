@@ -27,6 +27,7 @@ describe('WishlistOverview', () => {
           <GiftsProvider
             gifts={[
               {
+                currency: 'EUR',
                 id: 7,
                 imageUrl: null,
                 note: null,
@@ -36,6 +37,7 @@ describe('WishlistOverview', () => {
                 wishlistId: 3,
               },
               {
+                currency: 'EUR',
                 id: 8,
                 imageUrl: null,
                 note: null,
@@ -45,6 +47,7 @@ describe('WishlistOverview', () => {
                 wishlistId: 5,
               },
               {
+                currency: 'EUR',
                 id: 9,
                 imageUrl: null,
                 note: null,

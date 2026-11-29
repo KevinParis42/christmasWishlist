@@ -1,7 +1,9 @@
 import { type HTMLElement, parse } from 'node-html-parser';
 
 import type { AmazonWishlistGift } from '@/gifts/types';
+import { getAmazonCurrency } from '@/gifts/utils/getAmazonCurrency';
 import { getHttpUrlOrNull } from '@/gifts/utils/getHttpUrlOrNull';
+import { getPriceAmountOrNull } from '@/gifts/utils/getPriceAmountOrNull';
 import { getTrimmedTextOrNull } from '@/utils/getTrimmedTextOrNull';
 
 export function extractAmazonWishlistPage(html: string, pageUrl: string) {
@@ -38,13 +40,14 @@ function extractAmazonWishlistGift(
     return null;
   }
   return {
+    currency: getAmazonCurrency(new URL(pageUrl).hostname),
     imageUrl: getHttpUrlOrNull(
       item.querySelector('img')?.getAttribute('src') ?? null
     ),
     note: getTrimmedTextOrNull(
       item.querySelector('[id^="itemComment_"]')?.text ?? null
     ),
-    price: getTrimmedTextOrNull(
+    price: getPriceAmountOrNull(
       item.querySelector('.a-price .a-offscreen')?.text ?? null
     ),
     title,

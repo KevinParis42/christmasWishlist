@@ -1,9 +1,11 @@
 'use client';
 
+import { SelectField } from '@/components/SelectField';
 import { TextField } from '@/components/TextField';
 import {
+  DEFAULT_CURRENCY,
   MAXIMUM_GIFT_NOTE_LENGTH,
-  MAXIMUM_GIFT_PRICE_LENGTH,
+  MAXIMUM_GIFT_PRICE,
   MAXIMUM_GIFT_TITLE_LENGTH,
 } from '@/gifts/constants';
 import type { Gift } from '@/gifts/types';
@@ -31,10 +33,23 @@ export function GiftFormFields({ gift }: { gift?: Gift }) {
       <TextField
         defaultValue={gift?.price ?? undefined}
         label={translate('Indicative price (optional)')}
-        maxLength={MAXIMUM_GIFT_PRICE_LENGTH}
+        max={MAXIMUM_GIFT_PRICE}
+        min={0}
         name="price"
-        placeholder={translate('€25')}
+        placeholder="25"
+        step={0.01}
+        type="number"
       />
+      <SelectField
+        defaultValue={gift?.currency ?? DEFAULT_CURRENCY}
+        label={translate('Currency')}
+        name="currency"
+      >
+        <option value="EUR">€ EUR</option>
+        <option value="USD">$ USD</option>
+        <option value="GBP">£ GBP</option>
+        <option value="CHF">CHF</option>
+      </SelectField>
       <TextField
         defaultValue={gift?.note ?? undefined}
         label={translate('Details (optional)')}

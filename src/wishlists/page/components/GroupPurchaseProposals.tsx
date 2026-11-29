@@ -61,6 +61,7 @@ function GroupPurchaseProposal({
   }
   const share = formatPriceShareOrNull(
     gift.price,
+    gift.currency,
     purchase.requiredBuyerCount,
     language
   );

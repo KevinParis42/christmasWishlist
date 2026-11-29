@@ -3,6 +3,8 @@
 import Image from 'next/image';
 
 import type { Gift } from '@/gifts/types';
+import { formatPrice } from '@/gifts/utils/formatPrice';
+import { useLanguage } from '@/i18n/LanguageProvider';
 import { useTranslate } from '@/i18n/useTranslate';
 
 export function GiftDetails({
@@ -13,6 +15,7 @@ export function GiftDetails({
   isBought?: boolean;
 }) {
   const translate = useTranslate();
+  const language = useLanguage();
 
   return (
     <div className="flex min-w-0 flex-1 items-start gap-3 group-data-[view=grid]:flex-col group-data-[view=grid]:items-stretch">
@@ -27,9 +30,11 @@ export function GiftDetails({
         className={`flex min-w-0 flex-1 flex-col gap-1 ${isBought ? 'opacity-60' : ''}`}
       >
         <GiftTitle title={gift.title} url={gift.url} />
-        {gift.price && (
+        {gift.price !== null && (
           <span className="text-sm text-pine-muted">
-            {translate('Indicative price: {price}', { price: gift.price })}
+            {translate('Indicative price: {price}', {
+              price: formatPrice(gift.price, gift.currency, language),
+            })}
           </span>
         )}
         {gift.note && (

@@ -24,10 +24,11 @@ describe('VisitorWishlist', () => {
           <GiftsProvider
             gifts={[
               {
+                currency: 'EUR',
                 id: 7,
                 imageUrl: null,
                 note: null,
-                price: '€49.99',
+                price: 49.99,
                 title: 'LEGO Icons Flower Bouquet',
                 url: 'https://www.lego.com/en-gb/product/flower-bouquet-10280',
                 wishlistId: 3,
@@ -73,6 +74,7 @@ describe('VisitorWishlist', () => {
           <GiftsProvider
             gifts={[
               {
+                currency: 'EUR',
                 id: 7,
                 imageUrl: null,
                 note: null,
@@ -112,20 +114,22 @@ describe('VisitorWishlist', () => {
           <GiftsProvider
             gifts={[
               {
+                currency: 'EUR',
                 id: 7,
                 imageUrl:
                   'https://m.media-amazon.com/images/I/51f5CPSUZwL._SS220_.jpg',
                 note: null,
-                price: '25,99 €',
+                price: 25.99,
                 title: "Dingo Disc, Jeu d'équilibre et de dextérité",
                 url: 'https://www.amazon.fr/dp/B0FWRWT95X',
                 wishlistId: 3,
               },
               {
+                currency: 'EUR',
                 id: 8,
                 imageUrl: null,
                 note: null,
-                price: '€49.99',
+                price: 49.99,
                 title: 'LEGO Icons Flower Bouquet',
                 url: 'https://www.lego.com/en-gb/product/flower-bouquet-10280',
                 wishlistId: 3,
@@ -165,6 +169,7 @@ describe('VisitorWishlist', () => {
           <GiftsProvider
             gifts={[
               {
+                currency: 'EUR',
                 id: 7,
                 imageUrl: null,
                 note: null,
@@ -206,6 +211,7 @@ describe('VisitorWishlist', () => {
           <GiftsProvider
             gifts={[
               {
+                currency: 'EUR',
                 id: 7,
                 imageUrl: null,
                 note: null,
@@ -252,6 +258,7 @@ describe('VisitorWishlist', () => {
             <GiftsProvider
               gifts={[
                 {
+                  currency: 'EUR',
                   id: 7,
                   imageUrl: null,
                   note: null,
@@ -261,6 +268,7 @@ describe('VisitorWishlist', () => {
                   wishlistId: 3,
                 },
                 {
+                  currency: 'EUR',
                   id: 8,
                   imageUrl: null,
                   note: null,
@@ -310,10 +318,11 @@ describe('VisitorWishlist', () => {
           <GiftsProvider
             gifts={[
               {
+                currency: 'EUR',
                 id: 7,
                 imageUrl: null,
                 note: null,
-                price: '€49.99',
+                price: 49.99,
                 title: 'LEGO Icons Flower Bouquet',
                 url: 'https://www.lego.com/en-gb/product/flower-bouquet-10280',
                 wishlistId: 3,
@@ -374,10 +383,11 @@ describe('VisitorWishlist', () => {
           <GiftsProvider
             gifts={[
               {
+                currency: 'EUR',
                 id: 7,
                 imageUrl: null,
                 note: null,
-                price: '€49.99',
+                price: 49.99,
                 title: 'LEGO Icons Flower Bouquet',
                 url: 'https://www.lego.com/en-gb/product/flower-bouquet-10280',
                 wishlistId: 3,
@@ -431,10 +441,11 @@ describe('VisitorWishlist', () => {
           <GiftsProvider
             gifts={[
               {
+                currency: 'EUR',
                 id: 7,
                 imageUrl: null,
                 note: null,
-                price: '€49.99',
+                price: 49.99,
                 title: 'LEGO Icons Flower Bouquet',
                 url: 'https://www.lego.com/en-gb/product/flower-bouquet-10280',
                 wishlistId: 3,
@@ -486,10 +497,11 @@ describe('VisitorWishlist', () => {
           <GiftsProvider
             gifts={[
               {
+                currency: 'EUR',
                 id: 7,
                 imageUrl: null,
                 note: null,
-                price: '€49.99',
+                price: 49.99,
                 title: 'LEGO Icons Flower Bouquet',
                 url: 'https://www.lego.com/en-gb/product/flower-bouquet-10280',
                 wishlistId: 3,
@@ -539,10 +551,11 @@ describe('VisitorWishlist', () => {
           <GiftsProvider
             gifts={[
               {
+                currency: 'EUR',
                 id: 7,
                 imageUrl: null,
                 note: null,
-                price: '€49.99',
+                price: 49.99,
                 title: 'LEGO Icons Flower Bouquet',
                 url: 'https://www.lego.com/en-gb/product/flower-bouquet-10280',
                 wishlistId: 3,
@@ -580,10 +593,11 @@ describe('VisitorWishlist', () => {
           <GiftsProvider
             gifts={[
               {
+                currency: 'EUR',
                 id: 7,
                 imageUrl: null,
                 note: null,
-                price: '€49.99',
+                price: 49.99,
                 title: 'LEGO Icons Flower Bouquet',
                 url: 'https://www.lego.com/en-gb/product/flower-bouquet-10280',
                 wishlistId: 3,

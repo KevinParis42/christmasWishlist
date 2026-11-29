@@ -15,6 +15,13 @@
       "when": 1795898544968,
       "tag": "20261128204224_purchases",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1795958796044,
+      "tag": "20261129132636_price_as_number",
+      "breakpoints": true
     }
   ]
 }
