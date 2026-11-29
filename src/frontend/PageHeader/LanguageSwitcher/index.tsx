@@ -5,30 +5,30 @@ import { usePathname } from 'next/navigation';
 import { useLanguage } from '@/frontend/i18n/LanguageProvider';
 import { BritishFlag } from '@/frontend/PageHeader/LanguageSwitcher/BritishFlag';
 import { FrenchFlag } from '@/frontend/PageHeader/LanguageSwitcher/FrenchFlag';
-import { LanguageLink } from '@/frontend/PageHeader/LanguageSwitcher/LanguageLink';
-import { removeLanguagePrefix } from '@/frontend/PageHeader/LanguageSwitcher/utils/removeLanguagePrefix';
+import { Link } from '@/frontend/PageHeader/LanguageSwitcher/Link';
+import { removePrefix } from '@/frontend/PageHeader/LanguageSwitcher/utils/removePrefix';
 import { getLocalizedPath } from '@/shared/i18n/utils/getLocalizedPath';
 
 export function LanguageSwitcher() {
   const language = useLanguage();
-  const pathname = removeLanguagePrefix(usePathname());
+  const pathname = removePrefix(usePathname());
 
   return (
     <nav className="flex gap-1">
-      <LanguageLink
+      <Link
         href={getLocalizedPath('en', pathname)}
         isCurrent={language === 'en'}
         label="English"
       >
         <BritishFlag />
-      </LanguageLink>
-      <LanguageLink
+      </Link>
+      <Link
         href={getLocalizedPath('fr', pathname)}
         isCurrent={language === 'fr'}
         label="Français"
       >
         <FrenchFlag />
-      </LanguageLink>
+      </Link>
     </nav>
   );
 }

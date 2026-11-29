@@ -4,7 +4,7 @@ import { Suspense } from 'react';
 import { getLanguageFromParams } from '@/frontend/i18n/getLanguageFromParams';
 import { LanguageProvider } from '@/frontend/i18n/LanguageProvider';
 import { PageHeader } from '@/frontend/PageHeader';
-import { UserMenuLoader } from '@/frontend/users/UserMenuLoader';
+import { MenuLoader } from '@/frontend/users/MenuLoader';
 import { LANGUAGES } from '@/shared/i18n/constants';
 import { translate } from '@/shared/i18n/translate';
 
@@ -38,7 +38,7 @@ export default async function LanguageLayout({
       <div className="flex flex-1 flex-col" lang={language}>
         <PageHeader>
           <Suspense>
-            <UserMenuLoader language={language} />
+            <MenuLoader language={language} />
           </Suspense>
         </PageHeader>
         <main className="mx-auto w-full max-w-6xl px-4 py-8">{children}</main>

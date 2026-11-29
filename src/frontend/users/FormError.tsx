@@ -1,6 +1,6 @@
 'use client';
 
-import { useTranslate } from '@/frontend/i18n/useTranslate';
+import { useTranslate } from '@/frontend/i18n/hooks/useTranslate';
 import { MINIMUM_PASSWORD_LENGTH } from '@/shared/users/constants';
 import type { AuthFormState } from '@/shared/users/types';
 

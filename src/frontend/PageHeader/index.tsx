@@ -3,8 +3,8 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 
-import { useLocalizedPath } from '@/frontend/i18n/useLocalizedPath';
-import { useTranslate } from '@/frontend/i18n/useTranslate';
+import { useLocalizedPath } from '@/frontend/i18n/hooks/useLocalizedPath';
+import { useTranslate } from '@/frontend/i18n/hooks/useTranslate';
 import { LanguageSwitcher } from '@/frontend/PageHeader/LanguageSwitcher';
 
 export function PageHeader({ children }: { children: ReactNode }) {

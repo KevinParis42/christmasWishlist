@@ -5,11 +5,11 @@ import { refresh } from 'next/cache';
 
 import { database } from '@/backend/db/database';
 import { gifts } from '@/backend/db/schema/gifts';
-import { fetchAmazonWishlistGifts } from '@/backend/gifts/utils/fetchAmazonWishlistGifts';
+import { fetchAmazonWishlist } from '@/backend/gifts/utils/fetchAmazonWishlist';
 import { getAmazonWishlistUrlOrNull } from '@/backend/gifts/utils/getAmazonWishlistUrlOrNull';
-import { getCurrentUserOrThrow } from '@/backend/users/queries/getCurrentUserOrThrow';
+import { getCurrentOrThrow } from '@/backend/users/queries/getCurrentOrThrow';
 import { getTrimmedTextOrNull } from '@/backend/utils/getTrimmedTextOrNull';
-import { isWishlistOwnedBy } from '@/backend/wishlists/queries/isWishlistOwnedBy';
+import { isOwnedBy } from '@/backend/wishlists/queries/isOwnedBy';
 import {
   MAXIMUM_GIFT_NOTE_LENGTH,
   MAXIMUM_GIFT_TITLE_LENGTH,
@@ -21,8 +21,8 @@ export async function importAmazonWishlist(
   _previousState: AmazonImportState,
   formData: FormData
 ): Promise<AmazonImportState> {
-  const currentUser = await getCurrentUserOrThrow();
-  if (!(await isWishlistOwnedBy(wishlistId, currentUser.id))) {
+  const currentUser = await getCurrentOrThrow();
+  if (!(await isOwnedBy(wishlistId, currentUser.id))) {
     throw new Error('Only the owner can import gifts into this wishlist');
   }
   const amazonWishlistUrl = getAmazonWishlistUrlOrNull(
@@ -35,7 +35,7 @@ export async function importAmazonWishlist(
       importedGiftCount: null,
     };
   }
-  const amazonGifts = await fetchAmazonWishlistGifts(amazonWishlistUrl);
+  const amazonGifts = await fetchAmazonWishlist(amazonWishlistUrl);
   if (!amazonGifts) {
     return {
       completedGiftCount: null,

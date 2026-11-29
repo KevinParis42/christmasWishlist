@@ -10,7 +10,7 @@ When starting a new task, follow this sequence:
 ## Testing
 
 - **Runner**: Vitest 5 + React Testing Library (jsdom), `@testing-library/user-event` for interactions, `@testing-library/jest-dom` matchers. `pnpm test` runs once; `pnpm test:watch` watches.
-- **Co-located tests**: a test sits next to its component — `VisitorWishlist/index.tsx` → `VisitorWishlist/index.test.tsx`, `UserMenu.tsx` → `UserMenu.test.tsx`.
+- **Co-located tests**: a test sits next to its component — `Visitor/index.tsx` → `Visitor/index.test.tsx`, `Menu.tsx` → `Menu.test.tsx`.
 - **Test structure: no conditions, no loops** — write tests as flat, self-contained sequential steps. Every test carries its own fixtures, render and assertions inline, even when that repeats the test next to it: a reader must understand a test without scrolling out of it, and duplication between tests is the accepted price. This covers the gifts and wishlists passed as props, the URL a test starts from, and the values it asserts on — a shared `const gifts` or a `const LEGO_BOUQUET` at the top of the file hides exactly what the test is about. The only extractions allowed are mechanical and intent-free: DOM plumbing (e.g. a `getDisplayedGiftTitles()` reading the rendered list items) and global resets in `vitest.setup.ts`. Never factor out a test's logic, fixtures or assertions.
 - **Extend before adding**: before writing a new test, read the existing tests of that component. If one already sets up a close scenario (same fixtures, same starting URL, same user flow), extend it with the new steps and assertions, and rename it if its name no longer covers what it checks. Only write a new test when no existing one comes close.
 - **Test through the component (BDD), not internals**: assert observable behavior (rendered text, accessible names, the URL) via the rendered component, found the way a user finds it — `getByRole`, `getByText`, never class names. Do not unit-test pure helpers (`getGiftPurchase`, `getHttpUrlOrNull`) or hooks in isolation — cover their logic through the component that uses them.
@@ -27,11 +27,11 @@ When starting a new task, follow this sequence:
   - `frontend/`: everything that renders — per domain the `<Domain>Provider` + hooks, and the components, each placed by the component folders rule below (no `components/` folder: everything there is a component).
   - `shared/`: only what both sides import — per domain `types.ts` and `constants.ts`, and `i18n/` (`translate`, languages, localized paths). It imports neither `backend/` nor `frontend/`. An export used by one side only lives on that side, as close as possible to its consumers.
 - `backend/` never imports `frontend/`. A client component never imports `backend/`: it gets the data and the bound actions through a provider. `backend/db/database.ts` imports `server-only`, so the build fails if a client component reaches the database, even indirectly; other backend modules are not guarded, so the rule above is still checked in review.
-- A domain's queries select only from its own tables. Authorization checks inside server actions may read another table (e.g. `addGift` checks the wishlist owner), but never return its data.
-- Each domain exposes its data to the front through a `<Domain>Provider` + hooks in `frontend/<domain>/` (`UsersProvider` → `useCurrentUser`, `useUserDisplayName`; `WishlistsProvider` → `useWishlists`, `useWishlist`; `GiftsProvider` → `useGifts`, `useWishlistGifts`; `PurchasesProvider` → `usePurchases`, `useGiftPurchase`). Components read data through these hooks, never through ad-hoc props drilled from the page.
-- A page that combines several domains is an async `<Name>Loader` server component in the frontend domain it is about (`frontend/wishlists/WishlistOverviewLoader/`, `frontend/wishlists/WishlistPageLoader/`): it calls the backend queries of each domain, binds the backend actions and mounts the providers; the client components under it consume several domains' hooks. Only these loader folders may combine domains — the rest of a domain stays on its own tables and hooks.
+- A domain's queries select only from its own tables. Authorization checks inside server actions may read another table (e.g. `gifts/actions/add` checks the wishlist owner), but never return its data.
+- Each domain exposes its data to the front through a `<Domain>Provider` + hooks in `frontend/<domain>/` (`users/Provider` → `useCurrentUser`, `useUserDisplayName`; `wishlists/Provider` → `useWishlists`, `useWishlist`; `gifts/Provider` → `useGifts`, `useWishlistGifts`; `purchases/Provider` → `usePurchases`, `useGiftPurchase`). Components read data through these hooks, never through ad-hoc props drilled from the page.
+- A page that combines several domains is an async `<Name>Loader` server component in the frontend domain it is about (`frontend/wishlists/OverviewLoader/`, `frontend/wishlists/PageLoader/`): it calls the backend queries of each domain, binds the backend actions and mounts the providers; the client components under it consume several domains' hooks. Only these loader folders may combine domains — the rest of a domain stays on its own tables and hooks.
 - `app/` routes stay thin: resolve params, render the loader.
-- Purchase data (the `purchases` domain) never reaches a wishlist owner: `getPurchasesByGiftIds` is only called for visitors, and the owner page mounts no `PurchasesProvider`.
+- Purchase data (the `purchases` domain) never reaches a wishlist owner: `purchases/queries/getByGiftIds` is only called for visitors, and the owner page mounts no purchases `Provider`.
 
 ## i18n
 
@@ -112,9 +112,16 @@ fields.map((field) => <li style={{ fontWeight: 'bold' }}>{field.value}</li>)
 ### Component folders (frontend)
 
 - No `components/` folder: in `frontend/`, every `.tsx` is a component, so it sits directly in its domain folder (`frontend/users/LoginForm.tsx`).
-- A component that assembles child components used by nothing else becomes a folder named after it, with itself as `index.tsx` and its children next to it (`OwnerWishlist/index.tsx`, `OwnerWishlist/AddGiftForm.tsx`). Import the folder, not its index: `@/frontend/wishlists/WishlistPageLoader/OwnerWishlist`.
-- A child used by several components sits in the closest folder they share (`GiftList.tsx` in `WishlistPageLoader/`, used by both `OwnerWishlist` and `VisitorWishlist`); a component used across domains sits at the root of `frontend/` (`SubmitButton.tsx`, `Panel.tsx`). Hooks, utils, types and constants follow the same rule: as close as possible to their consumers.
+- A component that assembles child components used by nothing else becomes a folder named after it, with itself as `index.tsx` and its children next to it (`Owner/index.tsx`, `Owner/AddGiftForm.tsx`). Import the folder, not its index: `@/frontend/wishlists/PageLoader/Owner`.
+- A child used by several components sits in the closest folder they share (`GiftList.tsx` in `PageLoader/`, used by both `Owner` and `Visitor`); a component used across domains sits at the root of `frontend/` (`SubmitButton.tsx`, `Panel.tsx`). Hooks, utils, types and constants follow the same rule: as close as possible to their consumers.
 - When a component gets a second consumer elsewhere, move it up to the closest shared folder.
+- Standalone hooks go in a `hooks/` folder next to their consumers (`frontend/i18n/hooks/useTranslate.ts`, `PageLoader/hooks/useGiftListDisplay.ts`). Hooks that read a provider's context stay in the provider file.
+
+### Names: folders give the context
+
+- A file and its export drop the words its folders already say: `users/MenuLoader/Menu.tsx` exports `Menu`, not `UserMenu`; `purchases/actions/leave.ts` exports `leave`, not `leavePurchase`; `wishlists/queries/get.ts` exports `get`. `delete` is a reserved word: use `remove`.
+- When a file imports two exports with the same short name, alias them with the context the path gave: `import { Provider as GiftsProvider } from '@/frontend/gifts/Provider'`, `import { remove as deleteGift } from '@/backend/gifts/actions/remove'`.
+- A provider's props are its API, not file names: keep them self-describing (`addGift`, `leavePurchase`) even when the action they receive is short (`addGift={add.bind(null, wishlist.id)}`).
 
 ### Comments: none
 
@@ -123,7 +130,7 @@ No comments in TypeScript code — no line, block, JSX or JSDoc comment. `pnpm l
 Names and structure carry the meaning. When something non-obvious needs saying — a workaround, an external constraint, a counter-intuitive decision — encode it instead:
 
 - in a name: `const isLastPage = document.getElementById('endOfListMarker') !== null` rather than a comment above the check;
-- in a small, well-named helper: `deleteIncompletePurchase(giftId)` rather than a comment above an inline query;
+- in a small, well-named helper: `deleteIncomplete(giftId)` in `purchases/queries/` rather than a comment above an inline query;
 - in a test that describes the behavior.
 
 ```ts
@@ -132,7 +139,7 @@ Names and structure carry the meaning. When something non-obvious needs saying �
 database.delete(purchases).where(and(eq(purchases.giftId, giftId), lt(countPurchaseBuyers(), purchases.requiredBuyerCount)));
 
 // Prefer — the reason lives in the name
-deleteIncompletePurchase(giftId);
+deleteIncomplete(giftId);
 ```
 
 ### State: no global store
