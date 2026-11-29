@@ -13,6 +13,7 @@ import { getByGiftIds } from '@/backend/purchases/queries/getByGiftIds';
 import { getByIds } from '@/backend/users/queries/getByIds';
 import { requireCurrent } from '@/backend/users/queries/requireCurrent';
 import { remove as deleteWishlist } from '@/backend/wishlists/actions/remove';
+import { rename } from '@/backend/wishlists/actions/rename';
 import { get } from '@/backend/wishlists/queries/get';
 import { Provider as GiftsProvider } from '@/frontend/gifts/Provider';
 import { Provider as PurchasesProvider } from '@/frontend/purchases/Provider';
@@ -47,6 +48,7 @@ export async function PageLoader({
       <UsersProvider currentUser={currentUser} users={[currentUser]}>
         <WishlistsProvider
           deleteWishlist={deleteWishlist.bind(null, language)}
+          renameWishlist={rename}
           wishlists={[wishlist]}
         >
           <GiftsProvider

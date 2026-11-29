@@ -6,6 +6,7 @@ import { Provider as GiftsProvider } from '@/frontend/gifts/Provider';
 import { Provider as UsersProvider } from '@/frontend/users/Provider';
 import { Owner } from '@/frontend/wishlists/PageLoader/Owner';
 import { Provider as WishlistsProvider } from '@/frontend/wishlists/Provider';
+import type { RenameFormState } from '@/shared/wishlists/types';
 
 function getDisplayedGiftTitles() {
   return screen
@@ -634,6 +635,53 @@ describe('Owner', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Delete' }));
 
     expect(deleteGift).toHaveBeenCalledWith(7, expect.any(FormData));
+  });
+
+  it('renames the wishlist, and keeps the form open with a message when it fails', async () => {
+    const renameWishlist = vi
+      .fn(
+        async (
+          _wishlistId: number,
+          _formData: FormData
+        ): Promise<RenameFormState> => ({ errorKey: null })
+      )
+      .mockRejectedValueOnce(new Error('You must be logged in'))
+      .mockResolvedValueOnce({ errorKey: 'A list needs a name' });
+    render(
+      <WishlistsProvider
+        renameWishlist={renameWishlist}
+        wishlists={[{ id: 3, ownerId: 1, title: 'Christmas 2026' }]}
+      >
+        <Owner wishlistId={3} />
+      </WishlistsProvider>
+    );
+
+    await userEvent.click(screen.getByRole('button', { name: 'Rename' }));
+    expect(screen.getByRole('textbox', { name: 'List name' })).toHaveValue(
+      'Christmas 2026'
+    );
+    await userEvent.click(screen.getByRole('button', { name: 'Save' }));
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      'Something went wrong, please try again'
+    );
+    await userEvent.click(screen.getByRole('button', { name: 'Save' }));
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      'A list needs a name'
+    );
+    await userEvent.clear(screen.getByRole('textbox', { name: 'List name' }));
+    await userEvent.type(
+      screen.getByRole('textbox', { name: 'List name' }),
+      'Noël chez Mamie'
+    );
+    await userEvent.click(screen.getByRole('button', { name: 'Save' }));
+
+    expect(renameWishlist.mock.calls[2][0]).toBe(3);
+    expect(renameWishlist.mock.calls[2][1].get('title')).toBe(
+      'Noël chez Mamie'
+    );
+    expect(
+      await screen.findByRole('button', { name: 'Rename' })
+    ).toBeInTheDocument();
   });
 
   it('deletes the wishlist', async () => {

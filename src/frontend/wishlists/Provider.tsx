@@ -2,17 +2,22 @@
 
 import { createContext, type ReactNode, useContext } from 'react';
 
-import type { Wishlist } from '@/shared/wishlists/types';
+import type { RenameFormState, Wishlist } from '@/shared/wishlists/types';
 
 type Wishlists = {
   createWishlist: (formData: FormData) => Promise<void>;
   deleteWishlist: (wishlistId: number) => Promise<void>;
+  renameWishlist: (
+    wishlistId: number,
+    formData: FormData
+  ) => Promise<RenameFormState>;
   wishlists: Wishlist[];
 };
 
 const DEFAULT_WISHLISTS: Wishlists = {
   createWishlist: async () => {},
   deleteWishlist: async () => {},
+  renameWishlist: async () => ({ errorKey: null }),
   wishlists: [],
 };
 

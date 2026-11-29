@@ -8,9 +8,8 @@ import { useGiftListDisplay } from '@/frontend/wishlists/PageLoader/hooks/useGif
 import { AddGiftForm } from '@/frontend/wishlists/PageLoader/Owner/AddGiftForm';
 import { DeleteButton } from '@/frontend/wishlists/PageLoader/Owner/DeleteButton';
 import { GiftListItem } from '@/frontend/wishlists/PageLoader/Owner/GiftListItem';
+import { Header } from '@/frontend/wishlists/PageLoader/Owner/Header';
 import { ImportAmazonForm } from '@/frontend/wishlists/PageLoader/Owner/ImportAmazonForm';
-import { ShareLinkButton } from '@/frontend/wishlists/PageLoader/Owner/ShareLinkButton';
-import { Title } from '@/frontend/wishlists/PageLoader/Title';
 import { sortGifts } from '@/frontend/wishlists/PageLoader/utils/sortGifts';
 import { useWishlist } from '@/frontend/wishlists/Provider';
 import { SidebarLayout } from '@/frontend/wishlists/SidebarLayout';
@@ -26,17 +25,7 @@ export function Owner({ wishlistId }: { wishlistId: number }) {
 
   return (
     <div className="flex flex-col gap-8">
-      <header className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <Title>{wishlist.title}</Title>
-          <p className="text-sm text-pine-muted">
-            {translate(
-              'Your list. What your loved ones buy stays a surprise 🤫'
-            )}
-          </p>
-        </div>
-        <ShareLinkButton />
-      </header>
+      <Header wishlist={wishlist} />
       <SidebarLayout
         sidebar={
           <>
