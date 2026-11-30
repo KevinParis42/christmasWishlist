@@ -118,7 +118,7 @@ describe('Visitor', () => {
     expect(screen.queryByRole('button')).not.toBeInTheDocument();
   });
 
-  it('marks the picture of a bought gift and stops linking to its shop, not for an available one', () => {
+  it('marks the picture of a bought gift, not of an available one', () => {
     render(
       <UsersProvider
         currentUser={{ displayName: 'Tom', id: 2 }}
@@ -169,20 +169,6 @@ describe('Visitor', () => {
 
     expect(screen.getAllByRole('img', { name: 'Already bought' })).toHaveLength(
       1
-    );
-    expect(
-      screen.getByText("Dingo Disc, Jeu d'équilibre et de dextérité")
-    ).toBeInTheDocument();
-    expect(
-      screen.queryByRole('link', {
-        name: "Dingo Disc, Jeu d'équilibre et de dextérité",
-      })
-    ).not.toBeInTheDocument();
-    expect(
-      screen.getByRole('link', { name: 'LEGO Icons Flower Bouquet' })
-    ).toHaveAttribute(
-      'href',
-      'https://www.lego.com/en-gb/product/flower-bouquet-10280'
     );
     expect(
       screen.getByRole('button', { name: "I'll buy it" })

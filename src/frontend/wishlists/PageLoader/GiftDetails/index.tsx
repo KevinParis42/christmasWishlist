@@ -28,7 +28,7 @@ export function GiftDetails({
       <div
         className={`flex min-w-0 flex-1 flex-col gap-1 ${isBought ? 'opacity-60' : ''}`}
       >
-        <GiftTitle title={gift.title} url={isBought ? null : gift.url} />
+        <GiftTitle title={gift.title} url={gift.url} />
         {gift.price !== null && (
           <span className="text-sm text-pine-muted">
             {translate('Indicative price: {price}', {
