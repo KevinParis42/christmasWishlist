@@ -3,6 +3,7 @@ import { userEvent } from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 
 import { Provider as GiftsProvider } from '@/frontend/gifts/Provider';
+import { Provider as GroupsProvider } from '@/frontend/groups/Provider';
 import { Provider as UsersProvider } from '@/frontend/users/Provider';
 import { Owner } from '@/frontend/wishlists/PageLoader/Owner';
 import { Provider as WishlistsProvider } from '@/frontend/wishlists/Provider';
@@ -15,37 +16,52 @@ function getDisplayedGiftTitles() {
 }
 
 describe('Owner', () => {
-  it('shows the gifts with no purchase action or status', () => {
+  it('links back to the group and shows the gifts with no purchase action or status', () => {
     render(
-      <UsersProvider
-        currentUser={{ displayName: 'Léa', id: 1 }}
-        users={[{ displayName: 'Léa', id: 1 }]}
+      <GroupsProvider
+        groups={[
+          {
+            creatorId: 1,
+            id: 1,
+            inviteToken: 'kT3vQ9xLm2RfA7pZc8WbN1yHd4GsJ6eU',
+            memberCount: 3,
+            name: 'Noël famille Paris 2026',
+          },
+        ]}
       >
-        <WishlistsProvider
-          wishlists={[
-            { groupId: 1, id: 3, ownerId: 1, title: 'Christmas 2026' },
-          ]}
+        <UsersProvider
+          currentUser={{ displayName: 'Léa', id: 1 }}
+          users={[{ displayName: 'Léa', id: 1 }]}
         >
-          <GiftsProvider
-            gifts={[
-              {
-                currency: 'EUR',
-                id: 7,
-                imageUrl: null,
-                note: 'The 10280 model',
-                price: 49.99,
-                title: 'LEGO Icons Flower Bouquet',
-                url: 'https://www.lego.com/en-gb/product/flower-bouquet-10280',
-                wishlistId: 3,
-              },
+          <WishlistsProvider
+            wishlists={[
+              { groupId: 1, id: 3, ownerId: 1, title: 'Christmas 2026' },
             ]}
           >
-            <Owner wishlistId={3} />
-          </GiftsProvider>
-        </WishlistsProvider>
-      </UsersProvider>
+            <GiftsProvider
+              gifts={[
+                {
+                  currency: 'EUR',
+                  id: 7,
+                  imageUrl: null,
+                  note: 'The 10280 model',
+                  price: 49.99,
+                  title: 'LEGO Icons Flower Bouquet',
+                  url: 'https://www.lego.com/en-gb/product/flower-bouquet-10280',
+                  wishlistId: 3,
+                },
+              ]}
+            >
+              <Owner wishlistId={3} />
+            </GiftsProvider>
+          </WishlistsProvider>
+        </UsersProvider>
+      </GroupsProvider>
     );
 
+    expect(
+      screen.getByRole('link', { name: 'Back to Noël famille Paris 2026' })
+    ).toHaveAttribute('href', '/groups/1');
     expect(
       screen.getByRole('heading', { name: 'Christmas 2026' })
     ).toBeInTheDocument();

@@ -6,6 +6,7 @@ import { useGiftPurchase } from '@/frontend/purchases/Provider';
 import { isPurchaseComplete } from '@/frontend/purchases/utils/isPurchaseComplete';
 import { Title } from '@/frontend/Title';
 import { useUserDisplayName } from '@/frontend/users/Provider';
+import { BackToGroupLink } from '@/frontend/wishlists/PageLoader/BackToGroupLink';
 import { GiftDetails } from '@/frontend/wishlists/PageLoader/GiftDetails';
 import {
   GiftList,
@@ -32,6 +33,7 @@ export function Visitor({ wishlistId }: { wishlistId: number }) {
 
   return (
     <div className="flex flex-col gap-8">
+      <BackToGroupLink groupId={wishlist.groupId} />
       <header>
         <Title>{wishlist.title}</Title>
         <p className="text-sm text-pine-muted">

@@ -11,7 +11,7 @@ import { Provider as UsersProvider } from '@/frontend/users/Provider';
 import { Provider as WishlistsProvider } from '@/frontend/wishlists/Provider';
 
 describe('Overview', () => {
-  it('shows the group name, lets its creator copy and regenerate the invitation link, separates my wishlists from the other ones and counts the bought gifts only on the other ones', async () => {
+  it('links back to my groups, shows the group name, lets its creator copy and regenerate the invitation link, separates my wishlists from the other ones and counts the bought gifts only on the other ones', async () => {
     const user = userEvent.setup();
     const regenerateInviteLink = vi.fn();
     render(
@@ -89,6 +89,9 @@ describe('Overview', () => {
       </GroupsProvider>
     );
 
+    expect(
+      screen.getByRole('link', { name: 'Back to my groups' })
+    ).toHaveAttribute('href', '/');
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
       'Noël famille Paris 2026'
     );
@@ -124,7 +127,7 @@ describe('Overview', () => {
     ).toHaveTextContent('Tom · 1/2 gifts bought');
   });
 
-  it('links to the french wishlist pages in french and hides the link regeneration from the other members', async () => {
+  it('links back to my groups and to the french wishlist pages in french, and hides the link regeneration from the other members', async () => {
     const user = userEvent.setup();
     render(
       <LanguageProvider language="fr">
@@ -155,6 +158,9 @@ describe('Overview', () => {
       </LanguageProvider>
     );
 
+    expect(
+      screen.getByRole('link', { name: 'Retour à mes groupes' })
+    ).toHaveAttribute('href', '/fr');
     await user.click(
       screen.getByRole('button', { name: 'Copier le lien d’invitation' })
     );

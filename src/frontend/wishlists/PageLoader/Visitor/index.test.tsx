@@ -3,6 +3,7 @@ import { userEvent } from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 
 import { Provider as GiftsProvider } from '@/frontend/gifts/Provider';
+import { Provider as GroupsProvider } from '@/frontend/groups/Provider';
 import { LanguageProvider } from '@/frontend/i18n/LanguageProvider';
 import { Provider as PurchasesProvider } from '@/frontend/purchases/Provider';
 import { Provider as UsersProvider } from '@/frontend/users/Provider';
@@ -10,40 +11,55 @@ import { Visitor } from '@/frontend/wishlists/PageLoader/Visitor';
 import { Provider as WishlistsProvider } from '@/frontend/wishlists/Provider';
 
 describe('Visitor', () => {
-  it('lets a visitor buy an available gift', async () => {
+  it('links back to the group and lets a visitor buy an available gift', async () => {
     const buyGift = vi.fn(async () => {});
     render(
-      <UsersProvider
-        currentUser={{ displayName: 'Tom', id: 2 }}
-        users={[{ displayName: 'Léa', id: 1 }]}
+      <GroupsProvider
+        groups={[
+          {
+            creatorId: 1,
+            id: 1,
+            inviteToken: 'kT3vQ9xLm2RfA7pZc8WbN1yHd4GsJ6eU',
+            memberCount: 3,
+            name: 'Noël famille Paris 2026',
+          },
+        ]}
       >
-        <WishlistsProvider
-          wishlists={[
-            { groupId: 1, id: 3, ownerId: 1, title: 'Christmas 2026' },
-          ]}
+        <UsersProvider
+          currentUser={{ displayName: 'Tom', id: 2 }}
+          users={[{ displayName: 'Léa', id: 1 }]}
         >
-          <GiftsProvider
-            gifts={[
-              {
-                currency: 'EUR',
-                id: 7,
-                imageUrl: null,
-                note: null,
-                price: 49.99,
-                title: 'LEGO Icons Flower Bouquet',
-                url: 'https://www.lego.com/en-gb/product/flower-bouquet-10280',
-                wishlistId: 3,
-              },
+          <WishlistsProvider
+            wishlists={[
+              { groupId: 1, id: 3, ownerId: 1, title: 'Christmas 2026' },
             ]}
           >
-            <PurchasesProvider buyGift={buyGift}>
-              <Visitor wishlistId={3} />
-            </PurchasesProvider>
-          </GiftsProvider>
-        </WishlistsProvider>
-      </UsersProvider>
+            <GiftsProvider
+              gifts={[
+                {
+                  currency: 'EUR',
+                  id: 7,
+                  imageUrl: null,
+                  note: null,
+                  price: 49.99,
+                  title: 'LEGO Icons Flower Bouquet',
+                  url: 'https://www.lego.com/en-gb/product/flower-bouquet-10280',
+                  wishlistId: 3,
+                },
+              ]}
+            >
+              <PurchasesProvider buyGift={buyGift}>
+                <Visitor wishlistId={3} />
+              </PurchasesProvider>
+            </GiftsProvider>
+          </WishlistsProvider>
+        </UsersProvider>
+      </GroupsProvider>
     );
 
+    expect(
+      screen.getByRole('link', { name: 'Back to Noël famille Paris 2026' })
+    ).toHaveAttribute('href', '/groups/1');
     expect(
       screen.getByText("Léa's list. Léa can't see which gifts are bought.")
     ).toBeInTheDocument();
@@ -251,56 +267,73 @@ describe('Visitor', () => {
     expect(leavePurchase).toHaveBeenCalledWith(7, expect.any(FormData));
   });
 
-  it('shows the purchase status in french', () => {
+  it('shows the back link and the purchase status in french', () => {
     render(
       <LanguageProvider language="fr">
-        <UsersProvider
-          currentUser={{ displayName: 'Tom', id: 2 }}
-          users={[
-            { displayName: 'Léa', id: 1 },
-            { displayName: 'Inès', id: 4 },
+        <GroupsProvider
+          groups={[
+            {
+              creatorId: 1,
+              id: 1,
+              inviteToken: 'kT3vQ9xLm2RfA7pZc8WbN1yHd4GsJ6eU',
+              memberCount: 3,
+              name: 'Noël famille Paris 2026',
+            },
           ]}
         >
-          <WishlistsProvider
-            wishlists={[{ groupId: 1, id: 3, ownerId: 1, title: 'Noël 2026' }]}
+          <UsersProvider
+            currentUser={{ displayName: 'Tom', id: 2 }}
+            users={[
+              { displayName: 'Léa', id: 1 },
+              { displayName: 'Inès', id: 4 },
+            ]}
           >
-            <GiftsProvider
-              gifts={[
-                {
-                  currency: 'EUR',
-                  id: 7,
-                  imageUrl: null,
-                  note: null,
-                  price: null,
-                  title: 'LEGO Icons Bouquet de fleurs',
-                  url: null,
-                  wishlistId: 3,
-                },
-                {
-                  currency: 'EUR',
-                  id: 8,
-                  imageUrl: null,
-                  note: null,
-                  price: null,
-                  title: 'Casque Sony WH-1000XM5',
-                  url: null,
-                  wishlistId: 3,
-                },
+            <WishlistsProvider
+              wishlists={[
+                { groupId: 1, id: 3, ownerId: 1, title: 'Noël 2026' },
               ]}
             >
-              <PurchasesProvider
-                purchases={[
-                  { buyerIds: [4], giftId: 7, requiredBuyerCount: 1 },
+              <GiftsProvider
+                gifts={[
+                  {
+                    currency: 'EUR',
+                    id: 7,
+                    imageUrl: null,
+                    note: null,
+                    price: null,
+                    title: 'LEGO Icons Bouquet de fleurs',
+                    url: null,
+                    wishlistId: 3,
+                  },
+                  {
+                    currency: 'EUR',
+                    id: 8,
+                    imageUrl: null,
+                    note: null,
+                    price: null,
+                    title: 'Casque Sony WH-1000XM5',
+                    url: null,
+                    wishlistId: 3,
+                  },
                 ]}
               >
-                <Visitor wishlistId={3} />
-              </PurchasesProvider>
-            </GiftsProvider>
-          </WishlistsProvider>
-        </UsersProvider>
+                <PurchasesProvider
+                  purchases={[
+                    { buyerIds: [4], giftId: 7, requiredBuyerCount: 1 },
+                  ]}
+                >
+                  <Visitor wishlistId={3} />
+                </PurchasesProvider>
+              </GiftsProvider>
+            </WishlistsProvider>
+          </UsersProvider>
+        </GroupsProvider>
       </LanguageProvider>
     );
 
+    expect(
+      screen.getByRole('link', { name: 'Retour à Noël famille Paris 2026' })
+    ).toHaveAttribute('href', '/fr/groups/1');
     expect(
       screen.getByText(
         'La liste de Léa. Léa ne voit pas quels cadeaux sont achetés.'

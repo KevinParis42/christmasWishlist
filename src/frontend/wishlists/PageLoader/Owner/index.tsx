@@ -3,6 +3,7 @@
 import { useWishlistGifts } from '@/frontend/gifts/Provider';
 import { useTranslate } from '@/frontend/i18n/hooks/useTranslate';
 import { SidebarLayout } from '@/frontend/SidebarLayout';
+import { BackToGroupLink } from '@/frontend/wishlists/PageLoader/BackToGroupLink';
 import { GiftList } from '@/frontend/wishlists/PageLoader/GiftList';
 import { GiftListToolbar } from '@/frontend/wishlists/PageLoader/GiftListToolbar';
 import { useGiftListDisplay } from '@/frontend/wishlists/PageLoader/hooks/useGiftListDisplay';
@@ -25,6 +26,7 @@ export function Owner({ wishlistId }: { wishlistId: number }) {
 
   return (
     <div className="flex flex-col gap-8">
+      <BackToGroupLink groupId={wishlist.groupId} />
       <Header wishlist={wishlist} />
       <SidebarLayout
         sidebar={

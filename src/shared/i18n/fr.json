@@ -105,5 +105,7 @@
   "Join {groupName}": "Rejoindre {groupName}",
   "{memberCount} member is already sharing their lists here.": "{memberCount} membre partage déjà ses listes ici.",
   "{memberCount} members are already sharing their lists here.": "{memberCount} membres partagent déjà leurs listes ici.",
-  "Join the group": "Rejoindre le groupe"
+  "Join the group": "Rejoindre le groupe",
+  "Back to {groupName}": "Retour à {groupName}",
+  "Back to my groups": "Retour à mes groupes"
 }
