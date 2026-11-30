@@ -5,10 +5,10 @@ import { useTranslate } from '@/frontend/i18n/hooks/useTranslate';
 import { useLanguage } from '@/frontend/i18n/LanguageProvider';
 import { Panel } from '@/frontend/Panel';
 import { usePurchases } from '@/frontend/purchases/Provider';
+import { isPurchaseComplete } from '@/frontend/purchases/utils/isPurchaseComplete';
 import { SubmitButton } from '@/frontend/SubmitButton';
 import { useCurrentUser, useUserDisplayNames } from '@/frontend/users/Provider';
 import { formatPriceShareOrNull } from '@/frontend/wishlists/PageLoader/Visitor/utils/formatPriceShareOrNull';
-import { isPurchaseComplete } from '@/frontend/wishlists/utils/isPurchaseComplete';
 import type { Gift } from '@/shared/gifts/types';
 import type { Purchase } from '@/shared/purchases/types';
 

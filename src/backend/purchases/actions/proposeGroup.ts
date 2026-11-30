@@ -25,7 +25,7 @@ export async function proposeGroup(giftId: number, formData: FormData) {
     throw new Error('A group purchase needs between 2 and 20 people');
   }
   if (!(await isBuyableBy(giftId, currentUser.id))) {
-    throw new Error('This gift cannot be bought by its owner');
+    throw new Error('Only the other members of the group can buy this gift');
   }
 
   await database.batch([

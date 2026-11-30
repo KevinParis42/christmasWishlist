@@ -22,7 +22,9 @@ describe('Owner', () => {
         users={[{ displayName: 'Léa', id: 1 }]}
       >
         <WishlistsProvider
-          wishlists={[{ id: 3, ownerId: 1, title: 'Christmas 2026' }]}
+          wishlists={[
+            { groupId: 1, id: 3, ownerId: 1, title: 'Christmas 2026' },
+          ]}
         >
           <GiftsProvider
             gifts={[
@@ -60,7 +62,7 @@ describe('Owner', () => {
   it('shows the picture of a gift', () => {
     render(
       <WishlistsProvider
-        wishlists={[{ id: 3, ownerId: 1, title: 'Christmas 2026' }]}
+        wishlists={[{ groupId: 1, id: 3, ownerId: 1, title: 'Christmas 2026' }]}
       >
         <GiftsProvider
           gifts={[
@@ -96,7 +98,7 @@ describe('Owner', () => {
     const addGift = vi.fn(async (_formData: FormData) => {});
     render(
       <WishlistsProvider
-        wishlists={[{ id: 3, ownerId: 1, title: 'Christmas 2026' }]}
+        wishlists={[{ groupId: 1, id: 3, ownerId: 1, title: 'Christmas 2026' }]}
       >
         <GiftsProvider addGift={addGift}>
           <Owner wishlistId={3} />
@@ -123,7 +125,7 @@ describe('Owner', () => {
     const addGift = vi.fn(async (_formData: FormData) => {});
     render(
       <WishlistsProvider
-        wishlists={[{ id: 3, ownerId: 1, title: 'Christmas 2026' }]}
+        wishlists={[{ groupId: 1, id: 3, ownerId: 1, title: 'Christmas 2026' }]}
       >
         <GiftsProvider addGift={addGift}>
           <Owner wishlistId={3} />
@@ -155,7 +157,7 @@ describe('Owner', () => {
   it('shows the price of a gift in its currency', () => {
     render(
       <WishlistsProvider
-        wishlists={[{ id: 3, ownerId: 1, title: 'Christmas 2026' }]}
+        wishlists={[{ groupId: 1, id: 3, ownerId: 1, title: 'Christmas 2026' }]}
       >
         <GiftsProvider
           gifts={[
@@ -183,7 +185,7 @@ describe('Owner', () => {
     const addGift = vi.fn(async (_formData: FormData) => {});
     render(
       <WishlistsProvider
-        wishlists={[{ id: 3, ownerId: 1, title: 'Christmas 2026' }]}
+        wishlists={[{ groupId: 1, id: 3, ownerId: 1, title: 'Christmas 2026' }]}
       >
         <GiftsProvider addGift={addGift}>
           <Owner wishlistId={3} />
@@ -219,7 +221,7 @@ describe('Owner', () => {
     );
     render(
       <WishlistsProvider
-        wishlists={[{ id: 3, ownerId: 1, title: 'Christmas 2026' }]}
+        wishlists={[{ groupId: 1, id: 3, ownerId: 1, title: 'Christmas 2026' }]}
       >
         <GiftsProvider importAmazonWishlist={importAmazonWishlist}>
           <Owner wishlistId={3} />
@@ -250,7 +252,7 @@ describe('Owner', () => {
     }));
     render(
       <WishlistsProvider
-        wishlists={[{ id: 3, ownerId: 1, title: 'Christmas 2026' }]}
+        wishlists={[{ groupId: 1, id: 3, ownerId: 1, title: 'Christmas 2026' }]}
       >
         <GiftsProvider importAmazonWishlist={importAmazonWishlist}>
           <Owner wishlistId={3} />
@@ -272,7 +274,7 @@ describe('Owner', () => {
   it('shows the gifts as a grid, cheapest first, by default', () => {
     render(
       <WishlistsProvider
-        wishlists={[{ id: 3, ownerId: 1, title: 'Christmas 2026' }]}
+        wishlists={[{ groupId: 1, id: 3, ownerId: 1, title: 'Christmas 2026' }]}
       >
         <GiftsProvider
           gifts={[
@@ -320,7 +322,7 @@ describe('Owner', () => {
     window.history.replaceState(null, '', '/wishlists/3?sort=newest');
     render(
       <WishlistsProvider
-        wishlists={[{ id: 3, ownerId: 1, title: 'Christmas 2026' }]}
+        wishlists={[{ groupId: 1, id: 3, ownerId: 1, title: 'Christmas 2026' }]}
       >
         <GiftsProvider
           gifts={[
@@ -361,7 +363,7 @@ describe('Owner', () => {
     window.history.replaceState(null, '', '/wishlists/3?sort=price-ascending');
     render(
       <WishlistsProvider
-        wishlists={[{ id: 3, ownerId: 1, title: 'Christmas 2026' }]}
+        wishlists={[{ groupId: 1, id: 3, ownerId: 1, title: 'Christmas 2026' }]}
       >
         <GiftsProvider
           gifts={[
@@ -413,7 +415,7 @@ describe('Owner', () => {
     window.history.replaceState(null, '', '/wishlists/3?sort=price-descending');
     render(
       <WishlistsProvider
-        wishlists={[{ id: 3, ownerId: 1, title: 'Christmas 2026' }]}
+        wishlists={[{ groupId: 1, id: 3, ownerId: 1, title: 'Christmas 2026' }]}
       >
         <GiftsProvider
           gifts={[
@@ -464,7 +466,7 @@ describe('Owner', () => {
   it('offers the default layout and sort first', () => {
     render(
       <WishlistsProvider
-        wishlists={[{ id: 3, ownerId: 1, title: 'Christmas 2026' }]}
+        wishlists={[{ groupId: 1, id: 3, ownerId: 1, title: 'Christmas 2026' }]}
       >
         <Owner wishlistId={3} />
       </WishlistsProvider>
@@ -491,7 +493,7 @@ describe('Owner', () => {
     window.history.replaceState(null, '', '/wishlists/3?view=list&sort=newest');
     render(
       <WishlistsProvider
-        wishlists={[{ id: 3, ownerId: 1, title: 'Christmas 2026' }]}
+        wishlists={[{ groupId: 1, id: 3, ownerId: 1, title: 'Christmas 2026' }]}
       >
         <Owner wishlistId={3} />
       </WishlistsProvider>
@@ -520,7 +522,7 @@ describe('Owner', () => {
     );
     render(
       <WishlistsProvider
-        wishlists={[{ id: 3, ownerId: 1, title: 'Christmas 2026' }]}
+        wishlists={[{ groupId: 1, id: 3, ownerId: 1, title: 'Christmas 2026' }]}
       >
         <GiftsProvider
           gifts={[
@@ -572,7 +574,7 @@ describe('Owner', () => {
     const updateGift = vi.fn(async () => {});
     render(
       <WishlistsProvider
-        wishlists={[{ id: 3, ownerId: 1, title: 'Christmas 2026' }]}
+        wishlists={[{ groupId: 1, id: 3, ownerId: 1, title: 'Christmas 2026' }]}
       >
         <GiftsProvider
           gifts={[
@@ -610,7 +612,7 @@ describe('Owner', () => {
     const deleteGift = vi.fn(async () => {});
     render(
       <WishlistsProvider
-        wishlists={[{ id: 3, ownerId: 1, title: 'Christmas 2026' }]}
+        wishlists={[{ groupId: 1, id: 3, ownerId: 1, title: 'Christmas 2026' }]}
       >
         <GiftsProvider
           deleteGift={deleteGift}
@@ -650,7 +652,7 @@ describe('Owner', () => {
     render(
       <WishlistsProvider
         renameWishlist={renameWishlist}
-        wishlists={[{ id: 3, ownerId: 1, title: 'Christmas 2026' }]}
+        wishlists={[{ groupId: 1, id: 3, ownerId: 1, title: 'Christmas 2026' }]}
       >
         <Owner wishlistId={3} />
       </WishlistsProvider>
@@ -689,7 +691,7 @@ describe('Owner', () => {
     render(
       <WishlistsProvider
         deleteWishlist={deleteWishlist}
-        wishlists={[{ id: 3, ownerId: 1, title: 'Christmas 2026' }]}
+        wishlists={[{ groupId: 1, id: 3, ownerId: 1, title: 'Christmas 2026' }]}
       >
         <Owner wishlistId={3} />
       </WishlistsProvider>

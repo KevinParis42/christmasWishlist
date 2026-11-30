@@ -11,10 +11,16 @@ import { getLocalizedPath } from '@/shared/i18n/utils/getLocalizedPath';
 
 export async function remove(language: Language, wishlistId: number) {
   const currentUser = await getCurrentOrThrow();
-  await database
+  const [deletedWishlist] = await database
     .delete(wishlists)
     .where(
       and(eq(wishlists.id, wishlistId), eq(wishlists.ownerId, currentUser.id))
-    );
-  redirect(getLocalizedPath(language, '/'));
+    )
+    .returning({ groupId: wishlists.groupId });
+  redirect(
+    getLocalizedPath(
+      language,
+      deletedWishlist ? `/groups/${deletedWishlist.groupId}` : '/'
+    )
+  );
 }

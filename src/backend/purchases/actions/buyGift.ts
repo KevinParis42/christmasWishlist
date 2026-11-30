@@ -14,7 +14,7 @@ import { getCurrentOrThrow } from '@/backend/users/queries/getCurrentOrThrow';
 export async function buyGift(giftId: number) {
   const currentUser = await getCurrentOrThrow();
   if (!(await isBuyableBy(giftId, currentUser.id))) {
-    throw new Error('This gift cannot be bought by its owner');
+    throw new Error('Only the other members of the group can buy this gift');
   }
 
   await database.batch([

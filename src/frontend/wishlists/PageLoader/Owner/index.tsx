@@ -2,6 +2,7 @@
 
 import { useWishlistGifts } from '@/frontend/gifts/Provider';
 import { useTranslate } from '@/frontend/i18n/hooks/useTranslate';
+import { SidebarLayout } from '@/frontend/SidebarLayout';
 import { GiftList } from '@/frontend/wishlists/PageLoader/GiftList';
 import { GiftListToolbar } from '@/frontend/wishlists/PageLoader/GiftListToolbar';
 import { useGiftListDisplay } from '@/frontend/wishlists/PageLoader/hooks/useGiftListDisplay';
@@ -12,7 +13,6 @@ import { Header } from '@/frontend/wishlists/PageLoader/Owner/Header';
 import { ImportAmazonForm } from '@/frontend/wishlists/PageLoader/Owner/ImportAmazonForm';
 import { sortGifts } from '@/frontend/wishlists/PageLoader/utils/sortGifts';
 import { useWishlist } from '@/frontend/wishlists/Provider';
-import { SidebarLayout } from '@/frontend/wishlists/SidebarLayout';
 
 export function Owner({ wishlistId }: { wishlistId: number }) {
   const translate = useTranslate();

@@ -3,10 +3,10 @@
 import { useState } from 'react';
 
 import { useTranslate } from '@/frontend/i18n/hooks/useTranslate';
+import { Title } from '@/frontend/Title';
 import { Button } from '@/frontend/wishlists/PageLoader/Button';
 import { RenameForm } from '@/frontend/wishlists/PageLoader/Owner/Header/RenameForm';
 import { ShareLinkButton } from '@/frontend/wishlists/PageLoader/Owner/Header/ShareLinkButton';
-import { Title } from '@/frontend/wishlists/PageLoader/Title';
 import type { Wishlist } from '@/shared/wishlists/types';
 
 export function Header({ wishlist }: { wishlist: Wishlist }) {

@@ -5,6 +5,7 @@ import { importAmazonWishlist } from '@/backend/gifts/actions/importAmazonWishli
 import { remove as deleteGift } from '@/backend/gifts/actions/remove';
 import { update } from '@/backend/gifts/actions/update';
 import { getByWishlistIds } from '@/backend/gifts/queries/getByWishlistIds';
+import { isMember } from '@/backend/groups/queries/isMember';
 import { buyGift } from '@/backend/purchases/actions/buyGift';
 import { joinGroup } from '@/backend/purchases/actions/joinGroup';
 import { leave } from '@/backend/purchases/actions/leave';
@@ -38,7 +39,7 @@ export async function PageLoader({
     notFound();
   }
   const wishlist = await get(Number(wishlistId));
-  if (!wishlist) {
+  if (!wishlist || !(await isMember(wishlist.groupId, currentUser.id))) {
     notFound();
   }
   const gifts = await getByWishlistIds([wishlist.id]);

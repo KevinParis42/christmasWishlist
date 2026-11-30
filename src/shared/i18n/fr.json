@@ -86,5 +86,14 @@
   "Gifts imported: {count}": "Cadeaux importés : {count}",
   "This is not an Amazon wishlist link": "Ce n’est pas un lien de liste d’envies Amazon",
   "Amazon refused access, try again later": "Amazon a refusé l’accès, réessaie plus tard",
-  "This Amazon wishlist is empty or private": "Cette liste Amazon est vide ou privée"
+  "This Amazon wishlist is empty or private": "Cette liste Amazon est vide ou privée",
+  "My groups": "Mes groupes",
+  "New group": "Nouveau groupe",
+  "New group name": "Nom du nouveau groupe",
+  "Christmas with friends": "Noël entre amis",
+  "Create a group": "Créer un groupe",
+  "You are not in any group. Create one, or ask a loved one for an invitation link.": "Tu ne fais partie d’aucun groupe. Crée-en un, ou demande un lien d’invitation à un proche.",
+  "{memberCount} member": "{memberCount} membre",
+  "{memberCount} members": "{memberCount} membres",
+  "{name}'s group": "Groupe de {name}"
 }

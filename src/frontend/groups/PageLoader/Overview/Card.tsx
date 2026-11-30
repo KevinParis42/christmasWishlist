@@ -6,8 +6,8 @@ import { useWishlistGifts } from '@/frontend/gifts/Provider';
 import { useLocalizedPath } from '@/frontend/i18n/hooks/useLocalizedPath';
 import { useTranslate } from '@/frontend/i18n/hooks/useTranslate';
 import { usePurchases } from '@/frontend/purchases/Provider';
+import { isPurchaseComplete } from '@/frontend/purchases/utils/isPurchaseComplete';
 import { useCurrentUser, useUserDisplayName } from '@/frontend/users/Provider';
-import { isPurchaseComplete } from '@/frontend/wishlists/utils/isPurchaseComplete';
 import type { Wishlist } from '@/shared/wishlists/types';
 
 export function Card({ wishlist }: { wishlist: Wishlist }) {

@@ -1,8 +1,8 @@
-import { and, eq, notInArray } from 'drizzle-orm';
+import { and, eq, inArray } from 'drizzle-orm';
 
 import { database } from '@/backend/db/database';
 import { gifts } from '@/backend/db/schema/gifts';
-import { selectIdsOwnedBy } from '@/backend/wishlists/queries/selectIdsOwnedBy';
+import { selectIdsBuyableBy } from '@/backend/wishlists/queries/selectIdsBuyableBy';
 
 export async function isBuyableBy(giftId: number, userId: number) {
   const [buyableGift] = await database
@@ -11,7 +11,7 @@ export async function isBuyableBy(giftId: number, userId: number) {
     .where(
       and(
         eq(gifts.id, giftId),
-        notInArray(gifts.wishlistId, selectIdsOwnedBy(userId))
+        inArray(gifts.wishlistId, selectIdsBuyableBy(userId))
       )
     );
   return Boolean(buyableGift);

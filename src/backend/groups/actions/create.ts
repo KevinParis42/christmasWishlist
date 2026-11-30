@@ -1,0 +1,36 @@
+'use server';
+
+import { redirect } from 'next/navigation';
+
+import { database } from '@/backend/db/database';
+import { groupMembers } from '@/backend/db/schema/groupMembers';
+import { groups } from '@/backend/db/schema/groups';
+import { generateInviteToken } from '@/backend/groups/utils/generateInviteToken';
+import { getCurrentOrThrow } from '@/backend/users/queries/getCurrentOrThrow';
+import { getTrimmedTextOrNull } from '@/backend/utils/getTrimmedTextOrNull';
+import { MAXIMUM_GROUP_NAME_LENGTH } from '@/shared/groups/constants';
+import { translate } from '@/shared/i18n/translate';
+import type { Language } from '@/shared/i18n/types';
+import { getLocalizedPath } from '@/shared/i18n/utils/getLocalizedPath';
+
+export async function create(language: Language, formData: FormData) {
+  const currentUser = await getCurrentOrThrow();
+  const [createdGroup] = await database
+    .insert(groups)
+    .values({
+      creatorId: currentUser.id,
+      inviteToken: generateInviteToken(),
+      name:
+        getTrimmedTextOrNull(formData.get('name'))
+          ?.slice(0, MAXIMUM_GROUP_NAME_LENGTH)
+          .trimEnd() ??
+        translate(language, "{name}'s group", {
+          name: currentUser.displayName,
+        }),
+    })
+    .returning({ id: groups.id });
+  await database
+    .insert(groupMembers)
+    .values({ groupId: createdGroup.id, userId: currentUser.id });
+  redirect(getLocalizedPath(language, `/groups/${createdGroup.id}`));
+}

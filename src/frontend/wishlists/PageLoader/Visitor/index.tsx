@@ -3,6 +3,8 @@
 import { useWishlistGifts } from '@/frontend/gifts/Provider';
 import { useTranslate } from '@/frontend/i18n/hooks/useTranslate';
 import { useGiftPurchase } from '@/frontend/purchases/Provider';
+import { isPurchaseComplete } from '@/frontend/purchases/utils/isPurchaseComplete';
+import { Title } from '@/frontend/Title';
 import { useUserDisplayName } from '@/frontend/users/Provider';
 import { GiftDetails } from '@/frontend/wishlists/PageLoader/GiftDetails';
 import {
@@ -11,12 +13,10 @@ import {
 } from '@/frontend/wishlists/PageLoader/GiftList';
 import { GiftListToolbar } from '@/frontend/wishlists/PageLoader/GiftListToolbar';
 import { useGiftListDisplay } from '@/frontend/wishlists/PageLoader/hooks/useGiftListDisplay';
-import { Title } from '@/frontend/wishlists/PageLoader/Title';
 import { sortGifts } from '@/frontend/wishlists/PageLoader/utils/sortGifts';
 import { GiftPurchaseControl } from '@/frontend/wishlists/PageLoader/Visitor/GiftPurchaseControl';
 import { GroupPurchaseProposals } from '@/frontend/wishlists/PageLoader/Visitor/GroupPurchaseProposals';
 import { useWishlist } from '@/frontend/wishlists/Provider';
-import { isPurchaseComplete } from '@/frontend/wishlists/utils/isPurchaseComplete';
 import type { Gift } from '@/shared/gifts/types';
 
 export function Visitor({ wishlistId }: { wishlistId: number }) {

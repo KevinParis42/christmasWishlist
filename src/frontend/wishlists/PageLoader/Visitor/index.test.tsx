@@ -18,7 +18,9 @@ describe('Visitor', () => {
         users={[{ displayName: 'Léa', id: 1 }]}
       >
         <WishlistsProvider
-          wishlists={[{ id: 3, ownerId: 1, title: 'Christmas 2026' }]}
+          wishlists={[
+            { groupId: 1, id: 3, ownerId: 1, title: 'Christmas 2026' },
+          ]}
         >
           <GiftsProvider
             gifts={[
@@ -68,7 +70,9 @@ describe('Visitor', () => {
         ]}
       >
         <WishlistsProvider
-          wishlists={[{ id: 3, ownerId: 1, title: 'Christmas 2026' }]}
+          wishlists={[
+            { groupId: 1, id: 3, ownerId: 1, title: 'Christmas 2026' },
+          ]}
         >
           <GiftsProvider
             gifts={[
@@ -108,7 +112,9 @@ describe('Visitor', () => {
         ]}
       >
         <WishlistsProvider
-          wishlists={[{ id: 3, ownerId: 1, title: 'Christmas 2026' }]}
+          wishlists={[
+            { groupId: 1, id: 3, ownerId: 1, title: 'Christmas 2026' },
+          ]}
         >
           <GiftsProvider
             gifts={[
@@ -163,7 +169,9 @@ describe('Visitor', () => {
         ]}
       >
         <WishlistsProvider
-          wishlists={[{ id: 3, ownerId: 1, title: 'Christmas 2026' }]}
+          wishlists={[
+            { groupId: 1, id: 3, ownerId: 1, title: 'Christmas 2026' },
+          ]}
         >
           <GiftsProvider
             gifts={[
@@ -205,7 +213,9 @@ describe('Visitor', () => {
         ]}
       >
         <WishlistsProvider
-          wishlists={[{ id: 3, ownerId: 1, title: 'Christmas 2026' }]}
+          wishlists={[
+            { groupId: 1, id: 3, ownerId: 1, title: 'Christmas 2026' },
+          ]}
         >
           <GiftsProvider
             gifts={[
@@ -252,7 +262,7 @@ describe('Visitor', () => {
           ]}
         >
           <WishlistsProvider
-            wishlists={[{ id: 3, ownerId: 1, title: 'Noël 2026' }]}
+            wishlists={[{ groupId: 1, id: 3, ownerId: 1, title: 'Noël 2026' }]}
           >
             <GiftsProvider
               gifts={[
@@ -312,7 +322,9 @@ describe('Visitor', () => {
         users={[{ displayName: 'Léa', id: 1 }]}
       >
         <WishlistsProvider
-          wishlists={[{ id: 3, ownerId: 1, title: 'Christmas 2026' }]}
+          wishlists={[
+            { groupId: 1, id: 3, ownerId: 1, title: 'Christmas 2026' },
+          ]}
         >
           <GiftsProvider
             gifts={[
@@ -377,7 +389,9 @@ describe('Visitor', () => {
         ]}
       >
         <WishlistsProvider
-          wishlists={[{ id: 3, ownerId: 1, title: 'Christmas 2026' }]}
+          wishlists={[
+            { groupId: 1, id: 3, ownerId: 1, title: 'Christmas 2026' },
+          ]}
         >
           <GiftsProvider
             gifts={[
@@ -435,7 +449,9 @@ describe('Visitor', () => {
         ]}
       >
         <WishlistsProvider
-          wishlists={[{ id: 3, ownerId: 1, title: 'Christmas 2026' }]}
+          wishlists={[
+            { groupId: 1, id: 3, ownerId: 1, title: 'Christmas 2026' },
+          ]}
         >
           <GiftsProvider
             gifts={[
@@ -491,7 +507,9 @@ describe('Visitor', () => {
         ]}
       >
         <WishlistsProvider
-          wishlists={[{ id: 3, ownerId: 1, title: 'Christmas 2026' }]}
+          wishlists={[
+            { groupId: 1, id: 3, ownerId: 1, title: 'Christmas 2026' },
+          ]}
         >
           <GiftsProvider
             gifts={[
@@ -545,7 +563,9 @@ describe('Visitor', () => {
         ]}
       >
         <WishlistsProvider
-          wishlists={[{ id: 3, ownerId: 1, title: 'Christmas 2026' }]}
+          wishlists={[
+            { groupId: 1, id: 3, ownerId: 1, title: 'Christmas 2026' },
+          ]}
         >
           <GiftsProvider
             gifts={[
@@ -587,7 +607,9 @@ describe('Visitor', () => {
         ]}
       >
         <WishlistsProvider
-          wishlists={[{ id: 3, ownerId: 1, title: 'Christmas 2026' }]}
+          wishlists={[
+            { groupId: 1, id: 3, ownerId: 1, title: 'Christmas 2026' },
+          ]}
         >
           <GiftsProvider
             gifts={[

@@ -1,18 +1,22 @@
 'use client';
 
-import type { ReactNode } from 'react';
-
+import { CardGrid } from '@/frontend/groups/CardGrid';
+import { EmptyMessage } from '@/frontend/groups/EmptyMessage';
+import { Card } from '@/frontend/groups/PageLoader/Overview/Card';
+import { CreateForm } from '@/frontend/groups/PageLoader/Overview/CreateForm';
+import { useGroup } from '@/frontend/groups/Provider';
+import { Section } from '@/frontend/groups/Section';
 import { useTranslate } from '@/frontend/i18n/hooks/useTranslate';
 import { Panel } from '@/frontend/Panel';
+import { SidebarLayout } from '@/frontend/SidebarLayout';
+import { Title } from '@/frontend/Title';
 import { useCurrentUser } from '@/frontend/users/Provider';
-import { Card } from '@/frontend/wishlists/OverviewLoader/Overview/Card';
-import { CreateForm } from '@/frontend/wishlists/OverviewLoader/Overview/CreateForm';
 import { useWishlists } from '@/frontend/wishlists/Provider';
-import { SidebarLayout } from '@/frontend/wishlists/SidebarLayout';
 
-export function Overview() {
+export function Overview({ groupId }: { groupId: number }) {
   const translate = useTranslate();
   const currentUser = useCurrentUser();
+  const group = useGroup(groupId);
   const { wishlists } = useWishlists();
   const myWishlists = wishlists.filter(
     (wishlist) => wishlist.ownerId === currentUser?.id
@@ -29,17 +33,18 @@ export function Overview() {
         </Panel>
       }
     >
-      <WishlistSection headingId="my-wishlists" title={translate('My lists')}>
+      <Title>{group?.name}</Title>
+      <Section headingId="my-wishlists" title={translate('My lists')}>
         {myWishlists.length === 0 && (
           <EmptyMessage>{translate("You don't have a list yet.")}</EmptyMessage>
         )}
-        <WishlistGrid>
+        <CardGrid>
           {myWishlists.map((wishlist) => (
             <Card key={wishlist.id} wishlist={wishlist} />
           ))}
-        </WishlistGrid>
-      </WishlistSection>
-      <WishlistSection
+        </CardGrid>
+      </Section>
+      <Section
         headingId="other-wishlists"
         title={translate("Other people's lists")}
       >
@@ -48,39 +53,12 @@ export function Overview() {
             {translate('Nobody else has created a list yet.')}
           </EmptyMessage>
         )}
-        <WishlistGrid>
+        <CardGrid>
           {otherWishlists.map((wishlist) => (
             <Card key={wishlist.id} wishlist={wishlist} />
           ))}
-        </WishlistGrid>
-      </WishlistSection>
+        </CardGrid>
+      </Section>
     </SidebarLayout>
   );
-}
-
-function WishlistSection({
-  children,
-  headingId,
-  title,
-}: {
-  children: ReactNode;
-  headingId: string;
-  title: string;
-}) {
-  return (
-    <section aria-labelledby={headingId} className="flex flex-col gap-4">
-      <h2 className="font-serif text-2xl font-bold" id={headingId}>
-        {title}
-      </h2>
-      {children}
-    </section>
-  );
-}
-
-function WishlistGrid({ children }: { children: ReactNode }) {
-  return <ul className="grid gap-3 sm:grid-cols-2">{children}</ul>;
-}
-
-function EmptyMessage({ children }: { children: ReactNode }) {
-  return <p className="text-sm text-pine-muted">{children}</p>;
 }
