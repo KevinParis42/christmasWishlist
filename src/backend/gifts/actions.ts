@@ -1,20 +1,32 @@
 'use server';
 
-import { eq } from 'drizzle-orm';
+import { and, eq, inArray } from 'drizzle-orm';
 import { refresh } from 'next/cache';
 
 import { database } from '@/backend/db/database';
 import { gifts } from '@/backend/db/schema/gifts';
 import { fetchAmazonWishlist } from '@/backend/gifts/utils/fetchAmazonWishlist';
 import { getAmazonWishlistUrlOrNull } from '@/backend/gifts/utils/getAmazonWishlistUrlOrNull';
-import { getCurrentOrThrow } from '@/backend/users/queries/getCurrentOrThrow';
+import { getValuesFromFormData } from '@/backend/gifts/utils/getValuesFromFormData';
+import { getCurrentOrThrow } from '@/backend/users/queries';
 import { getTrimmedTextOrNull } from '@/backend/utils/getTrimmedTextOrNull';
-import { isOwnedBy } from '@/backend/wishlists/queries/isOwnedBy';
+import { isOwnedBy, selectIdsOwnedBy } from '@/backend/wishlists/queries';
 import {
   MAXIMUM_GIFT_NOTE_LENGTH,
   MAXIMUM_GIFT_TITLE_LENGTH,
 } from '@/shared/gifts/constants';
 import type { AmazonImportState } from '@/shared/gifts/types';
+
+export async function add(wishlistId: number, formData: FormData) {
+  const currentUser = await getCurrentOrThrow();
+  const giftValues = getValuesFromFormData(formData);
+  if (!(await isOwnedBy(wishlistId, currentUser.id))) {
+    throw new Error('Only the owner can add gifts to this wishlist');
+  }
+
+  await database.insert(gifts).values({ ...giftValues, wishlistId });
+  refresh();
+}
 
 export async function importAmazonWishlist(
   wishlistId: number,
@@ -119,4 +131,31 @@ export async function importAmazonWishlist(
     errorKey: null,
     importedGiftCount: newGifts.length,
   };
+}
+
+export async function remove(giftId: number) {
+  const currentUser = await getCurrentOrThrow();
+  await database
+    .delete(gifts)
+    .where(
+      and(
+        eq(gifts.id, giftId),
+        inArray(gifts.wishlistId, selectIdsOwnedBy(currentUser.id))
+      )
+    );
+  refresh();
+}
+
+export async function update(giftId: number, formData: FormData) {
+  const currentUser = await getCurrentOrThrow();
+  await database
+    .update(gifts)
+    .set(getValuesFromFormData(formData))
+    .where(
+      and(
+        eq(gifts.id, giftId),
+        inArray(gifts.wishlistId, selectIdsOwnedBy(currentUser.id))
+      )
+    );
+  refresh();
 }

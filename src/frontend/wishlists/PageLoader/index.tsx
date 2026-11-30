@@ -1,22 +1,23 @@
 import { notFound } from 'next/navigation';
 
-import { add } from '@/backend/gifts/actions/add';
-import { importAmazonWishlist } from '@/backend/gifts/actions/importAmazonWishlist';
-import { remove as deleteGift } from '@/backend/gifts/actions/remove';
-import { update } from '@/backend/gifts/actions/update';
-import { getByWishlistIds } from '@/backend/gifts/queries/getByWishlistIds';
-import { get as getGroup } from '@/backend/groups/queries/get';
-import { isMember } from '@/backend/groups/queries/isMember';
-import { buyGift } from '@/backend/purchases/actions/buyGift';
-import { joinGroup } from '@/backend/purchases/actions/joinGroup';
-import { leave } from '@/backend/purchases/actions/leave';
-import { proposeGroup } from '@/backend/purchases/actions/proposeGroup';
-import { getByGiftIds } from '@/backend/purchases/queries/getByGiftIds';
-import { getByIds } from '@/backend/users/queries/getByIds';
-import { requireCurrent } from '@/backend/users/queries/requireCurrent';
-import { remove as deleteWishlist } from '@/backend/wishlists/actions/remove';
-import { rename } from '@/backend/wishlists/actions/rename';
-import { get } from '@/backend/wishlists/queries/get';
+import {
+  add,
+  remove as deleteGift,
+  importAmazonWishlist,
+  update,
+} from '@/backend/gifts/actions';
+import { getByWishlistIds } from '@/backend/gifts/queries';
+import { get as getGroup, isMember } from '@/backend/groups/queries';
+import {
+  buyGift,
+  joinGroup,
+  leave,
+  proposeGroup,
+} from '@/backend/purchases/actions';
+import { getByGiftIds } from '@/backend/purchases/queries';
+import { getByIds, requireCurrent } from '@/backend/users/queries';
+import { remove as deleteWishlist, rename } from '@/backend/wishlists/actions';
+import { get } from '@/backend/wishlists/queries';
 import { Provider as GiftsProvider } from '@/frontend/gifts/Provider';
 import { Provider as GroupsProvider } from '@/frontend/groups/Provider';
 import { Provider as PurchasesProvider } from '@/frontend/purchases/Provider';

@@ -1,14 +1,12 @@
 import { notFound } from 'next/navigation';
 
-import { getByWishlistIds } from '@/backend/gifts/queries/getByWishlistIds';
-import { regenerateInviteLink } from '@/backend/groups/actions/regenerateInviteLink';
-import { get } from '@/backend/groups/queries/get';
-import { isMember } from '@/backend/groups/queries/isMember';
-import { getByGiftIds } from '@/backend/purchases/queries/getByGiftIds';
-import { getByIds } from '@/backend/users/queries/getByIds';
-import { requireCurrent } from '@/backend/users/queries/requireCurrent';
-import { create as createWishlist } from '@/backend/wishlists/actions/create';
-import { getByGroupId } from '@/backend/wishlists/queries/getByGroupId';
+import { getByWishlistIds } from '@/backend/gifts/queries';
+import { regenerateInviteLink } from '@/backend/groups/actions';
+import { get, isMember } from '@/backend/groups/queries';
+import { getByGiftIds } from '@/backend/purchases/queries';
+import { getByIds, requireCurrent } from '@/backend/users/queries';
+import { create as createWishlist } from '@/backend/wishlists/actions';
+import { getByGroupId } from '@/backend/wishlists/queries';
 import { Provider as GiftsProvider } from '@/frontend/gifts/Provider';
 import { Overview } from '@/frontend/groups/PageLoader/Overview';
 import { Provider as GroupsProvider } from '@/frontend/groups/Provider';

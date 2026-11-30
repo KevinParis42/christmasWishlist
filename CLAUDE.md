@@ -23,15 +23,15 @@ When starting a new task, follow this sequence:
 ## Architecture: backend, frontend, shared — domains mirror the database
 
 - `src/` has three layers, each split into the same domains — one per database entity: `users` (`users` + `sessions` tables), `wishlists` (`wishlists`), `gifts` (`gifts`), `purchases` (`purchases` + `purchase_buyers`).
-  - `backend/`: everything that runs only on the server and touches the database — `db/` (`database.ts`, `schema/` with one file per table, `migrations/`), and per domain `actions/` (server actions), `queries/`, `utils/` (password hashing, form parsing, Amazon fetching…).
+  - `backend/`: everything that runs only on the server and touches the database — `db/` (`database.ts`, `schema/` with one file per table, `migrations/`), and per domain `actions.ts` (all its server actions, a single `'use server'` file), `queries.ts` (all its queries) and `utils/` (password hashing, form parsing, Amazon fetching…).
   - `frontend/`: everything that renders — per domain the `<Domain>Provider` + hooks, and the components, each placed by the component folders rule below (no `components/` folder: everything there is a component).
   - `shared/`: only what both sides import — per domain `types.ts` and `constants.ts`, and `i18n/` (`translate`, languages, localized paths). It imports neither `backend/` nor `frontend/`. An export used by one side only lives on that side, as close as possible to its consumers.
 - `backend/` never imports `frontend/`. A client component never imports `backend/`: it gets the data and the bound actions through a provider. `backend/db/database.ts` imports `server-only`, so the build fails if a client component reaches the database, even indirectly; other backend modules are not guarded, so the rule above is still checked in review.
-- A domain's queries select only from its own tables. Authorization checks inside server actions may read another table (e.g. `gifts/actions/add` checks the wishlist owner), but never return its data.
+- A domain's queries select only from its own tables. Authorization checks inside server actions may read another table (e.g. `add` in `gifts/actions.ts` checks the wishlist owner), but never return its data.
 - Each domain exposes its data to the front through a `<Domain>Provider` + hooks in `frontend/<domain>/` (`users/Provider` → `useCurrentUser`, `useUserDisplayName`; `wishlists/Provider` → `useWishlists`, `useWishlist`; `gifts/Provider` → `useGifts`, `useWishlistGifts`; `purchases/Provider` → `usePurchases`, `useGiftPurchase`). Components read data through these hooks, never through ad-hoc props drilled from the page.
 - A page that combines several domains is an async `<Name>Loader` server component in the frontend domain it is about (`frontend/wishlists/OverviewLoader/`, `frontend/wishlists/PageLoader/`): it calls the backend queries of each domain, binds the backend actions and mounts the providers; the client components under it consume several domains' hooks. Only these loader folders may combine domains — the rest of a domain stays on its own tables and hooks.
 - `app/` routes stay thin: resolve params, render the loader.
-- Purchase data (the `purchases` domain) never reaches a wishlist owner: `purchases/queries/getByGiftIds` is only called for visitors, and the owner page mounts no purchases `Provider`.
+- Purchase data (the `purchases` domain) never reaches a wishlist owner: `getByGiftIds` from `purchases/queries.ts` is only called for visitors, and the owner page mounts no purchases `Provider`.
 
 ## i18n
 
@@ -105,6 +105,7 @@ fields.map((field) => <li style={{ fontWeight: 'bold' }}>{field.value}</li>)
 
 ### Files: one util per file, constants out of utils/
 
+- Backend actions and queries are grouped by domain, not split per function: `<domain>/actions.ts` holds every server action of the domain and `<domain>/queries.ts` every query. A helper used only inside one of these files stays unexported there.
 - A file under a `utils/` folder exports one util, and is named after it (`utils/isCaught.ts` → `isCaught`). Helpers shared by several utils get their own file too, never a grab-bag module.
 - Constants and types are not utils: put a value shared across a domain in that domain's `constants.ts`, and a value used by a single module next to it.
 - Before placing a new export, check where it is used and put it at the lowest level shared by all its users.
@@ -119,8 +120,8 @@ fields.map((field) => <li style={{ fontWeight: 'bold' }}>{field.value}</li>)
 
 ### Names: folders give the context
 
-- A file and its export drop the words its folders already say: `users/MenuLoader/Menu.tsx` exports `Menu`, not `UserMenu`; `purchases/actions/leave.ts` exports `leave`, not `leavePurchase`; `wishlists/queries/get.ts` exports `get`. `delete` is a reserved word: use `remove`.
-- When a file imports two exports with the same short name, alias them with the context the path gave: `import { Provider as GiftsProvider } from '@/frontend/gifts/Provider'`, `import { remove as deleteGift } from '@/backend/gifts/actions/remove'`.
+- A file and its export drop the words its folders already say: `users/MenuLoader/Menu.tsx` exports `Menu`, not `UserMenu`; `purchases/actions.ts` exports `leave`, not `leavePurchase`; `wishlists/queries.ts` exports `get`. `delete` is a reserved word: use `remove`.
+- When a file imports two exports with the same short name, alias them with the context the path gave: `import { Provider as GiftsProvider } from '@/frontend/gifts/Provider'`, `import { remove as deleteGift } from '@/backend/gifts/actions'`.
 - A provider's props are its API, not file names: keep them self-describing (`addGift`, `leavePurchase`) even when the action they receive is short (`addGift={add.bind(null, wishlist.id)}`).
 
 ### Comments: none
@@ -130,7 +131,7 @@ No comments in TypeScript code — no line, block, JSX or JSDoc comment. `pnpm l
 Names and structure carry the meaning. When something non-obvious needs saying — a workaround, an external constraint, a counter-intuitive decision — encode it instead:
 
 - in a name: `const isLastPage = document.getElementById('endOfListMarker') !== null` rather than a comment above the check;
-- in a small, well-named helper: `deleteIncomplete(giftId)` in `purchases/queries/` rather than a comment above an inline query;
+- in a small, well-named helper: `deleteIncomplete(giftId)` in `purchases/queries.ts` rather than a comment above an inline query;
 - in a test that describes the behavior.
 
 ```ts

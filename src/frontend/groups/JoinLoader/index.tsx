@@ -1,9 +1,8 @@
 import { notFound, redirect } from 'next/navigation';
 
-import { join } from '@/backend/groups/actions/join';
-import { getByInviteToken } from '@/backend/groups/queries/getByInviteToken';
-import { isMember } from '@/backend/groups/queries/isMember';
-import { requireCurrent } from '@/backend/users/queries/requireCurrent';
+import { join } from '@/backend/groups/actions';
+import { getByInviteToken, isMember } from '@/backend/groups/queries';
+import { requireCurrent } from '@/backend/users/queries';
 import { Invitation } from '@/frontend/groups/JoinLoader/Invitation';
 import { Provider as GroupsProvider } from '@/frontend/groups/Provider';
 import type { Language } from '@/shared/i18n/types';

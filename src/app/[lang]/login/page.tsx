@@ -1,4 +1,4 @@
-import { logIn } from '@/backend/users/actions/logIn';
+import { logIn } from '@/backend/users/actions';
 import { getLanguageFromParams } from '@/frontend/i18n/getLanguageFromParams';
 import { LoginForm } from '@/frontend/users/LoginForm';
 import { getLocalizedPath } from '@/shared/i18n/utils/getLocalizedPath';

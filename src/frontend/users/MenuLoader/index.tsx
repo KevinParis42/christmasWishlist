@@ -1,5 +1,5 @@
-import { logOut } from '@/backend/users/actions/logOut';
-import { getCurrent } from '@/backend/users/queries/getCurrent';
+import { logOut } from '@/backend/users/actions';
+import { getCurrent } from '@/backend/users/queries';
 import { Menu } from '@/frontend/users/MenuLoader/Menu';
 import { Provider } from '@/frontend/users/Provider';
 import type { Language } from '@/shared/i18n/types';

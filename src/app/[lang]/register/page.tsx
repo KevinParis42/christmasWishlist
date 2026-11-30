@@ -1,4 +1,4 @@
-import { register } from '@/backend/users/actions/register';
+import { register } from '@/backend/users/actions';
 import { getLanguageFromParams } from '@/frontend/i18n/getLanguageFromParams';
 import { RegisterForm } from '@/frontend/users/RegisterForm';
 import { getLocalizedPath } from '@/shared/i18n/utils/getLocalizedPath';

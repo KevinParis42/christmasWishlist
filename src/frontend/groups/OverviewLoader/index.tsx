@@ -1,6 +1,6 @@
-import { create } from '@/backend/groups/actions/create';
-import { getByMemberId } from '@/backend/groups/queries/getByMemberId';
-import { requireCurrent } from '@/backend/users/queries/requireCurrent';
+import { create } from '@/backend/groups/actions';
+import { getByMemberId } from '@/backend/groups/queries';
+import { requireCurrent } from '@/backend/users/queries';
 import { Overview } from '@/frontend/groups/OverviewLoader/Overview';
 import { Provider as GroupsProvider } from '@/frontend/groups/Provider';
 import type { Language } from '@/shared/i18n/types';
