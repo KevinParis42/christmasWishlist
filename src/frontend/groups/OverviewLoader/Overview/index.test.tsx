@@ -13,10 +13,17 @@ describe('Overview', () => {
           {
             creatorId: 1,
             id: 1,
+            inviteToken: 'kT3vQ9xLm2RfA7pZc8WbN1yHd4GsJ6eU',
             memberCount: 6,
             name: 'Noël famille Paris 2026',
           },
-          { creatorId: 2, id: 4, memberCount: 1, name: 'Noël amis' },
+          {
+            creatorId: 2,
+            id: 4,
+            inviteToken: 'Vb8nQ2wEr5tYu7iOp1aSd3fGh6jKl9zX',
+            memberCount: 1,
+            name: 'Noël amis',
+          },
         ]}
       >
         <Overview />

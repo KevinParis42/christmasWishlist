@@ -8,6 +8,7 @@ export function selectGroupColumns() {
   return {
     creatorId: groups.creatorId,
     id: groups.id,
+    inviteToken: groups.inviteToken,
     memberCount: database.$count(
       groupMembers,
       eq(groupMembers.groupId, groups.id)

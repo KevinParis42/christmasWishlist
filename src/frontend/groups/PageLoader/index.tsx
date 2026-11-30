@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation';
 
 import { getByWishlistIds } from '@/backend/gifts/queries/getByWishlistIds';
+import { regenerateInviteLink } from '@/backend/groups/actions/regenerateInviteLink';
 import { get } from '@/backend/groups/queries/get';
 import { isMember } from '@/backend/groups/queries/isMember';
 import { getByGiftIds } from '@/backend/purchases/queries/getByGiftIds';
@@ -46,7 +47,10 @@ export async function PageLoader({
   );
 
   return (
-    <GroupsProvider groups={[group]}>
+    <GroupsProvider
+      groups={[group]}
+      regenerateInviteLink={regenerateInviteLink}
+    >
       <UsersProvider currentUser={currentUser} users={users}>
         <WishlistsProvider
           createWishlist={createWishlist.bind(null, language, group.id)}

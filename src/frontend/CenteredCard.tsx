@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 
-export function AuthCard({
+export function CenteredCard({
   children,
   title,
 }: {

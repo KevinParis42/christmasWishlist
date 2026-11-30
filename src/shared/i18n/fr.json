@@ -95,5 +95,15 @@
   "You are not in any group. Create one, or ask a loved one for an invitation link.": "Tu ne fais partie d’aucun groupe. Crée-en un, ou demande un lien d’invitation à un proche.",
   "{memberCount} member": "{memberCount} membre",
   "{memberCount} members": "{memberCount} membres",
-  "{name}'s group": "Groupe de {name}"
+  "{name}'s group": "Groupe de {name}",
+  "Invite to the group": "Inviter dans le groupe",
+  "Anyone with this link can join the group and see its lists.": "Toute personne qui a ce lien peut rejoindre le groupe et voir ses listes.",
+  "Copy the invitation link": "Copier le lien d’invitation",
+  "Invitation link copied ✓": "Lien d’invitation copié ✓",
+  "Regenerate the link": "Régénérer le lien",
+  "The old link will stop working.": "L’ancien lien ne fonctionnera plus.",
+  "Join {groupName}": "Rejoindre {groupName}",
+  "{memberCount} member is already sharing their lists here.": "{memberCount} membre partage déjà ses listes ici.",
+  "{memberCount} members are already sharing their lists here.": "{memberCount} membres partagent déjà leurs listes ici.",
+  "Join the group": "Rejoindre le groupe"
 }

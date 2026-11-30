@@ -4,6 +4,7 @@ import { CardGrid } from '@/frontend/groups/CardGrid';
 import { EmptyMessage } from '@/frontend/groups/EmptyMessage';
 import { Card } from '@/frontend/groups/PageLoader/Overview/Card';
 import { CreateForm } from '@/frontend/groups/PageLoader/Overview/CreateForm';
+import { InvitationPanel } from '@/frontend/groups/PageLoader/Overview/InvitationPanel';
 import { useGroup } from '@/frontend/groups/Provider';
 import { Section } from '@/frontend/groups/Section';
 import { useTranslate } from '@/frontend/i18n/hooks/useTranslate';
@@ -28,9 +29,12 @@ export function Overview({ groupId }: { groupId: number }) {
   return (
     <SidebarLayout
       sidebar={
-        <Panel title={translate('New list')}>
-          <CreateForm />
-        </Panel>
+        <>
+          <Panel title={translate('New list')}>
+            <CreateForm />
+          </Panel>
+          <InvitationPanel groupId={groupId} />
+        </>
       }
     >
       <Title>{group?.name}</Title>

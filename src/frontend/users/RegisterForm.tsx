@@ -3,11 +3,11 @@
 import Link from 'next/link';
 import { useActionState } from 'react';
 
+import { CenteredCard } from '@/frontend/CenteredCard';
 import { useLocalizedPath } from '@/frontend/i18n/hooks/useLocalizedPath';
 import { useTranslate } from '@/frontend/i18n/hooks/useTranslate';
 import { SubmitButton } from '@/frontend/SubmitButton';
 import { TextField } from '@/frontend/TextField';
-import { AuthCard } from '@/frontend/users/AuthCard';
 import { FormError } from '@/frontend/users/FormError';
 import type { AuthAction } from '@/frontend/users/types';
 import { MINIMUM_PASSWORD_LENGTH } from '@/shared/users/constants';
@@ -26,7 +26,7 @@ export function RegisterForm({
   });
 
   return (
-    <AuthCard title={translate('Create an account')}>
+    <CenteredCard title={translate('Create an account')}>
       <form action={submitRegister} className="flex flex-col gap-3">
         <input name="next" type="hidden" value={returnPath} />
         <TextField
@@ -61,6 +61,6 @@ export function RegisterForm({
           {translate('Log in')}
         </Link>
       </p>
-    </AuthCard>
+    </CenteredCard>
   );
 }

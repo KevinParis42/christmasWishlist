@@ -1,5 +1,6 @@
 import { render, screen, within } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import userEvent from '@testing-library/user-event';
+import { describe, expect, it, vi } from 'vitest';
 
 import { Provider as GiftsProvider } from '@/frontend/gifts/Provider';
 import { Overview } from '@/frontend/groups/PageLoader/Overview';
@@ -10,17 +11,21 @@ import { Provider as UsersProvider } from '@/frontend/users/Provider';
 import { Provider as WishlistsProvider } from '@/frontend/wishlists/Provider';
 
 describe('Overview', () => {
-  it('shows the group name, separates my wishlists from the other ones and counts the bought gifts only on the other ones', () => {
+  it('shows the group name, lets its creator copy and regenerate the invitation link, separates my wishlists from the other ones and counts the bought gifts only on the other ones', async () => {
+    const user = userEvent.setup();
+    const regenerateInviteLink = vi.fn();
     render(
       <GroupsProvider
         groups={[
           {
             creatorId: 1,
             id: 1,
+            inviteToken: 'kT3vQ9xLm2RfA7pZc8WbN1yHd4GsJ6eU',
             memberCount: 2,
             name: 'Noël famille Paris 2026',
           },
         ]}
+        regenerateInviteLink={regenerateInviteLink}
       >
         <UsersProvider
           currentUser={{ displayName: 'Léa', id: 1 }}
@@ -87,7 +92,19 @@ describe('Overview', () => {
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
       'Noël famille Paris 2026'
     );
-
+    await user.click(
+      screen.getByRole('button', { name: 'Copy the invitation link' })
+    );
+    expect(await navigator.clipboard.readText()).toBe(
+      'http://localhost:3000/groups/join/kT3vQ9xLm2RfA7pZc8WbN1yHd4GsJ6eU'
+    );
+    expect(
+      screen.getByRole('button', { name: 'Invitation link copied ✓' })
+    ).toBeInTheDocument();
+    await user.click(
+      screen.getByRole('button', { name: 'Regenerate the link' })
+    );
+    expect(regenerateInviteLink).toHaveBeenCalledWith(1);
     expect(
       within(screen.getByRole('region', { name: 'My lists' })).getByRole(
         'link',
@@ -107,21 +124,46 @@ describe('Overview', () => {
     ).toHaveTextContent('Tom · 1/2 gifts bought');
   });
 
-  it('links to the french wishlist pages in french', () => {
+  it('links to the french wishlist pages in french and hides the link regeneration from the other members', async () => {
+    const user = userEvent.setup();
     render(
       <LanguageProvider language="fr">
-        <UsersProvider
-          currentUser={{ displayName: 'Léa', id: 1 }}
-          users={[{ displayName: 'Tom', id: 2 }]}
+        <GroupsProvider
+          groups={[
+            {
+              creatorId: 2,
+              id: 1,
+              inviteToken: 'kT3vQ9xLm2RfA7pZc8WbN1yHd4GsJ6eU',
+              memberCount: 2,
+              name: 'Noël famille Paris 2026',
+            },
+          ]}
         >
-          <WishlistsProvider
-            wishlists={[{ groupId: 1, id: 5, ownerId: 2, title: 'Mes envies' }]}
+          <UsersProvider
+            currentUser={{ displayName: 'Léa', id: 1 }}
+            users={[{ displayName: 'Tom', id: 2 }]}
           >
-            <Overview groupId={1} />
-          </WishlistsProvider>
-        </UsersProvider>
+            <WishlistsProvider
+              wishlists={[
+                { groupId: 1, id: 5, ownerId: 2, title: 'Mes envies' },
+              ]}
+            >
+              <Overview groupId={1} />
+            </WishlistsProvider>
+          </UsersProvider>
+        </GroupsProvider>
       </LanguageProvider>
     );
+
+    await user.click(
+      screen.getByRole('button', { name: 'Copier le lien d’invitation' })
+    );
+    expect(await navigator.clipboard.readText()).toBe(
+      'http://localhost:3000/fr/groups/join/kT3vQ9xLm2RfA7pZc8WbN1yHd4GsJ6eU'
+    );
+    expect(
+      screen.queryByRole('button', { name: 'Régénérer le lien' })
+    ).not.toBeInTheDocument();
 
     expect(
       screen.getByText('Tu n’as pas encore de liste.')
