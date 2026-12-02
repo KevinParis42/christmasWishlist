@@ -1,17 +1,17 @@
 # Christmas Lists
 
-Everyone creates their own gift lists (with links), and other members reserve what they buy. A purchase is visible to every visitor of the list, never to its owner.
+Members gather in groups ("Paris family Christmas 2026", "Friends' Christmas") and join one through an invite link. In a group, everyone creates their own gift lists (with links), and the other members reserve what they buy, alone or together. A purchase is visible to every visitor of the list, never to its owner.
 
 Stack: Next.js 16 (App Router, Cache Components), Drizzle + Neon Postgres, custom auth (scrypt + database sessions), English/French UI, hosted on Vercel.
 
-Architecture: `src/backend` (database, server actions, queries), `src/frontend` (components, providers, page loaders) and `src/shared` (types, constants, i18n), each split into one domain per database entity (`users`, `wishlists`, `gifts`, `purchases`). See `CLAUDE.md`.
+Architecture: `src/backend` (database, server actions, queries), `src/frontend` (components, providers, page loaders) and `src/shared` (types, constants, i18n), each split into one domain per database entity (`users`, `groups`, `wishlists`, `gifts`, `purchases`). See `CLAUDE.md`.
 
 ## MVP
 
 - [x] Sign up / log in / log out
 - [x] Create and delete lists
 - [x] Add gifts (title, link, indicative price, details) and delete them
-- [x] Every list is visible to logged-in members, with a share link
+- [x] Every list is visible to the members of its group, with a share link
 - [x] "I'll buy it" / "Cancel my purchase", never shown to the list owner
 - [x] English / French (`/fr`)
 - [x] Vercel hosting + Neon database

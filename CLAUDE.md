@@ -22,20 +22,20 @@ When starting a new task, follow this sequence:
 
 ## Architecture: backend, frontend, shared — domains mirror the database
 
-- `src/` has three layers, each split into the same domains — one per database entity: `users` (`users` + `sessions` tables), `wishlists` (`wishlists`), `gifts` (`gifts`), `purchases` (`purchases` + `purchase_buyers`).
+- `src/` has three layers, each split into the same domains — one per database entity: `users` (`users` + `sessions` tables), `groups` (`groups` + `group_members`), `wishlists` (`wishlists`), `gifts` (`gifts`), `purchases` (`purchases` + `purchase_buyers`).
   - `backend/`: everything that runs only on the server and touches the database — `db/` (`database.ts`, `schema/` with one file per table, `migrations/`), and per domain `actions.ts` (all its server actions, a single `'use server'` file), `queries.ts` (all its queries) and `utils/` (password hashing, form parsing, Amazon fetching…).
   - `frontend/`: everything that renders — per domain the `<Domain>Provider` + hooks, and the components, each placed by the component folders rule below (no `components/` folder: everything there is a component).
   - `shared/`: only what both sides import — per domain `types.ts` and `constants.ts`, and `i18n/` (`translate`, languages, localized paths). It imports neither `backend/` nor `frontend/`. An export used by one side only lives on that side, as close as possible to its consumers.
 - `backend/` never imports `frontend/`. A client component never imports `backend/`: it gets the data and the bound actions through a provider. `backend/db/database.ts` imports `server-only`, so the build fails if a client component reaches the database, even indirectly; other backend modules are not guarded, so the rule above is still checked in review.
 - A domain's queries select only from its own tables. Authorization checks inside server actions may read another table (e.g. `add` in `gifts/actions.ts` checks the wishlist owner), but never return its data.
-- Each domain exposes its data to the front through a `<Domain>Provider` + hooks in `frontend/<domain>/` (`users/Provider` → `useCurrentUser`, `useUserDisplayName`; `wishlists/Provider` → `useWishlists`, `useWishlist`; `gifts/Provider` → `useGifts`, `useWishlistGifts`; `purchases/Provider` → `usePurchases`, `useGiftPurchase`). Components read data through these hooks, never through ad-hoc props drilled from the page.
-- A page that combines several domains is an async `<Name>Loader` server component in the frontend domain it is about (`frontend/wishlists/OverviewLoader/`, `frontend/wishlists/PageLoader/`): it calls the backend queries of each domain, binds the backend actions and mounts the providers; the client components under it consume several domains' hooks. Only these loader folders may combine domains — the rest of a domain stays on its own tables and hooks.
+- Each domain exposes its data to the front through a `<Domain>Provider` + hooks in `frontend/<domain>/` (`users/Provider` → `useCurrentUser`, `useUserDisplayName`; `groups/Provider` → `useGroups`, `useGroup`; `wishlists/Provider` → `useWishlists`, `useWishlist`; `gifts/Provider` → `useGifts`, `useWishlistGifts`; `purchases/Provider` → `usePurchases`, `useGiftPurchase`). Components read data through these hooks, never through ad-hoc props drilled from the page.
+- A page that combines several domains is an async `<Name>Loader` server component in the frontend domain it is about (`frontend/groups/OverviewLoader/`, `frontend/groups/PageLoader/`, `frontend/groups/JoinLoader/`, `frontend/wishlists/PageLoader/`): it calls the backend queries of each domain, binds the backend actions and mounts the providers; the client components under it consume several domains' hooks. Only these loader folders may combine domains — the rest of a domain stays on its own tables and hooks.
 - `app/` routes stay thin: resolve params, render the loader.
 - Purchase data (the `purchases` domain) never reaches a wishlist owner: `getByGiftIds` from `purchases/queries.ts` is only called for visitors, and the owner page mounts no purchases `Provider`.
 
 ## i18n
 
-- English is the default, unprefixed (`/`, `/wishlists/3`); French lives under `/fr` (`src/proxy.ts` rewrites unprefixed paths to `/en`).
+- English is the default, unprefixed (`/`, `/groups/1`, `/wishlists/3`); French lives under `/fr` (`src/proxy.ts` rewrites unprefixed paths to `/en`).
 - Every user-facing string goes through `translate` (server) or `useTranslate` (client). The English text is the key; add its French value to `src/shared/i18n/fr.json`.
 - Internal links and redirects go through `getLocalizedPath` / `useLocalizedPath`.
 
