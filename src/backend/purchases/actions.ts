@@ -1,6 +1,6 @@
 'use server';
 
-import { and, eq, gt, inArray, lt, or } from 'drizzle-orm';
+import { and, eq, gt, lt } from 'drizzle-orm';
 import { refresh } from 'next/cache';
 
 import { database } from '@/backend/db/database';
@@ -60,24 +60,14 @@ export async function joinGroup(giftId: number) {
 export async function leave(giftId: number) {
   const currentUser = await getCurrentOrThrow();
   await database.batch([
-    database.delete(purchaseBuyers).where(
-      and(
-        eq(purchaseBuyers.giftId, giftId),
-        eq(purchaseBuyers.userId, currentUser.id),
-        inArray(
-          purchaseBuyers.giftId,
-          database
-            .select({ giftId: purchases.giftId })
-            .from(purchases)
-            .where(
-              or(
-                eq(purchases.requiredBuyerCount, 1),
-                lt(countBuyers(), purchases.requiredBuyerCount)
-              )
-            )
+    database
+      .delete(purchaseBuyers)
+      .where(
+        and(
+          eq(purchaseBuyers.giftId, giftId),
+          eq(purchaseBuyers.userId, currentUser.id)
         )
-      )
-    ),
+      ),
     database
       .delete(purchases)
       .where(and(eq(purchases.giftId, giftId), hasNoBuyer(giftId))),

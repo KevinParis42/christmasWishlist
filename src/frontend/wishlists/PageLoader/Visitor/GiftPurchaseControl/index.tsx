@@ -52,16 +52,15 @@ export function GiftPurchaseControl({ gift }: { gift: Gift }) {
       </StatusBadge>
     );
   }
-  if (purchase.requiredBuyerCount > 1) {
-    return (
-      <BoughtByYouBadge>
-        {translate('You bought it with {buyerNames}', {
-          buyerNames: listFormat.format(otherBuyerNames),
-        })}
-      </BoughtByYouBadge>
-    );
-  }
-  return <SoloPurchaseByYouControl giftId={gift.id} />;
+  return (
+    <PurchaseByYouControl giftId={gift.id}>
+      {otherBuyerNames.length > 0
+        ? translate('You bought it with {buyerNames}', {
+            buyerNames: listFormat.format(otherBuyerNames),
+          })
+        : translate('You bought it')}
+    </PurchaseByYouControl>
+  );
 }
 
 function AvailableGiftControl({ gift }: { gift: Gift }) {
@@ -95,13 +94,19 @@ function BuyAloneForm({ giftId }: { giftId: number }) {
   );
 }
 
-function SoloPurchaseByYouControl({ giftId }: { giftId: number }) {
+function PurchaseByYouControl({
+  children,
+  giftId,
+}: {
+  children: string;
+  giftId: number;
+}) {
   const translate = useTranslate();
   const { leavePurchase } = usePurchases();
 
   return (
     <div className="flex shrink-0 flex-col items-end gap-2">
-      <BoughtByYouBadge>{translate('You bought it')}</BoughtByYouBadge>
+      <BoughtByYouBadge>{children}</BoughtByYouBadge>
       <form action={leavePurchase.bind(null, giftId)}>
         <SubmitButton variant="secondary">
           {translate('Cancel my purchase')}

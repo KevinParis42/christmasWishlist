@@ -529,7 +529,8 @@ describe('Visitor', () => {
     expect(leavePurchase).toHaveBeenCalledWith(7, expect.any(FormData));
   });
 
-  it('shows a complete group purchase as bought, with no way to leave it', () => {
+  it('shows a complete group purchase as bought and lets a buyer cancel their part', async () => {
+    const leavePurchase = vi.fn(async () => {});
     render(
       <UsersProvider
         currentUser={{ displayName: 'Tom', id: 2 }}
@@ -559,6 +560,7 @@ describe('Visitor', () => {
             ]}
           >
             <PurchasesProvider
+              leavePurchase={leavePurchase}
               purchases={[
                 { buyerIds: [4, 2], giftId: 7, requiredBuyerCount: 2 },
               ]}
@@ -580,9 +582,12 @@ describe('Visitor', () => {
     expect(
       screen.queryByRole('button', { name: 'Leave' })
     ).not.toBeInTheDocument();
-    expect(
-      screen.queryByRole('button', { name: 'Cancel my purchase' })
-    ).not.toBeInTheDocument();
+
+    await userEvent.click(
+      screen.getByRole('button', { name: 'Cancel my purchase' })
+    );
+
+    expect(leavePurchase).toHaveBeenCalledWith(7, expect.any(FormData));
   });
 
   it('tells the other members who bought a gift together', () => {
